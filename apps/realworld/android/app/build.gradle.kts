@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace = "com.pronto.realworld"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.pronto.realworld"
-        minSdk = 26
-        targetSdk = 34
+        minSdk = 30
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
     }
@@ -25,3 +25,8 @@ kotlin {
     jvmToolchain(21)
 }
 
+dependencies {
+    implementation("com.pronto:divkit-android:0.1.0")
+    implementation("io.github.dokar3:quickjs-kt-android:1.0.14")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+}

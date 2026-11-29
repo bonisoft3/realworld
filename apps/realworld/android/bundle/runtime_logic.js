@@ -479,6 +479,7 @@
         return inputs.map(inp => ({
             type: "input",
             id: inp.field,
+            text_variable: "input_" + inp.field,
             hint_text: inp.placeholder || inp.field,
             font_size: inp.field === "title" ? 20 : (inp.field === "description" || inp.field === "body") ? 15 : 14,
             ...(inp.field === "title" ? { font_weight: "bold" } : {}),
@@ -791,6 +792,14 @@
             }
         } else if (s.screen === "editor" || s.screen === "edit-article") {
             const editorInputDivs = buildScreenInputsFromMarkup(s.screen);
+            const editorEntry = PROJECTION.screens[s.screen] || PROJECTION.screens["editor"];
+            const editorInputs = (editorEntry && editorEntry.inputs) || [];
+            const publishQuery = editorInputs
+                .map(inp => inp.field + "=@{encodeUri(input_" + inp.field + ")}")
+                .join("&");
+            const publishUrl = publishQuery
+                ? ("pronto://event/PUBLISH_ARTICLE?" + publishQuery)
+                : "pronto://event/PUBLISH_ARTICLE";
             contentItems.push({
                 type: "container",
                 orientation: "vertical",
@@ -845,7 +854,7 @@
                                 paddings: { left: 24, right: 24, top: 10, bottom: 10 },
                                 background: [{ type: "solid", color: THEME.accent }],
                                 border: { corner_radius: 20 },
-                                actions: [{ log_id: "publish_submit", url: "pronto://event/PUBLISH_ARTICLE" }]
+                                actions: [{ log_id: "publish_submit", url: publishUrl }]
                             }
                         ]
                     }
@@ -1056,19 +1065,31 @@
             }
         }
 
+        const cardInputs = (screenEntry && screenEntry.inputs) || [];
         return {
             card: {
                 log_id: "conduit_realworld_sdui",
+                ...(cardInputs.length > 0 ? {
+                    variables: cardInputs.map(inp => ({ name: "input_" + inp.field, type: "string", value: "" }))
+                } : {}),
                 states: [
                     {
                         state_id: 0,
                         div: {
                             type: "container",
                             orientation: "vertical",
+                            width: { type: "match_parent" },
+                            height: { type: "match_parent" },
                             background: [{ type: "solid", color: THEME.neutral }],
                             items: [
                                 navHeader,
-                                ...contentItems
+                                {
+                                    type: "gallery",
+                                    orientation: "vertical",
+                                    width: { type: "match_parent" },
+                                    height: { type: "match_parent", weight: 1 },
+                                    items: contentItems
+                                }
                             ]
                         }
                     }

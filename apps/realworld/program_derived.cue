@@ -11,25 +11,19 @@ code: surface: screens: {
 			{table: "follow", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"followed_id","op":"eq"}], embeds: [], orders: []},
 			{table: "favorite", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"article_id","op":"eq"},{"col":"deleted_at","op":"null"}], embeds: [], orders: []},
 			{table: "article_stats", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
-			{table: "article_stats", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "bookmark", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "article_tag", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: ["tag"]},
-			{table: "me", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "follow", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"followed_id","op":"eq"}], embeds: [], orders: []},
 			{table: "article", kind: "live", nested: true, lists: [1], route: "snapshot", clauses: [{"col":"author_id","op":"eq"},{"col":"created_at","op":"lt"}], embeds: [], limit: 3, orders: ["created_at"]},
 			{table: "comment", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: ["app_user"], orders: ["created_at"]},
-			{table: "me", kind: "live", nested: true, lists: [1,13], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
+			{table: "me", kind: "live", nested: true, lists: [1,10], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
 			{table: "follow", op: "create"},
 			{table: "follow", op: "delete", filter: "followed_id=eq.{author_id}"},
 			{table: "article", op: "delete"},
 			{table: "favorite", op: "upsert"},
-			{table: "favorite", op: "upsert"},
 			{table: "bookmark", op: "create"},
 			{table: "bookmark", op: "delete", filter: "article_id=eq.{id}"},
-			{table: "follow", op: "create"},
-			{table: "follow", op: "delete", filter: "followed_id=eq.{author_id}"},
 			{table: "comment", op: "create"},
 			{table: "comment", op: "delete"},
 		]
@@ -38,7 +32,6 @@ code: surface: screens: {
 	}
 	"edit-article": {
 		reads: [
-			{table: "article", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "article", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
@@ -65,11 +58,9 @@ code: surface: screens: {
 			{table: "article_tag", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: ["tag"]},
 			{table: "favorite", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"},{"col":"deleted_at","op":"null"}], embeds: [], orders: []},
 			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
-			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "bookmark", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
-			{table: "favorite", op: "upsert"},
 			{table: "favorite", op: "upsert"},
 			{table: "bookmark", op: "create"},
 			{table: "bookmark", op: "delete", filter: "article_id=eq.{id}"},
@@ -84,11 +75,9 @@ code: surface: screens: {
 			{table: "article_tag", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: ["tag"]},
 			{table: "favorite", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"},{"col":"deleted_at","op":"null"}], embeds: [], orders: []},
 			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
-			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "bookmark", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
-			{table: "favorite", op: "upsert"},
 			{table: "favorite", op: "upsert"},
 			{table: "bookmark", op: "create"},
 			{table: "bookmark", op: "delete", filter: "article_id=eq.{id}"},
@@ -103,12 +92,10 @@ code: surface: screens: {
 			{table: "article_tag", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: ["tag"]},
 			{table: "favorite", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"},{"col":"deleted_at","op":"null"}], embeds: [], orders: []},
 			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
-			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "bookmark", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "tag_count", kind: "live", nested: false, lists: [], route: "snapshot", clauses: [{"col":"article_count","op":"gt"}], embeds: [], orders: ["article_count","id"]},
 		]
 		writes: [
-			{table: "favorite", op: "upsert"},
 			{table: "favorite", op: "upsert"},
 			{table: "bookmark", op: "create"},
 			{table: "bookmark", op: "delete", filter: "article_id=eq.{id}"},
@@ -123,11 +110,9 @@ code: surface: screens: {
 			{table: "article_tag", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: ["tag"]},
 			{table: "favorite", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"},{"col":"deleted_at","op":"null"}], embeds: [], orders: []},
 			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
-			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "bookmark", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
-			{table: "favorite", op: "upsert"},
 			{table: "favorite", op: "upsert"},
 			{table: "bookmark", op: "create"},
 			{table: "bookmark", op: "delete", filter: "article_id=eq.{id}"},
@@ -145,13 +130,11 @@ code: surface: screens: {
 			{table: "article_tag", kind: "live", nested: true, lists: [3], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: ["tag"]},
 			{table: "favorite", kind: "live", nested: true, lists: [3], route: "view", clauses: [{"col":"article_id","op":"eq"},{"col":"deleted_at","op":"null"}], embeds: [], orders: []},
 			{table: "article_stats", kind: "live", nested: true, lists: [3], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
-			{table: "article_stats", kind: "live", nested: true, lists: [3], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "bookmark", kind: "live", nested: true, lists: [3], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
 			{table: "follow", op: "create"},
 			{table: "follow", op: "delete", filter: "followed_id=eq.{id}"},
-			{table: "favorite", op: "upsert"},
 			{table: "favorite", op: "upsert"},
 			{table: "bookmark", op: "create"},
 			{table: "bookmark", op: "delete", filter: "article_id=eq.{id}"},
@@ -170,13 +153,11 @@ code: surface: screens: {
 			{table: "article_tag", kind: "live", nested: true, lists: [3,4], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: ["tag"]},
 			{table: "favorite", kind: "live", nested: true, lists: [3,4], route: "view", clauses: [{"col":"article_id","op":"eq"},{"col":"deleted_at","op":"null"}], embeds: [], orders: []},
 			{table: "article_stats", kind: "live", nested: true, lists: [3,4], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
-			{table: "article_stats", kind: "live", nested: true, lists: [3,4], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "bookmark", kind: "live", nested: true, lists: [3,4], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
 			{table: "follow", op: "create"},
 			{table: "follow", op: "delete", filter: "followed_id=eq.{id}"},
-			{table: "favorite", op: "upsert"},
 			{table: "favorite", op: "upsert"},
 			{table: "bookmark", op: "create"},
 			{table: "bookmark", op: "delete", filter: "article_id=eq.{id}"},
@@ -192,11 +173,9 @@ code: surface: screens: {
 			{table: "article_tag", kind: "live", nested: true, lists: [0,1], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: ["tag"]},
 			{table: "favorite", kind: "live", nested: true, lists: [0,1], route: "view", clauses: [{"col":"article_id","op":"eq"},{"col":"deleted_at","op":"null"}], embeds: [], orders: []},
 			{table: "article_stats", kind: "live", nested: true, lists: [0,1], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
-			{table: "article_stats", kind: "live", nested: true, lists: [0,1], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "bookmark", kind: "live", nested: true, lists: [0,1], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
-			{table: "favorite", op: "upsert"},
 			{table: "favorite", op: "upsert"},
 			{table: "bookmark", op: "create"},
 			{table: "bookmark", op: "delete", filter: "article_id=eq.{id}"},
@@ -211,11 +190,9 @@ code: surface: screens: {
 			{table: "article_tag", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: ["tag"]},
 			{table: "favorite", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"},{"col":"deleted_at","op":"null"}], embeds: [], orders: []},
 			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
-			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "bookmark", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
-			{table: "favorite", op: "upsert"},
 			{table: "favorite", op: "upsert"},
 			{table: "bookmark", op: "create"},
 			{table: "bookmark", op: "delete", filter: "article_id=eq.{id}"},
@@ -241,11 +218,9 @@ code: surface: screens: {
 			{table: "article_tag", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: ["tag"]},
 			{table: "favorite", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"},{"col":"deleted_at","op":"null"}], embeds: [], orders: []},
 			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
-			{table: "article_stats", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 			{table: "bookmark", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"article_id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
-			{table: "favorite", op: "upsert"},
 			{table: "favorite", op: "upsert"},
 			{table: "bookmark", op: "create"},
 			{table: "bookmark", op: "delete", filter: "article_id=eq.{id}"},

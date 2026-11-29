@@ -5,15 +5,17 @@ public final class RealWorldNativeApp: @unchecked Sendable {
     public let db: SqlDatabase
     public let kv: KeyValueStore
     public let engine: OmnishellEngine
+    public let divKitHost: RealWorldDivKitHost
     public let actionHandler: RealWorldDivActionHandler
+    private var userOnAstChanged: ((String) -> Void)?
 
     public var uiAst: String {
         engine.uiAst
     }
 
     public var onAstChanged: ((String) -> Void)? {
-        get { engine.onAstChanged }
-        set { engine.onAstChanged = newValue }
+        get { userOnAstChanged }
+        set { userOnAstChanged = newValue }
     }
 
     public init(dbPath: String = ":memory:", bundleScript: String? = nil) {
@@ -35,8 +37,29 @@ public final class RealWorldNativeApp: @unchecked Sendable {
                 initialScript: script,
                 origin: "https://realworld.bonisoft3.com"
             )
+            let host = RealWorldDivKitHost()
+            host.delegate.origin = "https://realworld.bonisoft3.com"
+            self.divKitHost = host
             self.engine = jscEngine
             self.actionHandler = RealWorldDivActionHandler(engine: jscEngine)
+
+            jscEngine.onAstChanged = { [weak self, weak jscEngine] ast in
+                let applyAst = {
+                    _ = host.delegate.render(astJson: ast) { actionUri in
+                        jscEngine?.dispatchAction(actionUri)
+                    }
+                    self?.userOnAstChanged?(ast)
+                }
+                #if canImport(UIKit)
+                if Thread.isMainThread {
+                    applyAst()
+                } else {
+                    DispatchQueue.main.async(execute: applyAst)
+                }
+                #else
+                applyAst()
+                #endif
+            }
         } catch {
             fatalError("Failed to initialize RealWorldNativeApp: \(error)")
         }

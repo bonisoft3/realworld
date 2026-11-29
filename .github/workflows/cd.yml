@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -57,3 +57,95 @@ jobs:
         working-directory: apps/realworld
       - run: sayt verify@cloudflare --target="$(cat dist/cloudflare/origin.txt)"
         working-directory: apps/realworld
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.49.2
+        with:
+          version: v0.49.2
+      - run: sayt setup
+        working-directory: apps/realworld
+      - run: mise install
+        working-directory: libraries/mecha/packages/pglite-workerd
+      - run: |
+          mise install
+          mise exec -- pnpm run bundle:mecha-client
+        working-directory: plugins/omnishell
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim
+      - name: Build iOS dev-mode assets
+        run: |
+          VER="${GITHUB_REF_NAME:-0.0.0-dev}"
+          VER="${VER#v}"
+          mkdir -p dist/release
+          if [ -x scripts/build-ios-dev.sh ]; then
+            APEXRUN_VERSION="${VER}" ./scripts/build-ios-dev.sh dist/release
+          else
+            sayt build@ios
+            (cd dist/ios && swift build)
+            (cd dist/ios && zip -qr "../release/realworld-${VER}-ios-dev-project.zip" . -x '.build/*' '*/.build/*' '.swiftpm/*')
+          fi
+        working-directory: apps/realworld
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-ios
+          path: ./dist/release/*
+  build-android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.49.2
+        with:
+          version: v0.49.2
+      - run: sayt setup
+        working-directory: apps/realworld
+      - run: mise install
+        working-directory: libraries/mecha/packages/pglite-workerd
+      - run: |
+          mise install
+          mise exec -- pnpm run bundle:mecha-client
+        working-directory: plugins/omnishell
+      - name: Build Android dev-mode APK
+        run: |
+          VER="${GITHUB_REF_NAME:-0.0.0-dev}"
+          VER="${VER#v}"
+          mkdir -p dist/release
+          if [ -f scripts/prepare-native.ts ]; then deno run -A scripts/prepare-native.ts; fi
+          sayt build@android
+          (cd dist/android && ANDROID_VERSION_NAME="${VER}" ./gradlew :app:assembleDebug --no-daemon)
+          cp dist/android/app/build/outputs/apk/debug/app-debug.apk "dist/release/realworld-${VER}-android-dev.apk"
+        working-directory: apps/realworld
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-android
+          path: ./dist/release/*
+  github-release:
+    needs: [build-ios, build-android]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-ios
+          path: ./dist/release
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-android
+          path: ./dist/release
+      - uses: goreleaser/goreleaser-action@v6
+        with:
+          distribution: goreleaser
+          version: v2.18.3
+          workdir: .
+          args: release --config .goreleaser.native.yaml --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,4 +1,4 @@
-import { PGlite } from 'npm:@electric-sql/pglite@0.5.8';
+import { PGlite } from 'npm:@electric-sql/pglite@0.5.17';
 import { assertEquals, assertRejects } from 'jsr:@std/assert@1.0.14';
 
 Deno.test('edge projections recount and retract without losing the reader watermark', async () => {

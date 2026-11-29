@@ -1,20 +1,35 @@
-import SwiftUI
+import Foundation
 import RealWorld
+import Omnishell
+import SwiftUI
 
-@main
-struct RealWorldMacApp: App {
-    @StateObject private var viewModel: RealWorldViewModel
+@available(iOS 16.0, *)
+@MainActor
+final class RealWorldDivViewModel: ObservableObject {
+    @Published var renderRevision: Int = 0
+    let app: RealWorldNativeApp
 
     init() {
         let app = RealWorldNativeApp()
+        self.app = app
+        app.divKitHost.delegate.onHostUpdated = { [weak self] in
+            Task { @MainActor [weak self] in
+                self?.renderRevision &+= 1
+            }
+        }
         app.start()
-        _viewModel = StateObject(wrappedValue: RealWorldViewModel(app: app))
     }
+}
+
+@available(iOS 16.0, *)
+@main
+struct RealWorldIosApp: App {
+    @StateObject private var viewModel = RealWorldDivViewModel()
 
     var body: some Scene {
-        WindowGroup("Conduit · Omnishell SDUI") {
-            RealWorldSwiftUIView(viewModel: viewModel)
-                .frame(minWidth: 460, idealWidth: 500, minHeight: 650, idealHeight: 750)
+        WindowGroup("Conduit · DivKit") {
+            OmnishellDivView(host: viewModel.app.divKitHost.delegate, revision: viewModel.renderRevision)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 }
