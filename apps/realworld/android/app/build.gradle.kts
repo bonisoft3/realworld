@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.pronto.realworld"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.pronto.realworld"
