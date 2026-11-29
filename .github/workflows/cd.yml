@@ -118,7 +118,7 @@ jobs:
           mkdir -p dist/release
           if [ -f scripts/prepare-native.ts ]; then deno run -A scripts/prepare-native.ts; fi
           sayt build@android
-          (cd dist/android && ANDROID_VERSION_NAME="${VER}" ./gradlew :app:assembleDebug --no-daemon)
+          (cd dist/android && ANDROID_VERSION_NAME="${VER}" ./gradlew :app:assembleDebug --no-daemon --stacktrace)
           cp dist/android/app/build/outputs/apk/debug/app-debug.apk "dist/release/realworld-${VER}-android-dev.apk"
         working-directory: apps/realworld
       - uses: actions/upload-artifact@v7
