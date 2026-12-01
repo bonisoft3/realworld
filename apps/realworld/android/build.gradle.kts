@@ -42,6 +42,12 @@ dependencies {
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.0")
 }
 
+tasks.processResources {
+    from("bundle/realworld_bundle.js") {
+        into("bundle")
+    }
+}
+
 tasks.test {
     useJUnitPlatform()
 }

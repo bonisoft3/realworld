@@ -96,7 +96,7 @@ public final class RealWorldNativeApp: @unchecked Sendable {
             .deletingLastPathComponent() // Sources/RealWorld
             .deletingLastPathComponent() // Sources
             .deletingLastPathComponent() // apps/realworld/ios
-            .appendingPathComponent("bundle/realworld_bundle.js")
+            .appendingPathComponent("Sources/RealWorld/Resources/bundle/realworld_bundle.js")
 
         if let content = try? String(contentsOf: rootBundleUrl, encoding: .utf8), !content.isEmpty {
             return content
