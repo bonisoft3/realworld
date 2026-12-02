@@ -45,6 +45,7 @@
     "services/database/migrations/016_edge_projections.sql",
     "services/database/migrations/017_demo_content.sql",
     "services/database/migrations/018_favorite_guard.sql",
+    "services/database/migrations/805_type_aggregates.sql",
     "shell/boot.js",
     "shell/design.css",
     "shell/index.html",
