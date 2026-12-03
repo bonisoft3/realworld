@@ -5,8 +5,8 @@ services:
       additional_contexts:
         realworld-crud: service:realworld-crud
         realworld-served: service:realworld-served
-        root: ..
-      context: ..
+        root: ".."
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy
       tags:
@@ -334,7 +334,7 @@ services:
       additional_contexts:
         realworld-crud_bayt: service:realworld-crud_bayt
         realworld-served_bayt: service:realworld-served_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy_bayt
       args:
@@ -345,7 +345,7 @@ services:
     scale: 0
   realworld-caddy_srcs:
     build:
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy_srcs
       args:

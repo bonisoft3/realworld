@@ -4,7 +4,7 @@ services:
     build:
       additional_contexts:
         realworld-database: service:realworld-database
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.crud
       target: crud
       tags:
@@ -49,7 +49,7 @@ services:
     build:
       additional_contexts:
         realworld-database_bayt: service:realworld-database_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.crud
       target: crud_bayt
       args:

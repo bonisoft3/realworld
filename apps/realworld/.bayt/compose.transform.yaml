@@ -5,7 +5,7 @@ services:
       additional_contexts:
         realworld-redis: service:realworld-redis
         realworld-crud: service:realworld-crud
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.transform
       target: transform
       tags:
@@ -53,7 +53,7 @@ services:
       additional_contexts:
         realworld-redis_bayt: service:realworld-redis_bayt
         realworld-crud_bayt: service:realworld-crud_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.transform
       target: transform_bayt
       args:
@@ -64,7 +64,7 @@ services:
     scale: 0
   realworld-transform_srcs:
     build:
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.transform
       target: transform_srcs
       args:

@@ -4,7 +4,7 @@ services:
     build:
       additional_contexts:
         realworld-generate: service:realworld-generate
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.lint
       target: lint
       tags:
@@ -21,7 +21,7 @@ services:
       additional_contexts:
         realworld-generate_bayt: service:realworld-generate_bayt
         realworld-setup_bayt: service:realworld-setup_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.lint
       target: lint_bayt
       args:
@@ -35,7 +35,7 @@ services:
       additional_contexts:
         realworld-generate_srcs: service:realworld-generate_srcs
         realworld-setup_srcs: service:realworld-setup_srcs
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.lint
       target: lint_srcs
       args:

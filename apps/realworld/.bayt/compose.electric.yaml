@@ -4,7 +4,7 @@ services:
     build:
       additional_contexts:
         realworld-database: service:realworld-database
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.electric
       target: electric
       tags:
@@ -45,7 +45,7 @@ services:
     build:
       additional_contexts:
         realworld-database_bayt: service:realworld-database_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.electric
       target: electric_bayt
       args:

@@ -12,7 +12,7 @@ services:
         realworld-conduit: service:realworld-conduit
         realworld-transform: service:realworld-transform
         realworld-auth: service:realworld-auth
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch
       tags:
@@ -74,7 +74,7 @@ services:
         realworld-conduit_bayt: service:realworld-conduit_bayt
         realworld-transform_bayt: service:realworld-transform_bayt
         realworld-auth_bayt: service:realworld-auth_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch_bayt
       args:
