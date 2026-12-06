@@ -4,6 +4,7 @@ services:
     build:
       additional_contexts:
         realworld-database: service:realworld-database
+        realworld-migrate: service:realworld-migrate
       context: ".."
       dockerfile: .bayt/Dockerfile.electric
       target: electric
@@ -18,6 +19,8 @@ services:
       realworld-database:
         condition: service_healthy
         restart: true
+      realworld-migrate:
+        condition: service_completed_successfully
     environment:
       PORT: "3000"
       DATABASE_URL: >-
@@ -45,6 +48,7 @@ services:
     build:
       additional_contexts:
         realworld-database_bayt: service:realworld-database_bayt
+        realworld-migrate_bayt: service:realworld-migrate_bayt
       context: ".."
       dockerfile: .bayt/Dockerfile.electric
       target: electric_bayt

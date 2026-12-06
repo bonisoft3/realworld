@@ -53,7 +53,7 @@
     <span class="skel-bar skel-button"></span>
   </div>
 
-  <div class="sheet" data-live="me">
+  <div class="sheet" data-live="me" data-empty="{msg.visitor_here}">
     <template data-item>
       <div class="me">
         <a class="public-link role-meta-sm" data-route="profile" data-param-handle="{handle}"><span class="under" data-text="{msg.view_public_page}">View your public page</span> <span class="arrow" aria-hidden="true">→</span></a>
@@ -61,10 +61,9 @@
         <!-- Nested in the Me item, so no screen state stands for it: the
              sheet around it stays drawn whatever this finds. The FK from me.id
              is what makes a visible Me without its app_user row a case nothing
-             reaches; the sentence is the one the editor's byline already
-             gives the same fact. -->
+             reaches. -->
         <div class="you" data-live="app_user" data-filter="id=eq.{id}"
-             data-empty="{msg.session_gone}">
+             data-empty="{msg.visitor_here}">
           <div class="strip">
             <img class="avatar" src="{image_url}" alt="">
             <p class="name role-prose" dir="auto" data-text="{display_name}"></p>

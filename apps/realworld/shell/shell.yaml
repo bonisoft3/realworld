@@ -6,10 +6,12 @@ access:
     owner: id
     scope: private
   article:
+    owner: author_id
     scope: public
   article_tag:
     scope: public
   comment:
+    owner: author_id
     scope: public
   favorite:
     owner: user_id
@@ -31,7 +33,7 @@ access:
     scope: public
 app: realworld
 auth:
-  required: true
+  required: false
   service: /auth
   self:
     route: profile
@@ -80,9 +82,12 @@ native:
   - android
   - ios
 read:
+  me: lazy
   article: lazy
   article_tag: lazy
   comment: lazy
+  bookmark: lazy
+  follow: lazy
   article_stats: lazy
   tag_count: lazy
   favorite_index: lazy
@@ -129,7 +134,8 @@ routes:
       - empty
       - populated
       - populated-dark
-  - path: /reading-list
+  - access: private
+    path: /reading-list
     screen: reading-list
     nav:
       key: nav_reading_list
@@ -148,7 +154,8 @@ routes:
       - empty
       - populated
       - populated-dark
-  - keep: 0
+  - access: private
+    keep: 0
     path: /editor
     screen: editor
     nav:
@@ -169,7 +176,8 @@ routes:
       - validation-error
       - success
       - populated-dark
-  - path: /settings
+  - access: private
+    path: /settings
     screen: settings
     nav:
       label: Settings
@@ -418,6 +426,7 @@ schema:
       - defaulted: true
         name: author_id
         ref: app_user
+        subject: true
         type: uuid
         required: true
       - bounds:
@@ -495,30 +504,34 @@ schema:
           - article_id
           - tag
   comment:
-    durability: server
+    durability: live
     fields:
       - defaulted: true
         name: id
         pk: true
         type: uuid
         required: true
-      - name: article_id
+      - immutable: true
+        name: article_id
         ref: article
         type: uuid
         required: true
       - defaulted: true
         name: author_id
         ref: app_user
+        subject: true
         type: uuid
         required: true
       - bounds:
           sizeMin: 1
           sizeMax: 2000
+        immutable: true
         name: body
         type: string
         required: true
       - defaulted: true
         name: created_at
+        outputOnly: true
         type: timestamp
         required: true
   favorite:
@@ -532,6 +545,7 @@ schema:
       - defaulted: true
         name: user_id
         ref: app_user
+        subject: true
         type: uuid
         required: true
       - name: article_id
@@ -561,6 +575,7 @@ schema:
       - defaulted: true
         name: user_id
         ref: app_user
+        subject: true
         type: uuid
         required: true
       - name: article_id
@@ -587,6 +602,7 @@ schema:
       - defaulted: true
         name: follower_id
         ref: app_user
+        subject: true
         type: uuid
         required: true
       - name: followed_id
@@ -1086,6 +1102,7 @@ migrations:
   - services/database/migrations/016_edge_projections.sql
   - services/database/migrations/017_demo_content.sql
   - services/database/migrations/018_favorite_guard.sql
+  - services/database/migrations/799_field_behavior.sql
 pipelines:
   - fold: pipelines/favorite-recount.js
     key: article_id

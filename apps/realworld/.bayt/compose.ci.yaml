@@ -177,6 +177,7 @@ services:
         realworld-conduit_bayt: service:realworld-conduit_bayt
         realworld-transform_bayt: service:realworld-transform_bayt
         realworld-setup_bayt: service:realworld-setup_bayt
+        realworld-migrate_bayt: service:realworld-migrate_bayt
         realworld-check-favorites_bayt: service:realworld-check-favorites_bayt
       context: ".."
       dockerfile: .bayt/Dockerfile.ci

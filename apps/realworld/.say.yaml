@@ -49,11 +49,6 @@ say:
         priority: -2
         cmds:
           - do: 'use tools.nu [run-mise]; def --wrapped omnishell-bundle [...args] { let omnishell = (if ($env.OMNISHELL_DIR? | default '''') != '''' { $env.OMNISHELL_DIR } else { (run-mise where github:bonisoft3/omnishell | str trim) }); if (run-mise env --json | from json | get -o MONOREPO_COMPOSE_MODE | default '''') != '''' { run-mise tool-stub ((run-mise where github:bonisoft3/sayt | str trim) | path join task.toml) -t ($omnishell | path join .bayt Taskfile.yml) bayt:bundle } else if not ($omnishell | path join interpreter vendor mecha-client.js | path exists) { error make {msg: $"($omnishell) carries no interpreter/vendor/mecha-client.js, the terminal''s data-plane bundle an omnishell release ships"} } }; omnishell-bundle'
-      omnishell-bundle-cloudflare:
-        platform: cloudflare
-        priority: -2
-        cmds:
-          - do: 'use tools.nu [run-mise]; def --wrapped omnishell-bundle [...args] { let omnishell = (if ($env.OMNISHELL_DIR? | default '''') != '''' { $env.OMNISHELL_DIR } else { (run-mise where github:bonisoft3/omnishell | str trim) }); if (run-mise env --json | from json | get -o MONOREPO_COMPOSE_MODE | default '''') != '''' { run-mise tool-stub ((run-mise where github:bonisoft3/sayt | str trim) | path join task.toml) -t ($omnishell | path join .bayt Taskfile.yml) bayt:bundle } else if not ($omnishell | path join interpreter vendor mecha-client.js | path exists) { error make {msg: $"($omnishell) carries no interpreter/vendor/mecha-client.js, the terminal''s data-plane bundle an omnishell release ships"} } }; omnishell-bundle'
   lint:
     rulemap:
       auto-cue: null
@@ -66,7 +61,7 @@ say:
     rulemap:
       cloudflare:
         cmds:
-          - do: 'if ($env.SAY_RELEASE_ARGS_FROM? | is-empty) { use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); run-mise exec -- deno run -A --config ($pronto | path join bundle deno.json) ($pronto | path join bundle derived.ts) . --tables article_stats,favorite_index,tag_count --streams realworld-favorite-count,realworld-favorite-index,realworld-favorite-recount,realworld-tag-recount --out dist/derived.sql }'
+          - do: 'if ($env.SAY_RELEASE_ARGS_FROM? | is-empty) { use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); run-mise exec -- deno run -A --config ($pronto | path join bundle deno.json) ($pronto | path join bundle derived.ts) . --tables article_stats,comment,favorite_index,tag_count --streams realworld-favorite-count,realworld-favorite-index,realworld-favorite-recount,realworld-tag-recount --out dist/derived.sql }'
           - do: 'use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); let data = if ($env.SAY_RELEASE_ARGS_FROM? | is-not-empty) { [''--from'' $env.SAY_RELEASE_ARGS_FROM] } else { [''--derived'' ''dist/derived.sql''] }; run-mise exec -- deno run -A --config ($pronto | path join bundle deno.json) ($pronto | path join bundle edge.ts) . --omnishell (run-mise where github:bonisoft3/omnishell | str trim) --mecha (run-mise where github:bonisoft3/mecha | str trim) --out dist/cloudflare ...$data --ice-servers ''[{"urls":"stun:stun.cloudflare.com:3478"}]'' ...(if (''SAY_RELEASE_ARGS_DOMAIN'' in $env) { [''--domain'' $env.SAY_RELEASE_ARGS_DOMAIN] } else { ["--domain" "realworld.bonisoft3.com"] }) ...(if (''SAY_RELEASE_ARGS_SSR_ORIGIN'' in $env) { [''--ssr-origin'' $env.SAY_RELEASE_ARGS_SSR_ORIGIN] } else { [] }) ...(if (''SAY_RELEASE_ARGS_NAME'' in $env) { [''--name'' $env.SAY_RELEASE_ARGS_NAME] } else { ["--name" "realworld"] }) ...(if (''PRONTO_DEPLOYMENT'' in $env) { [''--deployment'' $env.PRONTO_DEPLOYMENT] } else { [] })'
           - do: 'if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | default "") in ["" "false" "0"] { release --skip=validate --clean } else { release --snapshot --skip=validate --clean }'
             use: ./release.nu
@@ -75,7 +70,7 @@ say:
       deployment-cloudflare:
         platform: cloudflare
         cmds:
-          - do: 'load-env {"PRONTO_DEPLOYMENT":"cloudflare","SAY_RELEASE_ARGS_NAME":"realworld"}; if ($env.SAY_RELEASE_ARGS_FROM? | is-empty) { use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); run-mise exec -- deno run -A --config ($pronto | path join bundle deno.json) ($pronto | path join bundle derived.ts) . --tables article_stats,favorite_index,tag_count --streams realworld-favorite-count,realworld-favorite-index,realworld-favorite-recount,realworld-tag-recount --out dist/derived.sql }'
+          - do: 'load-env {"PRONTO_DEPLOYMENT":"cloudflare","SAY_RELEASE_ARGS_NAME":"realworld"}; if ($env.SAY_RELEASE_ARGS_FROM? | is-empty) { use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); run-mise exec -- deno run -A --config ($pronto | path join bundle deno.json) ($pronto | path join bundle derived.ts) . --tables article_stats,comment,favorite_index,tag_count --streams realworld-favorite-count,realworld-favorite-index,realworld-favorite-recount,realworld-tag-recount --out dist/derived.sql }'
           - do: 'load-env {"PRONTO_DEPLOYMENT":"cloudflare","SAY_RELEASE_ARGS_NAME":"realworld"}; use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); let data = if ($env.SAY_RELEASE_ARGS_FROM? | is-not-empty) { [''--from'' $env.SAY_RELEASE_ARGS_FROM] } else { [''--derived'' ''dist/derived.sql''] }; run-mise exec -- deno run -A --config ($pronto | path join bundle deno.json) ($pronto | path join bundle edge.ts) . --omnishell (run-mise where github:bonisoft3/omnishell | str trim) --mecha (run-mise where github:bonisoft3/mecha | str trim) --out dist/cloudflare ...$data --ice-servers ''[{"urls":"stun:stun.cloudflare.com:3478"}]'' ...(if (''SAY_RELEASE_ARGS_DOMAIN'' in $env) { [''--domain'' $env.SAY_RELEASE_ARGS_DOMAIN] } else { ["--domain" "realworld.bonisoft3.com"] }) ...(if (''SAY_RELEASE_ARGS_SSR_ORIGIN'' in $env) { [''--ssr-origin'' $env.SAY_RELEASE_ARGS_SSR_ORIGIN] } else { [] }) ...(if (''SAY_RELEASE_ARGS_NAME'' in $env) { [''--name'' $env.SAY_RELEASE_ARGS_NAME] } else { ["--name" "realworld"] }) ...(if (''PRONTO_DEPLOYMENT'' in $env) { [''--deployment'' $env.PRONTO_DEPLOYMENT] } else { [] })'
           - do: 'load-env {"PRONTO_DEPLOYMENT":"cloudflare","SAY_RELEASE_ARGS_NAME":"realworld"}; if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | default "") in ["" "false" "0"] { release --skip=validate --clean } else { release --snapshot --skip=validate --clean }'
             use: ./release.nu
@@ -88,7 +83,7 @@ say:
         cmds:
           - do: 'use tools.nu [run-mise]; def --wrapped omnishell-bundle [...args] { let omnishell = (if ($env.OMNISHELL_DIR? | default '''') != '''' { $env.OMNISHELL_DIR } else { (run-mise where github:bonisoft3/omnishell | str trim) }); if (run-mise env --json | from json | get -o MONOREPO_COMPOSE_MODE | default '''') != '''' { run-mise tool-stub ((run-mise where github:bonisoft3/sayt | str trim) | path join task.toml) -t ($omnishell | path join .bayt Taskfile.yml) bayt:bundle } else if not ($omnishell | path join interpreter vendor mecha-client.js | path exists) { error make {msg: $"($omnishell) carries no interpreter/vendor/mecha-client.js, the terminal''s data-plane bundle an omnishell release ships"} } }; omnishell-bundle'
   self:
-    version: v0.49.7
+    version: v0.50.0
   doctor:
     do: 'use tools.nu [run-mise]; run-mise exec -- cue version; run-mise exec -- deno --version; run-mise where github:bonisoft3/pronto'
   build:

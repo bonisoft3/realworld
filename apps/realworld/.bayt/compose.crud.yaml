@@ -4,6 +4,7 @@ services:
     build:
       additional_contexts:
         realworld-database: service:realworld-database
+        realworld-migrate: service:realworld-migrate
       context: ".."
       dockerfile: .bayt/Dockerfile.crud
       target: crud
@@ -18,6 +19,8 @@ services:
       realworld-database:
         condition: service_healthy
         restart: true
+      realworld-migrate:
+        condition: service_completed_successfully
     environment:
       PGRST_DB_URI: >-
         postgres://authenticator:${AUTHENTICATOR_PASSWORD:-dev-authenticator-password}@database:5432/${POSTGRES_DB:-realworld}
@@ -49,6 +52,7 @@ services:
     build:
       additional_contexts:
         realworld-database_bayt: service:realworld-database_bayt
+        realworld-migrate_bayt: service:realworld-migrate_bayt
       context: ".."
       dockerfile: .bayt/Dockerfile.crud
       target: crud_bayt

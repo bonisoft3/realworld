@@ -105,12 +105,12 @@ services:
     profiles:
     - served-source
     scale: 1
-  auth:
+  migrate:
     extends:
-      file: ./compose.auth.yaml
-      service: realworld-auth
+      file: ./compose.migrate.yaml
+      service: realworld-migrate
     profiles:
-    - auth
+    - migrate
     scale: 1
   served:
     extends:
@@ -118,6 +118,13 @@ services:
       service: realworld-served
     profiles:
     - served
+    scale: 1
+  auth:
+    extends:
+      file: ./compose.auth.yaml
+      service: realworld-auth
+    profiles:
+    - auth
     scale: 1
   mesh-events:
     extends:

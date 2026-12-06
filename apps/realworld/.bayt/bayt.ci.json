@@ -502,6 +502,7 @@
         "./.bayt/compose.integrate.yaml",
         "./.bayt/compose.launch.yaml",
         "./.bayt/compose.mesh-events.yaml",
+        "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.redis.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.served-source.yaml",
@@ -551,6 +552,7 @@
         "./.bayt/compose.integrate.yaml",
         "./.bayt/compose.launch.yaml",
         "./.bayt/compose.mesh-events.yaml",
+        "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.redis.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.served-source.yaml",
@@ -589,6 +591,7 @@
         "conduit_srcs",
         "transform_srcs",
         "setup_srcs",
+        "migrate_srcs",
         "check-favorites_srcs"
       ],
       "transitiveCrossDeps": [
@@ -794,7 +797,8 @@
               "services/database/migrations/015_default_privileges.sql",
               "services/database/migrations/016_edge_projections.sql",
               "services/database/migrations/017_demo_content.sql",
-              "services/database/migrations/018_favorite_guard.sql"
+              "services/database/migrations/018_favorite_guard.sql",
+              "services/database/migrations/799_field_behavior.sql"
             ],
             "exclude": []
           }
@@ -887,6 +891,7 @@
         "./.bayt/compose.integrate.yaml",
         "./.bayt/compose.launch.yaml",
         "./.bayt/compose.mesh-events.yaml",
+        "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.redis.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.served-source.yaml",
@@ -939,6 +944,7 @@
     "conduit_srcs",
     "transform_srcs",
     "setup_srcs",
+    "migrate_srcs",
     "check-favorites_srcs"
   ],
   "transitiveCrossDeps": [],
@@ -960,6 +966,7 @@
     "./.bayt/compose.integrate.yaml",
     "./.bayt/compose.launch.yaml",
     "./.bayt/compose.mesh-events.yaml",
+    "./.bayt/compose.migrate.yaml",
     "./.bayt/compose.redis.yaml",
     "./.bayt/compose.served.yaml",
     "./.bayt/compose.served-source.yaml",
@@ -1255,7 +1262,8 @@
           "services/database/migrations/015_default_privileges.sql",
           "services/database/migrations/016_edge_projections.sql",
           "services/database/migrations/017_demo_content.sql",
-          "services/database/migrations/018_favorite_guard.sql"
+          "services/database/migrations/018_favorite_guard.sql",
+          "services/database/migrations/799_field_behavior.sql"
         ],
         "exclude": []
       }
@@ -1308,6 +1316,15 @@
           "[.]tool-versions",
           "[m]ise.local.toml"
         ],
+        "exclude": []
+      }
+    },
+    {
+      "name": "migrate_srcs",
+      "project": "realworld",
+      "dir": ".",
+      "outs": {
+        "globs": [],
         "exclude": []
       }
     },

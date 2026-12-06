@@ -216,7 +216,8 @@
         "./.bayt/compose.transform.yaml",
         "./.bayt/compose.redis.yaml",
         "./.bayt/compose.crud.yaml",
-        "./.bayt/compose.database.yaml"
+        "./.bayt/compose.database.yaml",
+        "./.bayt/compose.migrate.yaml"
       ]
     },
     "outs": {
@@ -247,7 +248,8 @@
         "./.bayt/compose.transform.yaml",
         "./.bayt/compose.redis.yaml",
         "./.bayt/compose.crud.yaml",
-        "./.bayt/compose.database.yaml"
+        "./.bayt/compose.database.yaml",
+        "./.bayt/compose.migrate.yaml"
       ]
     },
     "srcs": {
@@ -283,7 +285,8 @@
         "./.bayt/compose.transform.yaml",
         "./.bayt/compose.redis.yaml",
         "./.bayt/compose.crud.yaml",
-        "./.bayt/compose.database.yaml"
+        "./.bayt/compose.database.yaml",
+        "./.bayt/compose.migrate.yaml"
       ]
     }
   },
@@ -306,7 +309,8 @@
     "./.bayt/compose.transform.yaml",
     "./.bayt/compose.redis.yaml",
     "./.bayt/compose.crud.yaml",
-    "./.bayt/compose.database.yaml"
+    "./.bayt/compose.database.yaml",
+    "./.bayt/compose.migrate.yaml"
   ],
   "chainedDeps": [
     {

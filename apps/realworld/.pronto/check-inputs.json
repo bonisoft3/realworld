@@ -346,7 +346,7 @@
       },
       "name": "Me",
       "ir": "Me",
-      "read": "eager",
+      "read": "lazy",
       "table": "me",
       "id": "0xa590918c3d7bc870",
       "fields": [
@@ -390,7 +390,9 @@
     },
     "Article": {
       "access": {
-        "scope": "public"
+        "scope": "private",
+        "owner": "author_id",
+        "anyone": "reader"
       },
       "name": "Article",
       "ir": "Article",
@@ -673,7 +675,9 @@
     },
     "Comment": {
       "access": {
-        "scope": "public"
+        "scope": "private",
+        "owner": "author_id",
+        "anyone": "reader"
       },
       "name": "Comment",
       "ir": "Comment",
@@ -697,7 +701,8 @@
           "type": "uuid",
           "pk": false,
           "required": true,
-          "ref": "article"
+          "ref": "article",
+          "immutable": true
         },
         {
           "name": "author_id",
@@ -716,6 +721,7 @@
           "type": "string",
           "pk": false,
           "required": true,
+          "immutable": true,
           "cel": "this.trim().size() > 0 && this.size() <= 2000"
         },
         {
@@ -725,12 +731,13 @@
           "type": "timestamp",
           "pk": false,
           "required": true,
-          "default": "now()"
+          "default": "now()",
+          "outputOnly": true
         }
       ],
       "seed": [],
-      "durability": "server",
-      "level": "replicated",
+      "durability": "live",
+      "level": "compensable",
       "server": true,
       "writers": [
         {
@@ -1005,7 +1012,7 @@
       },
       "name": "Bookmark",
       "ir": "Bookmark",
-      "read": "eager",
+      "read": "lazy",
       "table": "bookmark",
       "id": "0x9f9da42612642009",
       "fields": [
@@ -1162,7 +1169,7 @@
       },
       "name": "Follow",
       "ir": "Follow",
-      "read": "eager",
+      "read": "lazy",
       "table": "follow",
       "id": "0xd0b18b1f685bdf9c",
       "fields": [

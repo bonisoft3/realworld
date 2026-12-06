@@ -4,6 +4,7 @@ services:
     build:
       additional_contexts:
         realworld-setup: service:realworld-setup
+        realworld-migrate: service:realworld-migrate
         realworld-database: service:realworld-database
       context: ".."
       dockerfile: .bayt/Dockerfile.ci-replay
@@ -22,6 +23,7 @@ services:
       additional_contexts:
         realworld-setup_bayt: service:realworld-setup_bayt
         realworld-database_bayt: service:realworld-database_bayt
+        realworld-migrate_bayt: service:realworld-migrate_bayt
       context: ".."
       dockerfile: .bayt/Dockerfile.ci-replay
       target: ci-replay_bayt

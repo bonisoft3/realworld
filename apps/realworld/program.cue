@@ -54,8 +54,9 @@ code: pronto.#App & {
 		catalogues: _catalogues
 	}
 	// Passed to shell.yaml verbatim; presence also switches the cluster's auth
-	// plane on (auth service, roles, auth_uid(), service token). The gate is
-	// binary and Conduit gates every screen (ir decision-auth-deviation).
+	// plane on (auth service, roles, auth_uid(), service token). A visitor
+	// reads without a session, and their first write makes them a guest
+	// (ir decision-auth-deviation).
 	// `self` is what the strip needs to name a reader and lead somewhere: their
 	// own public page, and the column their chosen name lives in
 	// (ir decision-identity-chrome).
@@ -66,7 +67,7 @@ code: pronto.#App & {
 	}
 
 	capabilities: auth: {
-		required: true
+		required: false
 		service:  "/auth"
 		self: {
 			route: "profile"
@@ -147,7 +148,7 @@ code: pronto.#App & {
 			id: "0x899a3c66fba1e59d"
 			table: "article"
 			durability: "server"
-			access: {scope: "public"}
+			access: {scope: "private", owner: "author_id", anyone: "reader"}
 			fields: [
 				// The shell mints ids client-side; the default is the backstop.
 				{ordinal: 1, name: "id", type: "uuid", pk: true, default: "gen_random_uuid()"},
@@ -206,16 +207,18 @@ code: pronto.#App & {
 		Comment: {
 			id: "0xc11aa0c88f8ccab7"
 			table: "comment"
-			durability: "server"
-			access: {scope: "public"}
+			durability: "live"
+			// Read by everyone, deleted by its author, and never edited: what
+			// it says and what it is under are immutable.
+			access: {scope: "private", owner: "author_id", anyone: "reader"}
 			fields: [
 				{ordinal: 1, name: "id", type: "uuid", pk: true, default: "gen_random_uuid()"},
-				{ordinal: 2, name: "article_id", type: "uuid", ref: "article"},
+				{ordinal: 2, name: "article_id", type: "uuid", ref: "article", immutable: true},
 				{ordinal: 3, name: "author_id", type: "uuid", ref: "app_user", default: "auth_uid()"},
 				// Plain text, not markdown: a markdown reply is a formatting surface
 				// the brief scopes out (ir decision-comment-plain-text).
-				{ordinal: 4, name: "body", type: "string", cel: "this.trim().size() > 0 && this.size() <= 2000"},
-				{ordinal: 5, name: "created_at", type: "timestamp", default: "now()"},
+				{ordinal: 4, name: "body", type: "string", immutable: true, cel: "this.trim().size() > 0 && this.size() <= 2000"},
+				{ordinal: 5, name: "created_at", type: "timestamp", default: "now()", outputOnly: true},
 			]
 			indexes: [{on: "article_id"}]
 		}
@@ -1144,7 +1147,7 @@ code: pronto.#App & {
 		}
 		"test-signout-return": {
 			of: "auth"
-			says: "Signing out clears the token and a store request made afterwards is refused rather than answered; signing back in re-issues the same sub, and because every article, follow and favorite is a Postgres row scoped by auth_uid() and nothing is client-local, the first loads return the state exactly as it was left."
+			says: "Signing out clears the token and returns to reading as a visitor: the community still reads, and a write made afterwards is refused rather than answered; signing back in re-issues the same sub, and because every article, follow and favorite is a Postgres row scoped by auth_uid() and nothing is client-local, the first loads return the state exactly as it was left."
 			given: {token: null}
 			when:  "signout"
 			then:  "error.kind == 'unauthorized' && output == null"
@@ -1200,7 +1203,7 @@ code: pronto.#App & {
 		}
 		"test-author-only-writes": {
 			of: "Article"
-			says: "The author's save lands; anybody else's is refused by the 011 policy and the row is untouched — title, body and update stamp all as they were. Delete behaves the same way, which is what makes the hand-typed edit route safe to render."
+			says: "The author's save lands; anybody else's is refused by the row's policy and the row is untouched — title, body and update stamp all as they were. Delete behaves the same way, which is what makes the hand-typed edit route safe to render."
 			given: {id: "9d2f6c81-1b3a-4e57-8c20-5f4b7a9e0d13", title_before: "Market run", body_before: "Saturday, before ten.", updated_at_before: "2026-07-30T10:00:00Z"}
 			when:  "update"
 			then:  "error.kind == 'rls_denied' && output.row.title == input.title_before && output.row.body == input.body_before && output.row.updated_at == input.updated_at_before"
@@ -1242,7 +1245,7 @@ code: pronto.#App & {
 		}
 		"test-comment-remove": {
 			of: "Comment"
-			says: "The writer's × removes the comment and the list closes over it; anybody else's delete is refused and the comment stays. There is no UPDATE arm at all, so a comment can be withdrawn but never quietly rewritten."
+			says: "The writer's × removes the comment and the list closes over it; anybody else's delete is refused and the comment stays. Its article and its words are immutable, so a comment can be withdrawn but never quietly rewritten."
 			given: {id: "c1a4e7b2-5d38-4f60-9c11-2e8a7b3d4f05"}
 			when:  "delete"
 			then:  "error == null && output.comments.all(c, c.id != input.id)"

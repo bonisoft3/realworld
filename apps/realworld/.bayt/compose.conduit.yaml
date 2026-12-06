@@ -5,8 +5,9 @@ services:
       additional_contexts:
         realworld-database: service:realworld-database
         realworld-mesh-events: service:realworld-mesh-events
+        realworld-migrate: service:realworld-migrate
         libraries_mecha-conduit-image: >-
-          ${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-conduit:0.44.0@sha256:874fec022548b05af6ad5783a848eaf4fa58bb23dcd107f627b3a4b6c00b3ad3}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-conduit-image}
+          ${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-conduit:0.47.0@sha256:4f0795b9f97350bede1dbaa9533e773691adf0dd8f95a6a9babc6ba08312d422}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-conduit-image}
       context: ".."
       dockerfile: .bayt/Dockerfile.conduit
       target: conduit
@@ -23,6 +24,8 @@ services:
         restart: true
       realworld-mesh-events:
         condition: service_started
+      realworld-migrate:
+        condition: service_completed_successfully
     develop:
       watch:
       - action: sync+restart
@@ -56,6 +59,7 @@ services:
       additional_contexts:
         realworld-database_bayt: service:realworld-database_bayt
         realworld-mesh-events_bayt: service:realworld-mesh-events_bayt
+        realworld-migrate_bayt: service:realworld-migrate_bayt
       context: ".."
       dockerfile: .bayt/Dockerfile.conduit
       target: conduit_bayt

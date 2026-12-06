@@ -497,6 +497,7 @@
         "./.bayt/compose.generate.yaml",
         "./.bayt/compose.launch.yaml",
         "./.bayt/compose.mesh-events.yaml",
+        "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.redis.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.setup.yaml"
@@ -541,6 +542,7 @@
         "./.bayt/compose.generate.yaml",
         "./.bayt/compose.launch.yaml",
         "./.bayt/compose.mesh-events.yaml",
+        "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.redis.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.setup.yaml"
@@ -600,6 +602,7 @@
     "./.bayt/compose.generate.yaml",
     "./.bayt/compose.launch.yaml",
     "./.bayt/compose.mesh-events.yaml",
+    "./.bayt/compose.migrate.yaml",
     "./.bayt/compose.redis.yaml",
     "./.bayt/compose.served.yaml",
     "./.bayt/compose.setup.yaml"
@@ -794,7 +797,8 @@
           "services/database/migrations/015_default_privileges.sql",
           "services/database/migrations/016_edge_projections.sql",
           "services/database/migrations/017_demo_content.sql",
-          "services/database/migrations/018_favorite_guard.sql"
+          "services/database/migrations/018_favorite_guard.sql",
+          "services/database/migrations/799_field_behavior.sql"
         ],
         "exclude": []
       }

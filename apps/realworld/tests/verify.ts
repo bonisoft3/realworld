@@ -21,8 +21,9 @@ async function ready(page: any, screen: string) {
   }, screen, { timeout: 45_000 });
 }
 
-async function readRows(page: any, base: string, path: string, token: string) {
-  const response = await page.request.get(`${base}/crud/${path}`, { headers: { Authorization: `Bearer ${token}` } });
+// With no token, as a visitor reads.
+async function readRows(page: any, base: string, path: string, token?: string) {
+  const response = await page.request.get(`${base}/crud/${path}`, token ? { headers: { Authorization: `Bearer ${token}` } } : {});
   if (!response.ok()) throw new Error(`fixture read failed: ${response.status()}`);
   return await response.json();
 }
@@ -33,15 +34,14 @@ const home: JourneyItem = {
     const base = String(ctx?.baseUrl);
     const response = await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
     if (!response || response.status() !== 200) throw new Error("home: navigation failed");
-    await page.locator(".login-guest").click();
     await ready(page, "home");
-    const session = await page.evaluate(() => JSON.parse(localStorage.getItem("pronto-token") ?? "null"));
-    if (!session?.token || !session.user?.guest) throw new Error("guest sign-in did not establish a session");
-    const articles = await readRows(page, base, "article?select=id,slug,title,created_at,author_id&id=eq.d3b00001-0000-4000-8000-000000000001", session.token);
+    // A visitor reads with no session, and none is made for them.
+    if (await page.evaluate(() => localStorage.getItem("pronto-token")) !== null) throw new Error("reading the community made a session");
+    const articles = await readRows(page, base, "article?select=id,slug,title,created_at,author_id&id=eq.d3b00001-0000-4000-8000-000000000001");
     const article = articles[0];
     if (!article?.slug || !article?.title || !article?.created_at || !article?.author_id) throw new Error("no seeded article to verify");
-    const authors = await readRows(page, base, `app_user?select=handle&id=eq.${encodeURIComponent(article.author_id)}`, session.token);
-    const tags = await readRows(page, base, `article_tag?select=tag&article_id=eq.${encodeURIComponent(article.id)}&limit=1`, session.token);
+    const authors = await readRows(page, base, `app_user?select=handle&id=eq.${encodeURIComponent(article.author_id)}`);
+    const tags = await readRows(page, base, `article_tag?select=tag&article_id=eq.${encodeURIComponent(article.id)}&limit=1`);
     if (!authors[0]?.handle || !tags[0]?.tag) throw new Error("seeded article lacks its author or a tag");
     seed = { ...article, handle: authors[0].handle, tag: tags[0].tag };
     await page.locator(".screen[data-screen=home] .preview-title").first().waitFor({ state: "visible", timeout: 45_000 });
@@ -97,18 +97,64 @@ const edit = airlock<{ id: string; token: string; base: string }>({
   },
 });
 
+// A visitor's first write makes them a guest where they stand, and the
+// comment is theirs: shown at once, and removed by its writer.
+const comment = airlock<{ body: string; base: string; token: () => Promise<string | null> }>({
+  screen: "article",
+  accepts: "accept-comment-add",
+  replaces: true,
+  async execute(page, ctx) {
+    const base = String(ctx?.baseUrl);
+    if (!seed) throw new Error("home did not resolve the seed");
+    await navigate(page, base, `/article/${enc(seed.slug)}`, "article");
+    await page.getByText(seed.title, { exact: true }).first().waitFor({ state: "visible", timeout: 45_000 });
+    const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("pronto-token") ?? "null"));
+    if (await stored() !== null) throw new Error("reading an article made a session");
+    const state = { body: `Verification comment ${crypto.randomUUID()}`, base, token: async () => (await stored())?.token ?? null };
+    // Before the gesture: a comment the cluster took and the screen never
+    // showed is still removed.
+    ctx?.recordState?.(state);
+    await page.locator('[data-form="leave-comment"] textarea[name="body"]').fill(state.body);
+    await page.locator('[data-form="leave-comment"] button[type="submit"]').click();
+    const shown = page.locator(".comment", { hasText: state.body });
+    await shown.waitFor({ state: "visible", timeout: 45_000 });
+    // Its date is the cluster's, so it shows once the write is confirmed: a
+    // write removed while still pending is sent again by the next load.
+    await shown.locator('time.date:not([datetime=""])').waitFor({ state: "visible", timeout: 45_000 });
+    const session = await stored();
+    if (!session?.token || !session.user?.guest) throw new Error("the comment did not make its writer a guest");
+    const rows = await readRows(page, base, `comment?select=author_id&body=eq.${enc(state.body)}`);
+    if (rows.length !== 1) throw new Error("the comment did not reach the cluster");
+    if (rows[0].author_id !== session.user.id) throw new Error("the comment is not its writer's");
+    return state;
+  },
+  async rollback(state) {
+    if (!state) return;
+    const token = await state.token();
+    // With no session nothing was sent.
+    if (token === null) return;
+    const mine = `${state.base}/crud/comment?body=eq.${enc(state.body)}`;
+    const response = await fetch(mine, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+    if (!response.ok) throw new Error(`fixture cleanup failed: ${response.status}`);
+    const check = await fetch(`${mine}&select=id`);
+    if (!check.ok || (await check.json()).length !== 0) throw new Error("fixture comment remains after cleanup");
+  },
+});
+
 export const journeys = [
+  // As a visitor, with no session.
   home,
-  pathJourney("feed", () => "/feed"),
-  pathJourney("reading-list", () => "/reading-list"),
-  pathJourney("editor", () => "/editor"),
-  pathJourney("settings", () => "/settings"),
   pathJourney("older", () => `/older/${enc(seed.created_at)}`),
-  pathJourney("feed-older", () => `/feed/older/${enc(seed.created_at)}`),
-  pathJourney("article", () => `/article/${enc(seed.slug)}`, () => seed.title),
-  edit,
   pathJourney("profile", () => `/profile/${enc(seed.handle)}`),
   pathJourney("profile-favorites", () => `/profile/${enc(seed.handle)}/favorites`),
   pathJourney("tag", () => `/tag/${enc(seed.tag)}`, () => seed.title),
   pathJourney("search", () => `/search/${enc("wonder")}`, () => seed.title),
+  // The first write, and from there as the guest it made.
+  comment,
+  pathJourney("feed", () => "/feed"),
+  pathJourney("feed-older", () => `/feed/older/${enc(seed.created_at)}`),
+  pathJourney("reading-list", () => "/reading-list"),
+  pathJourney("editor", () => "/editor"),
+  pathJourney("settings", () => "/settings"),
+  edit,
 ];

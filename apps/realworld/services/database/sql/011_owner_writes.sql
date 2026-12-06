@@ -1,19 +1,6 @@
--- Owner writes over public-read tables (ir decision-public-read-owner-writes).
--- #Access has no "everyone reads, the owner writes" mode. public-read emits a
--- SELECT arm and the service catch-all and nothing else, so these three tables
--- would refuse every form insert as declared. The arms arrive here, additively:
--- RLS policies are PERMISSIVE and OR together, and nothing above is dropped
--- because public-read put nothing there. The rejected alternative — declaring
--- `owned` and widening SELECT in SQL — is a booby trap: emit.cue mirrors the
--- DECLARED mode into shell.yaml and the browser re-applies it on every locally
--- translated read, so the same table would mean "mine" in-tab and "everyone's"
--- server-side. The rule: the declared mode is the mode the client must believe;
--- widen only where the mirror already allows, narrow freely.
---
--- Two absences are deliberate. `comment` gets no UPDATE arm — editing a comment
--- is out of scope, and the missing policy is what keeps that true even if a form
--- ever appears. `article_tag` gets no arm at all: every row of it belongs to the
--- 013 trigger (ir decision-article-tag-trigger).
+-- The owner's write over app_user, a public-read table whose row is its
+-- reader's by its own id, which #Access cannot name as an owner column.
+-- `article` and `comment` declare theirs (`anyone: "reader"`).
 --
 -- Idempotent via DROP POLICY IF EXISTS; initdb replays this on a fresh volume.
 
@@ -21,25 +8,6 @@ SET lock_timeout = '5s';
 SET statement_timeout = '60s';
 
 BEGIN;
-
-DROP POLICY IF EXISTS article_app_user_insert ON article;
-CREATE POLICY article_app_user_insert ON article FOR INSERT TO app_user
-  WITH CHECK (author_id = auth_uid());
--- WITH CHECK is narrowing over what `owned` would emit: without it a hand-made
--- PATCH could reassign author_id and hand the piece to somebody else.
-DROP POLICY IF EXISTS article_app_user_update ON article;
-CREATE POLICY article_app_user_update ON article FOR UPDATE TO app_user
-  USING (author_id = auth_uid()) WITH CHECK (author_id = auth_uid());
-DROP POLICY IF EXISTS article_app_user_delete ON article;
-CREATE POLICY article_app_user_delete ON article FOR DELETE TO app_user
-  USING (author_id = auth_uid());
-
-DROP POLICY IF EXISTS comment_app_user_insert ON comment;
-CREATE POLICY comment_app_user_insert ON comment FOR INSERT TO app_user
-  WITH CHECK (author_id = auth_uid());
-DROP POLICY IF EXISTS comment_app_user_delete ON comment;
-CREATE POLICY comment_app_user_delete ON comment FOR DELETE TO app_user
-  USING (author_id = auth_uid());
 
 DROP POLICY IF EXISTS app_user_app_user_update ON app_user;
 CREATE POLICY app_user_app_user_update ON app_user FOR UPDATE TO app_user

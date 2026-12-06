@@ -8,6 +8,8 @@ CALL rls_protect('app_user');
 ALTER TABLE app_user ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS app_user_app_user_select ON app_user;
 CREATE POLICY app_user_app_user_select ON app_user FOR SELECT TO app_user USING (true);
+DROP POLICY IF EXISTS app_user_anon_select ON app_user;
+CREATE POLICY app_user_anon_select ON app_user FOR SELECT TO anon USING (true);
 DROP POLICY IF EXISTS app_user_service_all ON app_user;
 CREATE POLICY app_user_service_all ON app_user FOR ALL TO service USING (true) WITH CHECK (true);
 
@@ -28,6 +30,14 @@ CALL rls_protect('article');
 ALTER TABLE article ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS article_app_user_select ON article;
 CREATE POLICY article_app_user_select ON article FOR SELECT TO app_user USING (true);
+DROP POLICY IF EXISTS article_anon_select ON article;
+CREATE POLICY article_anon_select ON article FOR SELECT TO anon USING (true);
+DROP POLICY IF EXISTS article_app_user_insert ON article;
+CREATE POLICY article_app_user_insert ON article FOR INSERT TO app_user WITH CHECK (article.author_id = auth_uid());
+DROP POLICY IF EXISTS article_app_user_update ON article;
+CREATE POLICY article_app_user_update ON article FOR UPDATE TO app_user USING (article.author_id = auth_uid());
+DROP POLICY IF EXISTS article_app_user_delete ON article;
+CREATE POLICY article_app_user_delete ON article FOR DELETE TO app_user USING (article.author_id = auth_uid());
 DROP POLICY IF EXISTS article_service_all ON article;
 CREATE POLICY article_service_all ON article FOR ALL TO service USING (true) WITH CHECK (true);
 
@@ -35,6 +45,8 @@ CALL rls_protect('article_tag');
 ALTER TABLE article_tag ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS article_tag_app_user_select ON article_tag;
 CREATE POLICY article_tag_app_user_select ON article_tag FOR SELECT TO app_user USING (true);
+DROP POLICY IF EXISTS article_tag_anon_select ON article_tag;
+CREATE POLICY article_tag_anon_select ON article_tag FOR SELECT TO anon USING (true);
 DROP POLICY IF EXISTS article_tag_service_all ON article_tag;
 CREATE POLICY article_tag_service_all ON article_tag FOR ALL TO service USING (true) WITH CHECK (true);
 
@@ -42,6 +54,14 @@ CALL rls_protect('comment');
 ALTER TABLE comment ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS comment_app_user_select ON comment;
 CREATE POLICY comment_app_user_select ON comment FOR SELECT TO app_user USING (true);
+DROP POLICY IF EXISTS comment_anon_select ON comment;
+CREATE POLICY comment_anon_select ON comment FOR SELECT TO anon USING (true);
+DROP POLICY IF EXISTS comment_app_user_insert ON comment;
+CREATE POLICY comment_app_user_insert ON comment FOR INSERT TO app_user WITH CHECK (comment.author_id = auth_uid());
+DROP POLICY IF EXISTS comment_app_user_update ON comment;
+CREATE POLICY comment_app_user_update ON comment FOR UPDATE TO app_user USING (comment.author_id = auth_uid());
+DROP POLICY IF EXISTS comment_app_user_delete ON comment;
+CREATE POLICY comment_app_user_delete ON comment FOR DELETE TO app_user USING (comment.author_id = auth_uid());
 DROP POLICY IF EXISTS comment_service_all ON comment;
 CREATE POLICY comment_service_all ON comment FOR ALL TO service USING (true) WITH CHECK (true);
 
@@ -101,6 +121,8 @@ CALL rls_protect('article_stats');
 ALTER TABLE article_stats ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS article_stats_app_user_select ON article_stats;
 CREATE POLICY article_stats_app_user_select ON article_stats FOR SELECT TO app_user USING (true);
+DROP POLICY IF EXISTS article_stats_anon_select ON article_stats;
+CREATE POLICY article_stats_anon_select ON article_stats FOR SELECT TO anon USING (true);
 DROP POLICY IF EXISTS article_stats_service_all ON article_stats;
 CREATE POLICY article_stats_service_all ON article_stats FOR ALL TO service USING (true) WITH CHECK (true);
 
@@ -108,6 +130,8 @@ CALL rls_protect('tag_count');
 ALTER TABLE tag_count ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tag_count_app_user_select ON tag_count;
 CREATE POLICY tag_count_app_user_select ON tag_count FOR SELECT TO app_user USING (true);
+DROP POLICY IF EXISTS tag_count_anon_select ON tag_count;
+CREATE POLICY tag_count_anon_select ON tag_count FOR SELECT TO anon USING (true);
 DROP POLICY IF EXISTS tag_count_service_all ON tag_count;
 CREATE POLICY tag_count_service_all ON tag_count FOR ALL TO service USING (true) WITH CHECK (true);
 
@@ -115,6 +139,8 @@ CALL rls_protect('favorite_index');
 ALTER TABLE favorite_index ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS favorite_index_app_user_select ON favorite_index;
 CREATE POLICY favorite_index_app_user_select ON favorite_index FOR SELECT TO app_user USING (true);
+DROP POLICY IF EXISTS favorite_index_anon_select ON favorite_index;
+CREATE POLICY favorite_index_anon_select ON favorite_index FOR SELECT TO anon USING (true);
 DROP POLICY IF EXISTS favorite_index_service_all ON favorite_index;
 CREATE POLICY favorite_index_service_all ON favorite_index FOR ALL TO service USING (true) WITH CHECK (true);
 

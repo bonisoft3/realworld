@@ -30,9 +30,11 @@ include:
   required: false
 - path: ./compose.served-source.yaml
   required: false
-- path: ./compose.auth.yaml
+- path: ./compose.migrate.yaml
   required: false
 - path: ./compose.served.yaml
+  required: false
+- path: ./compose.auth.yaml
   required: false
 - path: ./compose.mesh-events.yaml
   required: false

@@ -21,7 +21,9 @@ const mountEditor = (tables: Record<string, Row[]> = world()) =>
     seed: SEED,
     epoch: EPOCH,
     tables,
-    cluster: { me: "u-me" },
+    // The slug is the database's (a generated column): an article the reader
+    // writes is theirs, so it joins their own regions, which bind it.
+    cluster: { me: "u-me", defaults: { article: { slug: "new-horizons" } } },
   });
 
 Deno.test({

@@ -198,10 +198,51 @@ processes:
     shutdown:
       signal: 2
       timeout_seconds: 5
+  migrate:
+    depends_on:
+      database:
+        condition: process_healthy
+    entrypoint:
+    - mise
+    - x
+    - --
+    - nu
+    - -c
+    - >-
+      let os = (match $$nu.os-info.name { 'macos' => 'macos', 'windows' => 'windows',
+      _ => 'linux' }); let dir = (if (($$env.PRONTO_REPLAY_PGROLL_DIR? | default '')
+      != '') { $$env.PRONTO_REPLAY_PGROLL_DIR } else if ('/pgroll' | path exists) {
+      '/pgroll' } else { let d = (($$env.BAYT_LOCAL_WORK_DIR? | default $$nu.temp-dir) |
+      path join 'pgroll'); rm -rf $$d; mkdir $$d; let m = (open .bayt/bayt.migrate.json |
+      get dockerfile); ($$m | get -o copy | default []) | each {|c| cp ($$c.srcs.0)
+      ($$d | path join ($$c.dst | path basename)) } | ignore; ($$m | get -o epilogue |
+      default []) | each {|e| let lines = ($$e | lines); if ($$lines.0 | str starts-with
+      "COPY <<'PGROLL' /tmp/") { let name = ($$lines.0 | parse "COPY <<'PGROLL'
+      /tmp/{name}.parts" | get 0.name); ($$lines | skip 1 | take while {|l| $$l != "PGROLL" }
+      | str join "" | decode base64) | save --raw -f ($$d | path join $$name) } else if
+      ($$lines.0 | str starts-with "COPY <<'PGROLL' /pgroll/") { let name = ($$lines.0
+      | parse "COPY <<'PGROLL' /pgroll/{name}" | get 0.name); $$lines.1 | save --raw
+      -f ($$d | path join $$name) } else if ($$lines.0 | str starts-with "COPY
+      <<'RECONCILE' /pgroll/") { let name = ($$lines.0 | parse "COPY <<'RECONCILE'
+      /pgroll/{name}" | get 0.name); ($$lines | skip 1 | drop 1 | str join "\\n") | save --raw -f
+      ($$d | path join $$name) } } | ignore; $$d }); let script = (if
+      (($$env.PRONTO_MIGRATE_SH? | default '') != '') { $$env.PRONTO_MIGRATE_SH } else if
+      ('services/migrate/migrate.nu' | path exists) { 'services/migrate/migrate.nu' } else if
+      ('/migrate.sh' | path exists) and ($$os != 'windows') { '/migrate.sh' } else { ((^mise
+      where github:bonisoft3/mecha | str trim) | path join 'services/migrate/migrate.nu')
+      }); if ($$script | str ends-with '.nu') { ^nu $$script $$dir 00_initdb } else {
+      ^bash $$script $$dir 00_initdb }
+    availability:
+      exit_on_skipped: true
+    environment:
+    - >-
+      DATABASE_URL=postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@127.0.0.1:${DATABASE_PG_PORT:-19241}/${POSTGRES_DB:-realworld}?sslmode=disable
   auth:
     depends_on:
       database:
         condition: process_healthy
+      migrate:
+        condition: process_completed_successfully
     entrypoint:
     - mise
     - x
@@ -216,6 +257,8 @@ processes:
     - AUTH_STATEMENT_TIMEOUT_MS=5000
     - >-
       DATABASE_URL=postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@127.0.0.1:${DATABASE_PG_PORT:-19241}/${POSTGRES_DB:-realworld}
+    - ELECTRIC_SECRET=${ELECTRIC_SECRET:-dev-electric-secret}
+    - ELECTRIC_URL=http://127.0.0.1:${ELECTRIC_HTTP_PORT:-24234}
     - NATIVE_SCHEMES=${NATIVE_SCHEMES:-}
     - PGRST_JWT_SECRET=${PGRST_JWT_SECRET:-mecha-dev-secret-please-override-32ch}
     - PORT=${AUTH_HTTP_PORT:-28423}
@@ -276,6 +319,8 @@ processes:
         condition: process_healthy
       mesh-events:
         condition: process_started
+      migrate:
+        condition: process_completed_successfully
       "bayt:httpcheck":
         condition: process_completed_successfully
     entrypoint:
@@ -307,6 +352,8 @@ processes:
     depends_on:
       database:
         condition: process_healthy
+      migrate:
+        condition: process_completed_successfully
       "bayt:httpcheck":
         condition: process_completed_successfully
     entrypoint:
@@ -342,6 +389,8 @@ processes:
     depends_on:
       database:
         condition: process_healthy
+      migrate:
+        condition: process_completed_successfully
       "bayt:httpcheck":
         condition: process_completed_successfully
     entrypoint:

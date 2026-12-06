@@ -1,9 +1,13 @@
 import { load } from "../../../plugins/omnishell/interpreter/vendor/js-yaml.js";
 
-Deno.test("RealWorld's gated door uses guest and passkey without social credentials", async () => {
+Deno.test("RealWorld is read without a session, and its door offers guest and passkey without social credentials", async () => {
   const shell = load(await Deno.readTextFile(new URL("../shell/shell.yaml", import.meta.url)));
-  if (shell.auth.required !== true || shell.auth.mode !== "passkey" || shell.auth.service !== "/auth") {
-    throw new Error("the door must require authentication through the passkey-capable local auth service");
+  if (shell.auth.required !== false || shell.auth.mode !== "passkey" || shell.auth.service !== "/auth") {
+    throw new Error("a visitor reads without a session, and signs in through the passkey-capable local auth service");
+  }
+  const own = shell.routes.filter((r: { access?: string }) => r.access === "private").map((r: { screen: string }) => r.screen);
+  if (own.join(",") !== "reading-list,editor,settings") {
+    throw new Error(`the screens that are a reader's own stay out of the index, and no other: ${own}`);
   }
   if (shell.auth.providers?.length || JSON.stringify(shell).includes("CLIENT_SECRET")) {
     throw new Error("Cloudflare's door must not offer social providers or embed credentials");

@@ -47,12 +47,10 @@
     </div>
   </div>
 
-  <!-- me is the reader's own row and a signed token is not proof it still
-       exists: a session outlives the account it names, and then every
-       me-shaped surface reads empty while the app carries on. The sentence
-       is the only thing here that can say so. -->
+  <!-- me is empty for a visitor, who may still write: publishing makes
+       them a guest. The sentence says who they are until then. -->
   <div class="byline-strip" data-live="me"
-       data-empty="{msg.session_gone}">
+       data-empty="{msg.visitor_here}">
     <template data-item>
       <div class="who">
         <p class="writing-as role-meta-sm"><span data-text="{msg.writing_as_label}">Writing as</span> <bdi data-text="{handle}"></bdi></p>
