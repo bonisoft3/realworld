@@ -23,7 +23,7 @@ services:
     develop:
       watch:
       - action: sync+restart
-        path: ../docker/Caddyfile
+        path: ../.pronto/docker/Caddyfile
         target: /etc/caddy/Caddyfile
       - action: sync+restart
         path: ../.certs
@@ -41,11 +41,83 @@ services:
         path: ../offline-first-sw.js
         target: /srv/offline-first-sw.js
       - action: rebuild
-        path: ../shell/shell.yaml
-        target: /srv/shell/shell.yaml
+        path: ../.pronto/shell/index.json
+        target: /srv/.pronto/shell/index.json
       - action: rebuild
-        path: ../shell/shell.json
-        target: /srv/shell/shell.json
+        path: ../.pronto/shell/schema/app_user.json
+        target: /srv/.pronto/shell/schema/app_user.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/article.json
+        target: /srv/.pronto/shell/schema/article.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/article_stats.json
+        target: /srv/.pronto/shell/schema/article_stats.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/article_tag.json
+        target: /srv/.pronto/shell/schema/article_tag.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/bookmark.json
+        target: /srv/.pronto/shell/schema/bookmark.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/comment.json
+        target: /srv/.pronto/shell/schema/comment.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/favorite.json
+        target: /srv/.pronto/shell/schema/favorite.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/favorite_count.json
+        target: /srv/.pronto/shell/schema/favorite_count.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/favorite_index.json
+        target: /srv/.pronto/shell/schema/favorite_index.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/follow.json
+        target: /srv/.pronto/shell/schema/follow.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/me.json
+        target: /srv/.pronto/shell/schema/me.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/tag_count.json
+        target: /srv/.pronto/shell/schema/tag_count.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/home.json
+        target: /srv/.pronto/shell/routes/home.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/feed.json
+        target: /srv/.pronto/shell/routes/feed.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/reading-list.json
+        target: /srv/.pronto/shell/routes/reading-list.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/editor.json
+        target: /srv/.pronto/shell/routes/editor.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/settings.json
+        target: /srv/.pronto/shell/routes/settings.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/older.json
+        target: /srv/.pronto/shell/routes/older.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/feed-older.json
+        target: /srv/.pronto/shell/routes/feed-older.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/article.json
+        target: /srv/.pronto/shell/routes/article.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/edit-article.json
+        target: /srv/.pronto/shell/routes/edit-article.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/profile.json
+        target: /srv/.pronto/shell/routes/profile.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/profile-favorites.json
+        target: /srv/.pronto/shell/routes/profile-favorites.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/tag.json
+        target: /srv/.pronto/shell/routes/tag.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/search.json
+        target: /srv/.pronto/shell/routes/search.json
       - action: rebuild
         path: ../shell/design.css
         target: /srv/shell/design.css
@@ -197,8 +269,14 @@ services:
         path: ../ir.html
         target: /srv/docs/ir.html
       - action: rebuild
-        path: ../ir/card.css
-        target: /srv/docs/ir/card.css
+        path: ../.pronto/ir/card.css
+        target: /srv/docs/.pronto/ir/card.css
+      - action: rebuild
+        path: ../.pronto/ir/cards.js
+        target: /srv/docs/.pronto/ir/cards.js
+      - action: rebuild
+        path: ../.pronto/ir/cards.json
+        target: /srv/docs/.pronto/ir/cards.json
       - action: rebuild
         path: ../acceptance.md
         target: /srv/docs/acceptance.md
@@ -206,47 +284,47 @@ services:
         path: ../DESIGN.md
         target: /srv/docs/DESIGN.md
       - action: rebuild
-        path: ../ir/neighbourhood-app.svg
-        target: /srv/docs/ir/neighbourhood-app.svg
+        path: ../.pronto/ir/neighbourhood-app.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-app.svg
       - action: rebuild
-        path: ../ir/neighbourhood-article.svg
-        target: /srv/docs/ir/neighbourhood-article.svg
+        path: ../.pronto/ir/neighbourhood-article.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-article.svg
       - action: rebuild
-        path: ../ir/neighbourhood-edit-article.svg
-        target: /srv/docs/ir/neighbourhood-edit-article.svg
+        path: ../.pronto/ir/neighbourhood-edit-article.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-edit-article.svg
       - action: rebuild
-        path: ../ir/neighbourhood-editor.svg
-        target: /srv/docs/ir/neighbourhood-editor.svg
+        path: ../.pronto/ir/neighbourhood-editor.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-editor.svg
       - action: rebuild
-        path: ../ir/neighbourhood-feed-older.svg
-        target: /srv/docs/ir/neighbourhood-feed-older.svg
+        path: ../.pronto/ir/neighbourhood-feed-older.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-feed-older.svg
       - action: rebuild
-        path: ../ir/neighbourhood-feed.svg
-        target: /srv/docs/ir/neighbourhood-feed.svg
+        path: ../.pronto/ir/neighbourhood-feed.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-feed.svg
       - action: rebuild
-        path: ../ir/neighbourhood-home.svg
-        target: /srv/docs/ir/neighbourhood-home.svg
+        path: ../.pronto/ir/neighbourhood-home.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-home.svg
       - action: rebuild
-        path: ../ir/neighbourhood-older.svg
-        target: /srv/docs/ir/neighbourhood-older.svg
+        path: ../.pronto/ir/neighbourhood-older.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-older.svg
       - action: rebuild
-        path: ../ir/neighbourhood-profile-favorites.svg
-        target: /srv/docs/ir/neighbourhood-profile-favorites.svg
+        path: ../.pronto/ir/neighbourhood-profile-favorites.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-profile-favorites.svg
       - action: rebuild
-        path: ../ir/neighbourhood-profile.svg
-        target: /srv/docs/ir/neighbourhood-profile.svg
+        path: ../.pronto/ir/neighbourhood-profile.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-profile.svg
       - action: rebuild
-        path: ../ir/neighbourhood-reading-list.svg
-        target: /srv/docs/ir/neighbourhood-reading-list.svg
+        path: ../.pronto/ir/neighbourhood-reading-list.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-reading-list.svg
       - action: rebuild
-        path: ../ir/neighbourhood-search.svg
-        target: /srv/docs/ir/neighbourhood-search.svg
+        path: ../.pronto/ir/neighbourhood-search.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-search.svg
       - action: rebuild
-        path: ../ir/neighbourhood-settings.svg
-        target: /srv/docs/ir/neighbourhood-settings.svg
+        path: ../.pronto/ir/neighbourhood-settings.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-settings.svg
       - action: rebuild
-        path: ../ir/neighbourhood-tag.svg
-        target: /srv/docs/ir/neighbourhood-tag.svg
+        path: ../.pronto/ir/neighbourhood-tag.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-tag.svg
       - action: rebuild
         path: ../journal/2026-10-18-login-after-dark.png
         target: /srv/docs/journal/2026-10-18-login-after-dark.png

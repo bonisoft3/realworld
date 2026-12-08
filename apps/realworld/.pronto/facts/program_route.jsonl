@@ -1,0 +1,13 @@
+{"id":"article","route":"/article/:slug","where":"screens.article"}
+{"id":"edit-article","route":"/editor/:id","where":"screens.edit-article"}
+{"id":"editor","route":"/editor","where":"screens.editor"}
+{"id":"feed","route":"/feed","where":"screens.feed"}
+{"id":"feed-older","route":"/feed/older/:when","where":"screens.feed-older"}
+{"id":"home","route":"/","where":"screens.home"}
+{"id":"older","route":"/older/:when","where":"screens.older"}
+{"id":"profile","route":"/profile/:handle","where":"screens.profile"}
+{"id":"profile-favorites","route":"/profile/:handle/favorites","where":"screens.profile-favorites"}
+{"id":"reading-list","route":"/reading-list","where":"screens.reading-list"}
+{"id":"search","route":"/search/:q","where":"screens.search"}
+{"id":"settings","route":"/settings","where":"screens.settings"}
+{"id":"tag","route":"/tag/:name","where":"screens.tag"}

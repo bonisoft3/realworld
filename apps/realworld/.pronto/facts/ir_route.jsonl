@@ -1,0 +1,13 @@
+{"id":"home","route":"/"}
+{"id":"feed","route":"/feed"}
+{"id":"reading-list","route":"/reading-list"}
+{"id":"editor","route":"/editor"}
+{"id":"settings","route":"/settings"}
+{"id":"older","route":"/older/:when"}
+{"id":"feed-older","route":"/feed/older/:when"}
+{"id":"article","route":"/article/:slug"}
+{"id":"edit-article","route":"/editor/:id"}
+{"id":"profile","route":"/profile/:handle"}
+{"id":"profile-favorites","route":"/profile/:handle/favorites"}
+{"id":"tag","route":"/tag/:name"}
+{"id":"search","route":"/search/:q"}

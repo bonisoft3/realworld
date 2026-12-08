@@ -1,0 +1,58 @@
+{"entity":"AppUser","name":"id","type":"uuid","cel":null}
+{"entity":"AppUser","name":"handle","type":"string","cel":"this.size() > 0"}
+{"entity":"AppUser","name":"display_name","type":"string","cel":"this.size() <= 60"}
+{"entity":"AppUser","name":"bio","type":"string","cel":"this.size() <= 300"}
+{"entity":"AppUser","name":"image_url","type":"string","cel":"this.size() <= 2048"}
+{"entity":"AppUser","name":"created_at","type":"timestamp","cel":null}
+{"entity":"Me","name":"id","type":"uuid","cel":null}
+{"entity":"Me","name":"handle","type":"string","cel":"this.size() > 0"}
+{"entity":"Article","name":"id","type":"uuid","cel":null}
+{"entity":"Article","name":"author_id","type":"uuid","cel":null}
+{"entity":"Article","name":"title","type":"string","cel":"this.trim().size() > 0 && this.size() <= 200"}
+{"entity":"Article","name":"description","type":"string","cel":"this.size() <= 300"}
+{"entity":"Article","name":"body","type":"string","cel":"this.trim().size() > 0"}
+{"entity":"Article","name":"tags","type":"string","cel":"this.size() <= 200"}
+{"entity":"Article","name":"cover_url","type":"string","cel":"this.size() <= 2048"}
+{"entity":"Article","name":"cover_credit","type":"string","cel":"this.size() <= 120"}
+{"entity":"Article","name":"slug","type":"string","cel":"this.size() > 0"}
+{"entity":"Article","name":"created_at","type":"timestamp","cel":null}
+{"entity":"Article","name":"updated_at","type":"timestamp","cel":null}
+{"entity":"Article","name":"search","type":"tsvector","cel":null}
+{"entity":"Article","name":"reading_minutes","type":"int32","cel":null}
+{"entity":"ArticleTag","name":"id","type":"uuid","cel":null}
+{"entity":"ArticleTag","name":"article_id","type":"uuid","cel":null}
+{"entity":"ArticleTag","name":"tag","type":"string","cel":"this.size() > 0 && this.size() <= 40"}
+{"entity":"Comment","name":"id","type":"uuid","cel":null}
+{"entity":"Comment","name":"article_id","type":"uuid","cel":null}
+{"entity":"Comment","name":"author_id","type":"uuid","cel":null}
+{"entity":"Comment","name":"body","type":"string","cel":"this.trim().size() > 0 && this.size() <= 2000"}
+{"entity":"Comment","name":"created_at","type":"timestamp","cel":null}
+{"entity":"Favorite","name":"id","type":"uuid","cel":null}
+{"entity":"Favorite","name":"user_id","type":"uuid","cel":null}
+{"entity":"Favorite","name":"article_id","type":"uuid","cel":null}
+{"entity":"Favorite","name":"created_at","type":"timestamp","cel":null}
+{"entity":"Favorite","name":"deleted_at","type":"timestamp","cel":null}
+{"entity":"Bookmark","name":"id","type":"uuid","cel":null}
+{"entity":"Bookmark","name":"user_id","type":"uuid","cel":null}
+{"entity":"Bookmark","name":"article_id","type":"uuid","cel":null}
+{"entity":"Bookmark","name":"created_at","type":"timestamp","cel":null}
+{"entity":"Follow","name":"id","type":"uuid","cel":null}
+{"entity":"Follow","name":"follower_id","type":"uuid","cel":null}
+{"entity":"Follow","name":"followed_id","type":"uuid","cel":null}
+{"entity":"Follow","name":"created_at","type":"timestamp","cel":null}
+{"entity":"FavoriteCount","name":"id","type":"string","cel":null}
+{"entity":"FavoriteCount","name":"user_id","type":"uuid","cel":null}
+{"entity":"FavoriteCount","name":"article_id","type":"uuid","cel":null}
+{"entity":"FavoriteCount","name":"mine_counted","type":"int32","cel":"this >= 0 && this <= 1"}
+{"entity":"FavoriteCount","name":"total_at_read","type":"int32","cel":"this >= 0"}
+{"entity":"FavoriteCount","name":"as_of_txid","type":"int64","cel":null}
+{"entity":"ArticleStats","name":"article_id","type":"uuid","cel":null}
+{"entity":"ArticleStats","name":"favorite_count","type":"int32","cel":"this >= 0"}
+{"entity":"ArticleStats","name":"counted_txid","type":"int64","cel":"this >= 0"}
+{"entity":"TagCount","name":"id","type":"string","cel":"this.size() > 0"}
+{"entity":"TagCount","name":"article_count","type":"int32","cel":"this >= 0"}
+{"entity":"FavoriteIndex","name":"id","type":"string","cel":"this.size() > 0"}
+{"entity":"FavoriteIndex","name":"user_id","type":"uuid","cel":null}
+{"entity":"FavoriteIndex","name":"article_id","type":"uuid","cel":null}
+{"entity":"FavoriteIndex","name":"active","type":"bool","cel":null}
+{"entity":"FavoriteIndex","name":"favorited_at","type":"timestamp","cel":null}

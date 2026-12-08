@@ -1,0 +1,25 @@
+{
+  "path": "/search/:q",
+  "screen": "search",
+  "nav": {
+    "label": "Search"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/search.html",
+    "css": "shell/screens/search.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "empty",
+    "populated-dark",
+    "network-error"
+  ]
+}

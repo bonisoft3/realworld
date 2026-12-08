@@ -1,0 +1,27 @@
+{
+  "keep": 2,
+  "path": "/profile/:handle",
+  "screen": "profile",
+  "nav": {
+    "label": "Profile"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/profile.html",
+    "css": "shell/screens/profile.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "following",
+    "own-profile",
+    "empty",
+    "populated-dark"
+  ]
+}

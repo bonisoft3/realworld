@@ -1,0 +1,175 @@
+{
+  "name": "ci-android",
+  "project": "realworld",
+  "dir": ".",
+  "activate": "",
+  "cmd": {
+    "builtin": {
+      "name": "builtin",
+      "priority": 0,
+      "shell": "sh",
+      "do": "cd android && ./gradlew :android:test :test --build-cache --no-daemon",
+      "stop": false,
+      "srcs": {
+        "globs": [],
+        "defaultGlobs": null,
+        "exclude": [],
+        "defaultExclude": null
+      },
+      "windows": {
+        "do": ".\\gradlew.bat --init-script .bayt/init.gradle.kts test",
+        "shell": "pwsh"
+      },
+      "dockerfile": {
+        "mounts": [
+          {
+            "type": "cache",
+            "target": "/root/.gradle",
+            "scope": "project",
+            "required": false
+          },
+          {
+            "type": "cache",
+            "target": ".gradle/configuration-cache",
+            "scope": "target",
+            "required": false
+          }
+        ]
+      }
+    }
+  },
+  "compose": {
+    "up": false,
+    "manual": false,
+    "build": {
+      "additional_contexts": {
+        "workspaceroot-pronto-sources_srcs": "${MONOREPO_COMPOSE_MODE:-docker-image://busybox:musl@sha256:03db190ed4c1ceb1c55d179a0940e2d71d42130636a780272629735893292223}${MONOREPO_COMPOSE_MODE:+:workspaceroot-pronto-sources_srcs}"
+      },
+      "secrets": [],
+      "args": {}
+    },
+    "environment": {},
+    "ports": [],
+    "volumes": [],
+    "depends_on": {}
+  },
+  "deps": [],
+  "dockerfile": {
+    "from": {
+      "name": "eclipse-temurin:21.0.13_9-jdk-noble@sha256:114cabb73033ca4ce7ceec3deb62396bc1b716282bae051ed3c1d82e38fcab2d"
+    },
+    "preamble": [],
+    "defaultPreamble": null,
+    "add": [],
+    "mounts": [],
+    "secrets": {},
+    "extra_hosts": [],
+    "epilogue": [],
+    "copy": [
+      {
+        "from": {
+          "name": "workspaceroot-pronto-sources_srcs"
+        },
+        "srcs": [
+          "/monorep[o]"
+        ],
+        "dst": "/monorepo/",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      }
+    ],
+    "defaultCopy": null,
+    "healthcheck": null,
+    "expose": [],
+    "entrypoint": null,
+    "incremental": false,
+    "cmd": null
+  },
+  "env": {},
+  "outs": {
+    "globs": [
+      "build/test-results/test/**/*.xml",
+      "build/reports/tests/test/**/*"
+    ],
+    "exclude": []
+  },
+  "srcs": {
+    "globs": [
+      "android/build.gradle.kts",
+      "android/settings.gradle.kts",
+      "android/gradlew",
+      "android/gradle/**/*",
+      "android/src/**/*",
+      "android/app/**/*",
+      "android/bundle/**/*"
+    ],
+    "defaultGlobs": {
+      "test-kotlin": {
+        "name": "test-kotlin",
+        "glob": "src/test/**/*.kt"
+      },
+      "test-java": {
+        "name": "test-java",
+        "glob": "src/test/**/*.java"
+      },
+      "test-sql": {
+        "name": "test-sql",
+        "glob": "src/test/**/*.sql"
+      },
+      "test-resources": {
+        "name": "test-resources",
+        "glob": "src/test/resources/**/*"
+      }
+    },
+    "exclude": [],
+    "defaultExclude": null
+  },
+  "state": {
+    "globs": []
+  },
+  "taskfile": {
+    "run": "once",
+    "incremental": false,
+    "preconditions": []
+  },
+  "visibility": "internal",
+  "cmds": [
+    {
+      "name": "builtin",
+      "shell": "sh",
+      "do": "cd android && ./gradlew :android:test :test --build-cache --no-daemon",
+      "windows": {
+        "do": ".\\gradlew.bat --init-script .bayt/init.gradle.kts test",
+        "shell": "pwsh"
+      },
+      "dockerfile": {
+        "mounts": [
+          {
+            "type": "cache",
+            "target": "/root/.gradle",
+            "scope": "project",
+            "required": false
+          },
+          {
+            "type": "cache",
+            "target": ".gradle/configuration-cache",
+            "scope": "target",
+            "required": false
+          }
+        ]
+      },
+      "stop": false,
+      "srcs": {
+        "globs": [],
+        "defaultGlobs": null,
+        "exclude": [],
+        "defaultExclude": null
+      }
+    }
+  ],
+  "cache": {
+    "full": false,
+    "similar": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "name": "article_id",
+      "pk": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "favorite_count",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "counted_txid",
+      "type": "int64",
+      "required": true
+    }
+  ]
+}

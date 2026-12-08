@@ -1,0 +1,44 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "defaulted": true,
+      "name": "id",
+      "pk": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "immutable": true,
+      "name": "article_id",
+      "ref": "article",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "author_id",
+      "ref": "app_user",
+      "subject": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 2000
+      },
+      "immutable": true,
+      "name": "body",
+      "type": "string",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "created_at",
+      "outputOnly": true,
+      "type": "timestamp",
+      "required": true
+    }
+  ]
+}

@@ -5,57 +5,53 @@ include:
   - ./compose.bayt.ports.yaml
   required: false
 services:
-  ci-replay:
+  auth:
     extends:
-      file: ./compose.ci-replay.yaml
-      service: realworld-ci-replay
+      file: ./compose.auth.yaml
+      service: realworld-auth
     profiles:
-    - ci-replay
-  setup:
-    extends:
-      file: ./compose.setup.yaml
-      service: realworld-setup
-    profiles:
-    - setup
+    - auth
     scale: 1
-  lint:
-    extends:
-      file: ./compose.lint.yaml
-      service: realworld-lint
-    profiles:
-    - lint
-  generate:
-    extends:
-      file: ./compose.generate.yaml
-      service: realworld-generate
-    profiles:
-    - generate
   build:
     extends:
       file: ./compose.build.yaml
       service: realworld-build
     profiles:
     - build
-  test:
+  caddy:
     extends:
-      file: ./compose.test.yaml
-      service: realworld-test
+      file: ./compose.caddy.yaml
+      service: realworld-caddy
     profiles:
-    - test
-  launch:
-    extends:
-      file: ./compose.launch.yaml
-      service: realworld-launch
-    profiles:
-    - launch
+    - caddy
     scale: 1
-  integrate:
+  check-favorites:
     extends:
-      file: ./compose.integrate.yaml
-      service: realworld-integrate
+      file: ./compose.check-favorites.yaml
+      service: realworld-check-favorites
     profiles:
-    - integrate
+    - check-favorites
     scale: 1
+  ci-android:
+    extends:
+      file: ./compose.ci-android.yaml
+      service: realworld-ci-android
+    profiles:
+    - ci-android
+    scale: 1
+  ci-favorites:
+    extends:
+      file: ./compose.ci-favorites.yaml
+      service: realworld-ci-favorites
+    profiles:
+    - ci-favorites
+    scale: 1
+  ci-replay:
+    extends:
+      file: ./compose.ci-replay.yaml
+      service: realworld-ci-replay
+    profiles:
+    - ci-replay
   ci-visual:
     extends:
       file: ./compose.ci-visual.yaml
@@ -69,69 +65,6 @@ services:
       service: realworld-ci
     profiles:
     - ci
-    scale: 1
-  check-favorites:
-    extends:
-      file: ./compose.check-favorites.yaml
-      service: realworld-check-favorites
-    profiles:
-    - check-favorites
-    scale: 1
-  ci-favorites:
-    extends:
-      file: ./compose.ci-favorites.yaml
-      service: realworld-ci-favorites
-    profiles:
-    - ci-favorites
-    scale: 1
-  caddy:
-    extends:
-      file: ./compose.caddy.yaml
-      service: realworld-caddy
-    profiles:
-    - caddy
-    scale: 1
-  database:
-    extends:
-      file: ./compose.database.yaml
-      service: realworld-database
-    profiles:
-    - database
-    scale: 1
-  served-source:
-    extends:
-      file: ./compose.served-source.yaml
-      service: realworld-served-source
-    profiles:
-    - served-source
-    scale: 1
-  migrate:
-    extends:
-      file: ./compose.migrate.yaml
-      service: realworld-migrate
-    profiles:
-    - migrate
-    scale: 1
-  served:
-    extends:
-      file: ./compose.served.yaml
-      service: realworld-served
-    profiles:
-    - served
-    scale: 1
-  auth:
-    extends:
-      file: ./compose.auth.yaml
-      service: realworld-auth
-    profiles:
-    - auth
-    scale: 1
-  mesh-events:
-    extends:
-      file: ./compose.mesh-events.yaml
-      service: realworld-mesh-events
-    profiles:
-    - mesh-events
     scale: 1
   conduit:
     extends:
@@ -147,12 +80,59 @@ services:
     profiles:
     - crud
     scale: 1
+  database:
+    extends:
+      file: ./compose.database.yaml
+      service: realworld-database
+    profiles:
+    - database
+    scale: 1
   electric:
     extends:
       file: ./compose.electric.yaml
       service: realworld-electric
     profiles:
     - electric
+    scale: 1
+  generate:
+    extends:
+      file: ./compose.generate.yaml
+      service: realworld-generate
+    profiles:
+    - generate
+  integrate:
+    extends:
+      file: ./compose.integrate.yaml
+      service: realworld-integrate
+    profiles:
+    - integrate
+    scale: 1
+  launch:
+    extends:
+      file: ./compose.launch.yaml
+      service: realworld-launch
+    profiles:
+    - launch
+    scale: 1
+  lint:
+    extends:
+      file: ./compose.lint.yaml
+      service: realworld-lint
+    profiles:
+    - lint
+  mesh-events:
+    extends:
+      file: ./compose.mesh-events.yaml
+      service: realworld-mesh-events
+    profiles:
+    - mesh-events
+    scale: 1
+  migrate:
+    extends:
+      file: ./compose.migrate.yaml
+      service: realworld-migrate
+    profiles:
+    - migrate
     scale: 1
   redis:
     extends:
@@ -161,17 +141,37 @@ services:
     profiles:
     - redis
     scale: 1
+  served-source:
+    extends:
+      file: ./compose.served-source.yaml
+      service: realworld-served-source
+    profiles:
+    - served-source
+    scale: 1
+  served:
+    extends:
+      file: ./compose.served.yaml
+      service: realworld-served
+    profiles:
+    - served
+    scale: 1
+  setup:
+    extends:
+      file: ./compose.setup.yaml
+      service: realworld-setup
+    profiles:
+    - setup
+    scale: 1
+  test:
+    extends:
+      file: ./compose.test.yaml
+      service: realworld-test
+    profiles:
+    - test
   transform:
     extends:
       file: ./compose.transform.yaml
       service: realworld-transform
     profiles:
     - transform
-    scale: 1
-  ci-android:
-    extends:
-      file: ./compose.ci-android.yaml
-      service: realworld-ci-android
-    profiles:
-    - ci-android
     scale: 1

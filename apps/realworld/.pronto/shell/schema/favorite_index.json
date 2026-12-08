@@ -1,0 +1,35 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMin": 1
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "user_id",
+      "ref": "app_user",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "article_id",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "active",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "name": "favorited_at",
+      "type": "timestamp",
+      "required": true
+    }
+  ]
+}

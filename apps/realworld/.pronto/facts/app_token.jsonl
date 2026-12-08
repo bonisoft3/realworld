@@ -1,0 +1,14 @@
+{"path":"shell/screens/settings.css","token":"--link-gutter"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-gap"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-pad"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-radius"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-hover-bg"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-active-bg"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-active-shadow"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-link-pad-x"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-link-pad-y"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-me-pad"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-me-rule"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-btn-border"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-btn-pad-x"}
+{"path":"shell/shared/chrome.css","token":"--shell-nav-btn-pad-y"}

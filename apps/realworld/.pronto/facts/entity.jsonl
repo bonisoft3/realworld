@@ -1,0 +1,12 @@
+{"name":"AppUser","table":"app_user","durability":"server"}
+{"name":"Me","table":"me","durability":"live"}
+{"name":"Article","table":"article","durability":"server"}
+{"name":"ArticleTag","table":"article_tag","durability":"server"}
+{"name":"Comment","table":"comment","durability":"live"}
+{"name":"Favorite","table":"favorite","durability":"server"}
+{"name":"Bookmark","table":"bookmark","durability":"server"}
+{"name":"Follow","table":"follow","durability":"server"}
+{"name":"FavoriteCount","table":"favorite_count","durability":"live"}
+{"name":"ArticleStats","table":"article_stats","durability":"live"}
+{"name":"TagCount","table":"tag_count","durability":"live"}
+{"name":"FavoriteIndex","table":"favorite_index","durability":"live"}

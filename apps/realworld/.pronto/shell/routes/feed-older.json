@@ -1,0 +1,25 @@
+{
+  "keep": 3,
+  "path": "/feed/older/:when",
+  "screen": "feed-older",
+  "nav": {
+    "label": "Older in your feed"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/feed-older.html",
+    "css": "shell/screens/feed-older.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "empty",
+    "populated-dark"
+  ]
+}

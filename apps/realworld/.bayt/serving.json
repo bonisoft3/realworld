@@ -43,6 +43,11 @@
       "watch": true
     },
     {
+      "file": "interpreter/time.js",
+      "target": "/omnishell/interpreter/time.js",
+      "watch": true
+    },
+    {
       "file": "interpreter/fragment.js",
       "target": "/omnishell/interpreter/fragment.js",
       "watch": true
@@ -50,6 +55,11 @@
     {
       "file": "interpreter/data-sync.js",
       "target": "/omnishell/interpreter/data-sync.js",
+      "watch": true
+    },
+    {
+      "file": "interpreter/feature-flags.js",
+      "target": "/omnishell/interpreter/feature-flags.js",
       "watch": true
     },
     {
@@ -238,6 +248,16 @@
       "watch": true
     },
     {
+      "file": "interpreter/vendor/flagd.js",
+      "target": "/omnishell/interpreter/vendor/flagd.js",
+      "watch": true
+    },
+    {
+      "file": "interpreter/vendor/openfeature.js",
+      "target": "/omnishell/interpreter/vendor/openfeature.js",
+      "watch": true
+    },
+    {
       "file": "interpreter/vendor/xstate.js",
       "target": "/omnishell/interpreter/vendor/xstate.js",
       "watch": true
@@ -303,13 +323,133 @@
       "watch": true
     },
     {
-      "file": "shell/shell.yaml",
-      "target": "/srv/shell/shell.yaml",
+      "file": ".pronto/shell/index.json",
+      "target": "/srv/.pronto/shell/index.json",
       "watch": true
     },
     {
-      "file": "shell/shell.json",
-      "target": "/srv/shell/shell.json",
+      "file": ".pronto/shell/schema/app_user.json",
+      "target": "/srv/.pronto/shell/schema/app_user.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/article.json",
+      "target": "/srv/.pronto/shell/schema/article.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/article_stats.json",
+      "target": "/srv/.pronto/shell/schema/article_stats.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/article_tag.json",
+      "target": "/srv/.pronto/shell/schema/article_tag.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/bookmark.json",
+      "target": "/srv/.pronto/shell/schema/bookmark.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/comment.json",
+      "target": "/srv/.pronto/shell/schema/comment.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/favorite.json",
+      "target": "/srv/.pronto/shell/schema/favorite.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/favorite_count.json",
+      "target": "/srv/.pronto/shell/schema/favorite_count.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/favorite_index.json",
+      "target": "/srv/.pronto/shell/schema/favorite_index.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/follow.json",
+      "target": "/srv/.pronto/shell/schema/follow.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/me.json",
+      "target": "/srv/.pronto/shell/schema/me.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/tag_count.json",
+      "target": "/srv/.pronto/shell/schema/tag_count.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/home.json",
+      "target": "/srv/.pronto/shell/routes/home.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/feed.json",
+      "target": "/srv/.pronto/shell/routes/feed.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/reading-list.json",
+      "target": "/srv/.pronto/shell/routes/reading-list.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/editor.json",
+      "target": "/srv/.pronto/shell/routes/editor.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/settings.json",
+      "target": "/srv/.pronto/shell/routes/settings.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/older.json",
+      "target": "/srv/.pronto/shell/routes/older.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/feed-older.json",
+      "target": "/srv/.pronto/shell/routes/feed-older.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/article.json",
+      "target": "/srv/.pronto/shell/routes/article.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/edit-article.json",
+      "target": "/srv/.pronto/shell/routes/edit-article.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/profile.json",
+      "target": "/srv/.pronto/shell/routes/profile.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/profile-favorites.json",
+      "target": "/srv/.pronto/shell/routes/profile-favorites.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/tag.json",
+      "target": "/srv/.pronto/shell/routes/tag.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/search.json",
+      "target": "/srv/.pronto/shell/routes/search.json",
       "watch": true
     },
     {
@@ -563,8 +703,18 @@
       "watch": true
     },
     {
-      "file": "ir/card.css",
-      "target": "/srv/docs/ir/card.css",
+      "file": ".pronto/ir/card.css",
+      "target": "/srv/docs/.pronto/ir/card.css",
+      "watch": true
+    },
+    {
+      "file": ".pronto/ir/cards.js",
+      "target": "/srv/docs/.pronto/ir/cards.js",
+      "watch": true
+    },
+    {
+      "file": ".pronto/ir/cards.json",
+      "target": "/srv/docs/.pronto/ir/cards.json",
       "watch": true
     },
     {
@@ -578,73 +728,73 @@
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-app.svg",
-      "target": "/srv/docs/ir/neighbourhood-app.svg",
+      "file": ".pronto/ir/neighbourhood-app.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-app.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-article.svg",
-      "target": "/srv/docs/ir/neighbourhood-article.svg",
+      "file": ".pronto/ir/neighbourhood-article.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-article.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-edit-article.svg",
-      "target": "/srv/docs/ir/neighbourhood-edit-article.svg",
+      "file": ".pronto/ir/neighbourhood-edit-article.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-edit-article.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-editor.svg",
-      "target": "/srv/docs/ir/neighbourhood-editor.svg",
+      "file": ".pronto/ir/neighbourhood-editor.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-editor.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-feed-older.svg",
-      "target": "/srv/docs/ir/neighbourhood-feed-older.svg",
+      "file": ".pronto/ir/neighbourhood-feed-older.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-feed-older.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-feed.svg",
-      "target": "/srv/docs/ir/neighbourhood-feed.svg",
+      "file": ".pronto/ir/neighbourhood-feed.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-feed.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-home.svg",
-      "target": "/srv/docs/ir/neighbourhood-home.svg",
+      "file": ".pronto/ir/neighbourhood-home.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-home.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-older.svg",
-      "target": "/srv/docs/ir/neighbourhood-older.svg",
+      "file": ".pronto/ir/neighbourhood-older.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-older.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-profile-favorites.svg",
-      "target": "/srv/docs/ir/neighbourhood-profile-favorites.svg",
+      "file": ".pronto/ir/neighbourhood-profile-favorites.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-profile-favorites.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-profile.svg",
-      "target": "/srv/docs/ir/neighbourhood-profile.svg",
+      "file": ".pronto/ir/neighbourhood-profile.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-profile.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-reading-list.svg",
-      "target": "/srv/docs/ir/neighbourhood-reading-list.svg",
+      "file": ".pronto/ir/neighbourhood-reading-list.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-reading-list.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-search.svg",
-      "target": "/srv/docs/ir/neighbourhood-search.svg",
+      "file": ".pronto/ir/neighbourhood-search.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-search.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-settings.svg",
-      "target": "/srv/docs/ir/neighbourhood-settings.svg",
+      "file": ".pronto/ir/neighbourhood-settings.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-settings.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-tag.svg",
-      "target": "/srv/docs/ir/neighbourhood-tag.svg",
+      "file": ".pronto/ir/neighbourhood-tag.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-tag.svg",
       "watch": true
     },
     {

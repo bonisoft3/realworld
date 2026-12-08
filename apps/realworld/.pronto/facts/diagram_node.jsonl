@@ -1,0 +1,132 @@
+{"diagram":1,"id":"login","label":"terminal login","shape":"circle","name":null,"kind":null}
+{"diagram":1,"id":"auth","label":"auth (service)","shape":"subroutine","name":"auth","kind":"service"}
+{"diagram":1,"id":"AppUser","label":"AppUser (server)","shape":"cylinder","name":"AppUser","kind":"server"}
+{"diagram":1,"id":"home","label":"home (screen)","shape":"square","name":"home","kind":"screen"}
+{"diagram":1,"id":"Me","label":"Me (live)","shape":"cylinder","name":"Me","kind":"live"}
+{"diagram":1,"id":"meprov","label":"014 me_provision (trigger)","shape":"subroutine","name":"014 me_provision","kind":"trigger"}
+{"diagram":1,"id":"Article","label":"Article (server)","shape":"cylinder","name":"Article","kind":"server"}
+{"diagram":1,"id":"TagCount","label":"TagCount (live)","shape":"cylinder","name":"TagCount","kind":"live"}
+{"diagram":1,"id":"Favorite","label":"Favorite (server)","shape":"cylinder","name":"Favorite","kind":"server"}
+{"diagram":1,"id":"search","label":"search (screen)","shape":"square","name":"search","kind":"screen"}
+{"diagram":1,"id":"older","label":"older (screen)","shape":"square","name":"older","kind":"screen"}
+{"diagram":1,"id":"feed","label":"feed (screen)","shape":"square","name":"feed","kind":"screen"}
+{"diagram":1,"id":"Follow","label":"Follow (server)","shape":"cylinder","name":"Follow","kind":"server"}
+{"diagram":1,"id":"feed-older","label":"feed-older (screen)","shape":"square","name":"feed-older","kind":"screen"}
+{"diagram":1,"id":"tag","label":"tag (screen)","shape":"square","name":"tag","kind":"screen"}
+{"diagram":1,"id":"ArticleTag","label":"ArticleTag (server)","shape":"cylinder","name":"ArticleTag","kind":"server"}
+{"diagram":1,"id":"article","label":"article (screen)","shape":"square","name":"article","kind":"screen"}
+{"diagram":1,"id":"Comment","label":"Comment (live)","shape":"cylinder","name":"Comment","kind":"live"}
+{"diagram":1,"id":"editor","label":"editor (screen)","shape":"square","name":"editor","kind":"screen"}
+{"diagram":1,"id":"edit-article","label":"edit-article (screen)","shape":"square","name":"edit-article","kind":"screen"}
+{"diagram":1,"id":"profile","label":"profile (screen)","shape":"square","name":"profile","kind":"screen"}
+{"diagram":1,"id":"profile-favorites","label":"profile-favorites (screen)","shape":"square","name":"profile-favorites","kind":"screen"}
+{"diagram":1,"id":"FavoriteIndex","label":"FavoriteIndex (live)","shape":"cylinder","name":"FavoriteIndex","kind":"live"}
+{"diagram":1,"id":"settings","label":"settings (screen)","shape":"square","name":"settings","kind":"screen"}
+{"diagram":1,"id":"tagsync","label":"013 article_tag_sync (trigger)","shape":"subroutine","name":"013 article_tag_sync","kind":"trigger"}
+{"diagram":1,"id":"favorite-recount","label":"favorite-recount (pipeline)","shape":"subroutine","name":"favorite-recount","kind":"pipeline"}
+{"diagram":1,"id":"favorite-index","label":"favorite-index (pipeline)","shape":"subroutine","name":"favorite-index","kind":"pipeline"}
+{"diagram":1,"id":"tag-recount","label":"tag-recount (pipeline)","shape":"subroutine","name":"tag-recount","kind":"pipeline"}
+{"diagram":1,"id":"ArticleStats","label":"ArticleStats (live)","shape":"cylinder","name":"ArticleStats","kind":"live"}
+{"diagram":2,"id":"a1","label":"terminal door","shape":"circle","name":null,"kind":null}
+{"diagram":2,"id":"a2","label":"passkey or guest","shape":"diamond","name":null,"kind":null}
+{"diagram":2,"id":"auth","label":"auth (service)","shape":"subroutine","name":"auth","kind":"service"}
+{"diagram":2,"id":"AppUser","label":"AppUser","shape":"cylinder","name":null,"kind":null}
+{"diagram":2,"id":"Me","label":"Me","shape":"cylinder","name":null,"kind":null}
+{"diagram":2,"id":"home","label":"home","shape":"square","name":null,"kind":null}
+{"diagram":3,"id":"b1","label":"writer submits the editor form","shape":"square","name":null,"kind":null}
+{"diagram":3,"id":"b2","label":"title and body present","shape":"diamond","name":null,"kind":null}
+{"diagram":3,"id":"b3","label":"danger outline plus 'An article needs a body.' — nothing saved","shape":"square","name":null,"kind":null}
+{"diagram":3,"id":"b4","label":"PostgREST insert, author_id from the JWT","shape":"square","name":null,"kind":null}
+{"diagram":3,"id":"Article","label":"Article","shape":"cylinder","name":null,"kind":null}
+{"diagram":3,"id":"ArticleTag","label":"ArticleTag","shape":"cylinder","name":null,"kind":null}
+{"diagram":3,"id":"home","label":"home","shape":"square","name":null,"kind":null}
+{"diagram":3,"id":"editor","label":"editor","shape":"square","name":null,"kind":null}
+{"diagram":4,"id":"c1","label":"author submits Save changes with a hidden updated_at","shape":"square","name":null,"kind":null}
+{"diagram":4,"id":"c2","label":"RLS: author_id = auth_uid()","shape":"diamond","name":null,"kind":null}
+{"diagram":4,"id":"c3","label":"4xx: 'This piece isn't yours to change.' — nothing saved","shape":"square","name":null,"kind":null}
+{"diagram":4,"id":"Article","label":"Article","shape":"cylinder","name":null,"kind":null}
+{"diagram":4,"id":"ArticleTag","label":"ArticleTag","shape":"cylinder","name":null,"kind":null}
+{"diagram":4,"id":"home","label":"home","shape":"square","name":null,"kind":null}
+{"diagram":4,"id":"edit-article","label":"edit-article","shape":"square","name":null,"kind":null}
+{"diagram":5,"id":"d1","label":"author presses Delete on their own piece","shape":"square","name":null,"kind":null}
+{"diagram":5,"id":"d2","label":"RLS: author_id = auth_uid()","shape":"diamond","name":null,"kind":null}
+{"diagram":5,"id":"d3","label":"4xx: 'This piece isn't yours to delete.'","shape":"square","name":null,"kind":null}
+{"diagram":5,"id":"Article","label":"Article","shape":"cylinder","name":null,"kind":null}
+{"diagram":5,"id":"Comment","label":"Comment","shape":"cylinder","name":null,"kind":null}
+{"diagram":5,"id":"Favorite","label":"Favorite","shape":"cylinder","name":null,"kind":null}
+{"diagram":5,"id":"ArticleTag","label":"ArticleTag","shape":"cylinder","name":null,"kind":null}
+{"diagram":5,"id":"favorite-recount","label":"favorite-recount","shape":"subroutine","name":null,"kind":null}
+{"diagram":5,"id":"tag-recount","label":"tag-recount","shape":"subroutine","name":null,"kind":null}
+{"diagram":5,"id":"article","label":"article","shape":"square","name":null,"kind":null}
+{"diagram":6,"id":"e1","label":"reader presses the unset pill","shape":"square","name":null,"kind":null}
+{"diagram":6,"id":"e2","label":"optimistic insert, id minted client-side","shape":"square","name":null,"kind":null}
+{"diagram":6,"id":"Favorite","label":"Favorite","shape":"cylinder","name":null,"kind":null}
+{"diagram":6,"id":"home","label":"home","shape":"square","name":null,"kind":null}
+{"diagram":6,"id":"favorite-recount","label":"favorite-recount","shape":"subroutine","name":null,"kind":null}
+{"diagram":6,"id":"ArticleStats","label":"ArticleStats","shape":"cylinder","name":null,"kind":null}
+{"diagram":6,"id":"favorite-index","label":"favorite-index","shape":"subroutine","name":null,"kind":null}
+{"diagram":6,"id":"FavoriteIndex","label":"FavoriteIndex","shape":"cylinder","name":null,"kind":null}
+{"diagram":7,"id":"f1","label":"reader presses the filled pill","shape":"square","name":null,"kind":null}
+{"diagram":7,"id":"f2","label":"row-scoped delete: the form lives in the probe's own row","shape":"square","name":null,"kind":null}
+{"diagram":7,"id":"Favorite","label":"Favorite","shape":"cylinder","name":null,"kind":null}
+{"diagram":7,"id":"home","label":"home","shape":"square","name":null,"kind":null}
+{"diagram":7,"id":"favorite-recount","label":"favorite-recount","shape":"subroutine","name":null,"kind":null}
+{"diagram":7,"id":"ArticleStats","label":"ArticleStats","shape":"cylinder","name":null,"kind":null}
+{"diagram":7,"id":"favorite-index","label":"favorite-index","shape":"subroutine","name":null,"kind":null}
+{"diagram":7,"id":"FavoriteIndex","label":"FavoriteIndex","shape":"cylinder","name":null,"kind":null}
+{"diagram":8,"id":"g1","label":"reader presses Save, on any screen that lists the piece","shape":"square","name":null,"kind":null}
+{"diagram":8,"id":"g2","label":"optimistic insert, id minted client-side","shape":"square","name":null,"kind":null}
+{"diagram":8,"id":"Bookmark","label":"Bookmark","shape":"cylinder","name":null,"kind":null}
+{"diagram":8,"id":"any","label":"every card of the piece, this tab","shape":"square","name":null,"kind":null}
+{"diagram":8,"id":"reading-list","label":"reading-list","shape":"square","name":null,"kind":null}
+{"diagram":9,"id":"h1","label":"reader presses Saved","shape":"square","name":null,"kind":null}
+{"diagram":9,"id":"h2","label":"filtered delete: article_id=eq.{id}, RLS narrows it to my row","shape":"square","name":null,"kind":null}
+{"diagram":9,"id":"Bookmark","label":"Bookmark","shape":"cylinder","name":null,"kind":null}
+{"diagram":9,"id":"any","label":"every card of the piece, this tab","shape":"square","name":null,"kind":null}
+{"diagram":9,"id":"reading-list","label":"reading-list","shape":"square","name":null,"kind":null}
+{"diagram":10,"id":"g1","label":"reader presses Follow on someone's page","shape":"square","name":null,"kind":null}
+{"diagram":10,"id":"g2","label":"row CHECK: follower_id <> followed_id","shape":"diamond","name":null,"kind":null}
+{"diagram":10,"id":"g3","label":"refused at the database; the arm is hidden on your own page anyway","shape":"square","name":null,"kind":null}
+{"diagram":10,"id":"Follow","label":"Follow","shape":"cylinder","name":null,"kind":null}
+{"diagram":10,"id":"profile","label":"profile","shape":"square","name":null,"kind":null}
+{"diagram":10,"id":"feed","label":"feed","shape":"square","name":null,"kind":null}
+{"diagram":11,"id":"h1","label":"reader presses the outline Following","shape":"square","name":null,"kind":null}
+{"diagram":11,"id":"h2","label":"row-scoped delete inside the probe","shape":"square","name":null,"kind":null}
+{"diagram":11,"id":"Follow","label":"Follow","shape":"cylinder","name":null,"kind":null}
+{"diagram":11,"id":"profile","label":"profile","shape":"square","name":null,"kind":null}
+{"diagram":11,"id":"feed","label":"feed","shape":"square","name":null,"kind":null}
+{"diagram":12,"id":"i1","label":"reader submits the comment box","shape":"square","name":null,"kind":null}
+{"diagram":12,"id":"i2","label":"body present","shape":"diamond","name":null,"kind":null}
+{"diagram":12,"id":"i3","label":"danger outline plus 'Write something first.' — nothing saved","shape":"square","name":null,"kind":null}
+{"diagram":12,"id":"i4","label":"insert with article_id from the enclosing row","shape":"square","name":null,"kind":null}
+{"diagram":12,"id":"Comment","label":"Comment","shape":"cylinder","name":null,"kind":null}
+{"diagram":12,"id":"article","label":"article","shape":"square","name":null,"kind":null}
+{"diagram":12,"id":"i5","label":"the form clears and the screen shows success for 600ms","shape":"square","name":null,"kind":null}
+{"diagram":13,"id":"j1","label":"writer presses the × on their own comment","shape":"square","name":null,"kind":null}
+{"diagram":13,"id":"j2","label":"RLS: author_id = auth_uid()","shape":"diamond","name":null,"kind":null}
+{"diagram":13,"id":"j3","label":"4xx: 'Only the person who wrote it can remove it.'","shape":"square","name":null,"kind":null}
+{"diagram":13,"id":"Comment","label":"Comment","shape":"cylinder","name":null,"kind":null}
+{"diagram":13,"id":"Me","label":"Me","shape":"cylinder","name":null,"kind":null}
+{"diagram":13,"id":"article","label":"article","shape":"square","name":null,"kind":null}
+{"diagram":14,"id":"k1","label":"person saves display name, about or picture","shape":"square","name":null,"kind":null}
+{"diagram":14,"id":"k2","label":"RLS: id = auth_uid()","shape":"diamond","name":null,"kind":null}
+{"diagram":14,"id":"k3","label":"4xx — unreachable: the row context is my own nested singleton","shape":"square","name":null,"kind":null}
+{"diagram":14,"id":"AppUser","label":"AppUser","shape":"cylinder","name":null,"kind":null}
+{"diagram":14,"id":"home","label":"home","shape":"square","name":null,"kind":null}
+{"diagram":14,"id":"profile","label":"profile","shape":"square","name":null,"kind":null}
+{"diagram":15,"id":"l1","label":"a few words in the box on any reading screen","shape":"square","name":null,"kind":null}
+{"diagram":15,"id":"l2","label":"non-empty","shape":"diamond","name":null,"kind":null}
+{"diagram":15,"id":"l3","label":"native message; no navigation","shape":"square","name":null,"kind":null}
+{"diagram":15,"id":"l4","label":"path pushed: /search/{q}, URI-encoded","shape":"square","name":null,"kind":null}
+{"diagram":15,"id":"search","label":"search","shape":"square","name":null,"kind":null}
+{"diagram":15,"id":"Article","label":"Article","shape":"cylinder","name":null,"kind":null}
+{"diagram":16,"id":"m1","label":"a chip on any preview, or a chip in the popular-tags rail","shape":"square","name":null,"kind":null}
+{"diagram":16,"id":"tag","label":"tag","shape":"square","name":null,"kind":null}
+{"diagram":16,"id":"TagCount","label":"TagCount","shape":"cylinder","name":null,"kind":null}
+{"diagram":16,"id":"home","label":"home","shape":"square","name":null,"kind":null}
+{"diagram":16,"id":"ArticleTag","label":"ArticleTag","shape":"cylinder","name":null,"kind":null}
+{"diagram":16,"id":"Article","label":"Article","shape":"cylinder","name":null,"kind":null}
+{"diagram":17,"id":"n1","label":"Older writing → on the twentieth card, carrying that row's created_at","shape":"square","name":null,"kind":null}
+{"diagram":17,"id":"older","label":"older","shape":"square","name":null,"kind":null}
+{"diagram":17,"id":"Article","label":"Article","shape":"cylinder","name":null,"kind":null}
+{"diagram":17,"id":"n2","label":"its own twentieth card carries the next cursor: no last page, no arithmetic","shape":"square","name":null,"kind":null}

@@ -488,6 +488,7 @@
         "./.bayt/compose.caddy.yaml",
         "./.bayt/compose.served-source.yaml",
         "./.bayt/compose.database.yaml",
+        "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.auth.yaml",
         "./.bayt/compose.conduit.yaml",
         "./.bayt/compose.transform.yaml",
@@ -497,7 +498,6 @@
         "./.bayt/compose.generate.yaml",
         "./.bayt/compose.launch.yaml",
         "./.bayt/compose.mesh-events.yaml",
-        "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.redis.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.setup.yaml"
@@ -533,6 +533,7 @@
         "./.bayt/compose.caddy.yaml",
         "./.bayt/compose.served-source.yaml",
         "./.bayt/compose.database.yaml",
+        "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.auth.yaml",
         "./.bayt/compose.conduit.yaml",
         "./.bayt/compose.transform.yaml",
@@ -542,7 +543,6 @@
         "./.bayt/compose.generate.yaml",
         "./.bayt/compose.launch.yaml",
         "./.bayt/compose.mesh-events.yaml",
-        "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.redis.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.setup.yaml"
@@ -562,6 +562,7 @@
     "caddy_srcs",
     "served-source_srcs",
     "database_srcs",
+    "migrate_srcs",
     "auth_srcs",
     "conduit_srcs",
     "transform_srcs"
@@ -572,6 +573,7 @@
     "caddy_srcs",
     "served-source_srcs",
     "database_srcs",
+    "migrate_srcs",
     "auth_srcs",
     "conduit_srcs",
     "transform_srcs"
@@ -582,6 +584,7 @@
     "caddy_srcs",
     "served-source_srcs",
     "database_srcs",
+    "migrate_srcs",
     "auth_srcs",
     "conduit_srcs",
     "transform_srcs"
@@ -593,6 +596,7 @@
     "./.bayt/compose.caddy.yaml",
     "./.bayt/compose.served-source.yaml",
     "./.bayt/compose.database.yaml",
+    "./.bayt/compose.migrate.yaml",
     "./.bayt/compose.auth.yaml",
     "./.bayt/compose.conduit.yaml",
     "./.bayt/compose.transform.yaml",
@@ -602,7 +606,6 @@
     "./.bayt/compose.generate.yaml",
     "./.bayt/compose.launch.yaml",
     "./.bayt/compose.mesh-events.yaml",
-    "./.bayt/compose.migrate.yaml",
     "./.bayt/compose.redis.yaml",
     "./.bayt/compose.served.yaml",
     "./.bayt/compose.setup.yaml"
@@ -615,7 +618,7 @@
       "outs": {
         "globs": [
           "tests/visual-fixture.ts",
-          "shell/shell.yaml",
+          ".pronto/shell/**",
           "shell/screens/home.html",
           "shell/screens/home.css",
           "shell/screens/feed.html",
@@ -675,7 +678,7 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "docker/Caddyfile"
+          ".pronto/docker/Caddyfile"
         ],
         "exclude": []
       }
@@ -690,8 +693,32 @@
           "shell/shell.css",
           "shell/boot.js",
           "offline-first-sw.js",
-          "shell/shell.yaml",
-          "shell/shell.json",
+          ".pronto/shell/index.json",
+          ".pronto/shell/schema/app_user.json",
+          ".pronto/shell/schema/article.json",
+          ".pronto/shell/schema/article_stats.json",
+          ".pronto/shell/schema/article_tag.json",
+          ".pronto/shell/schema/bookmark.json",
+          ".pronto/shell/schema/comment.json",
+          ".pronto/shell/schema/favorite.json",
+          ".pronto/shell/schema/favorite_count.json",
+          ".pronto/shell/schema/favorite_index.json",
+          ".pronto/shell/schema/follow.json",
+          ".pronto/shell/schema/me.json",
+          ".pronto/shell/schema/tag_count.json",
+          ".pronto/shell/routes/home.json",
+          ".pronto/shell/routes/feed.json",
+          ".pronto/shell/routes/reading-list.json",
+          ".pronto/shell/routes/editor.json",
+          ".pronto/shell/routes/settings.json",
+          ".pronto/shell/routes/older.json",
+          ".pronto/shell/routes/feed-older.json",
+          ".pronto/shell/routes/article.json",
+          ".pronto/shell/routes/edit-article.json",
+          ".pronto/shell/routes/profile.json",
+          ".pronto/shell/routes/profile-favorites.json",
+          ".pronto/shell/routes/tag.json",
+          ".pronto/shell/routes/search.json",
           "shell/design.css",
           "shell/screens/home.html",
           "shell/screens/home.css",
@@ -742,23 +769,25 @@
           "brief.html",
           "journal.html",
           "ir.html",
-          "ir/card.css",
+          ".pronto/ir/card.css",
+          ".pronto/ir/cards.js",
+          ".pronto/ir/cards.json",
           "acceptance.md",
           "DESIGN.md",
-          "ir/neighbourhood-app.svg",
-          "ir/neighbourhood-article.svg",
-          "ir/neighbourhood-edit-article.svg",
-          "ir/neighbourhood-editor.svg",
-          "ir/neighbourhood-feed-older.svg",
-          "ir/neighbourhood-feed.svg",
-          "ir/neighbourhood-home.svg",
-          "ir/neighbourhood-older.svg",
-          "ir/neighbourhood-profile-favorites.svg",
-          "ir/neighbourhood-profile.svg",
-          "ir/neighbourhood-reading-list.svg",
-          "ir/neighbourhood-search.svg",
-          "ir/neighbourhood-settings.svg",
-          "ir/neighbourhood-tag.svg",
+          ".pronto/ir/neighbourhood-app.svg",
+          ".pronto/ir/neighbourhood-article.svg",
+          ".pronto/ir/neighbourhood-edit-article.svg",
+          ".pronto/ir/neighbourhood-editor.svg",
+          ".pronto/ir/neighbourhood-feed-older.svg",
+          ".pronto/ir/neighbourhood-feed.svg",
+          ".pronto/ir/neighbourhood-home.svg",
+          ".pronto/ir/neighbourhood-older.svg",
+          ".pronto/ir/neighbourhood-profile-favorites.svg",
+          ".pronto/ir/neighbourhood-profile.svg",
+          ".pronto/ir/neighbourhood-reading-list.svg",
+          ".pronto/ir/neighbourhood-search.svg",
+          ".pronto/ir/neighbourhood-settings.svg",
+          ".pronto/ir/neighbourhood-tag.svg",
           "journal/2026-10-18-login-after-dark.png",
           "journal/2026-10-18-login-after-desktop.png",
           "journal/2026-10-18-login-after-mobile.png",
@@ -780,25 +809,36 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "services/database/migrations/000_extensions.sql",
-          "services/database/migrations/001_roles.sql",
-          "services/database/migrations/002_grants.sql",
-          "services/database/migrations/004_types.sql",
-          "services/database/migrations/006_policies.sql",
-          "services/database/migrations/007_txid.sql",
-          "services/database/migrations/008_publication.sql",
-          "services/database/migrations/805_type_aggregates.sql",
-          "services/database/migrations/003_rls.sql",
-          "services/database/migrations/005_create_tables.sql",
-          "services/database/migrations/011_owner_writes.sql",
-          "services/database/migrations/012_me_readonly.sql",
-          "services/database/migrations/013_article_tag_sync.sql",
-          "services/database/migrations/014_me_provision.sql",
-          "services/database/migrations/015_default_privileges.sql",
-          "services/database/migrations/016_edge_projections.sql",
-          "services/database/migrations/017_demo_content.sql",
-          "services/database/migrations/018_favorite_guard.sql",
-          "services/database/migrations/799_field_behavior.sql"
+          ".pronto/database/migrations/000_extensions.sql",
+          ".pronto/database/migrations/001_roles.sql",
+          ".pronto/database/migrations/002_grants.sql",
+          ".pronto/database/migrations/004_types.sql",
+          ".pronto/database/migrations/006_policies.sql",
+          ".pronto/database/migrations/007_txid.sql",
+          ".pronto/database/migrations/805_type_aggregates.sql",
+          "services/database/sql/003_rls.sql",
+          "services/database/baseline/005_create_tables.sql",
+          "services/database/baseline/008_publication.sql",
+          "services/database/sql/011_owner_writes.sql",
+          "services/database/sql/012_me_readonly.sql",
+          "services/database/sql/013_article_tag_sync.sql",
+          "services/database/sql/014_me_provision.sql",
+          "services/database/sql/015_default_privileges.sql",
+          "services/database/sql/016_edge_projections.sql",
+          "services/database/sql/017_demo_content.sql",
+          "services/database/sql/018_favorite_guard.sql",
+          ".pronto/database/migrations/799_field_behavior.sql"
+        ],
+        "exclude": []
+      }
+    },
+    {
+      "name": "migrate_srcs",
+      "project": "realworld",
+      "dir": ".",
+      "outs": {
+        "globs": [
+          ".pronto/database/pgroll/20261202_anon_public_select.json"
         ],
         "exclude": []
       }
@@ -820,7 +860,7 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "docker/conduit-pipeline.yaml"
+          ".pronto/docker/conduit-pipeline.yaml"
         ],
         "exclude": []
       }
@@ -831,10 +871,10 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "docker/realworld-favorite-recount.yaml",
-          "docker/realworld-favorite-count.yaml",
-          "docker/realworld-favorite-index.yaml",
-          "docker/realworld-tag-recount.yaml"
+          ".pronto/docker/realworld-favorite-recount.yaml",
+          ".pronto/docker/realworld-favorite-count.yaml",
+          ".pronto/docker/realworld-favorite-index.yaml",
+          ".pronto/docker/realworld-tag-recount.yaml"
         ],
         "exclude": []
       }

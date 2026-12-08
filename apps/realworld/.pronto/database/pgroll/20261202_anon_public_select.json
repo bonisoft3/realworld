@@ -1,0 +1,10 @@
+{
+  "operations": [
+    {
+      "sql": {
+        "up": "REVOKE INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public FROM anon;\nNOTIFY pgrst, 'reload schema';",
+        "onComplete": true
+      }
+    }
+  ]
+}

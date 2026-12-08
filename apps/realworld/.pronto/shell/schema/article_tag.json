@@ -1,0 +1,36 @@
+{
+  "durability": "server",
+  "fields": [
+    {
+      "defaulted": true,
+      "name": "id",
+      "pk": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "article_id",
+      "ref": "article",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 40
+      },
+      "name": "tag",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "uniques": [
+    {
+      "name": "uq_article_tag_pair",
+      "cols": [
+        "article_id",
+        "tag"
+      ]
+    }
+  ]
+}

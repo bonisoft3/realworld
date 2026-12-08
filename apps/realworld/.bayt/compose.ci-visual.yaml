@@ -49,6 +49,7 @@ services:
         realworld-caddy_srcs: service:realworld-caddy_srcs
         realworld-served-source_srcs: service:realworld-served-source_srcs
         realworld-database_srcs: service:realworld-database_srcs
+        realworld-migrate_srcs: service:realworld-migrate_srcs
         realworld-auth_srcs: service:realworld-auth_srcs
         realworld-conduit_srcs: service:realworld-conduit_srcs
         realworld-transform_srcs: service:realworld-transform_srcs
@@ -162,6 +163,7 @@ services:
         realworld-caddy_bayt: service:realworld-caddy_bayt
         realworld-served-source_bayt: service:realworld-served-source_bayt
         realworld-database_bayt: service:realworld-database_bayt
+        realworld-migrate_bayt: service:realworld-migrate_bayt
         realworld-auth_bayt: service:realworld-auth_bayt
         realworld-conduit_bayt: service:realworld-conduit_bayt
         realworld-transform_bayt: service:realworld-transform_bayt

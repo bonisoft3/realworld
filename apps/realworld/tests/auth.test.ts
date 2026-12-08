@@ -1,7 +1,7 @@
-import { load } from "../../../plugins/omnishell/interpreter/vendor/js-yaml.js";
+import { loadShell } from "../../../plugins/omnishell/load-shell.ts";
 
 Deno.test("RealWorld is read without a session, and its door offers guest and passkey without social credentials", async () => {
-  const shell = load(await Deno.readTextFile(new URL("../shell/shell.yaml", import.meta.url)));
+  const shell = await loadShell(new URL("../", import.meta.url).pathname, { inlineSeed: false }) as { auth: { required: boolean; mode: string; service: string; providers?: unknown[] }; routes: {access?: string; screen: string}[] };
   if (shell.auth.required !== false || shell.auth.mode !== "passkey" || shell.auth.service !== "/auth") {
     throw new Error("a visitor reads without a session, and signs in through the passkey-capable local auth service");
   }

@@ -1,0 +1,12 @@
+{"entity":"AppUser","table":"app_user","mode":"eager","reason":"the strip reads the signed-in person's name from it"}
+{"entity":"Me","table":"me","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"Article","table":"article","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"ArticleTag","table":"article_tag","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"Comment","table":"comment","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"Favorite","table":"favorite","mode":"eager","reason":"the fold favorite-recount projects the reader's own contribution from it"}
+{"entity":"Bookmark","table":"bookmark","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"Follow","table":"follow","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"FavoriteCount","table":"favorite_count","mode":"eager","reason":"the fold favorite-recount reads the reader's pair from it"}
+{"entity":"ArticleStats","table":"article_stats","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"TagCount","table":"tag_count","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"FavoriteIndex","table":"favorite_index","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}

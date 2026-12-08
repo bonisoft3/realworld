@@ -1,0 +1,24 @@
+{
+  "path": "/profile/:handle/favorites",
+  "screen": "profile-favorites",
+  "nav": {
+    "label": "Favorited"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/profile-favorites.html",
+    "css": "shell/screens/profile-favorites.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "empty",
+    "populated-dark"
+  ]
+}

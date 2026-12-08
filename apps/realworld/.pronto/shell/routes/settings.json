@@ -1,0 +1,26 @@
+{
+  "access": "private",
+  "path": "/settings",
+  "screen": "settings",
+  "nav": {
+    "label": "Settings",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/settings.html",
+    "css": "shell/screens/settings.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "success",
+    "populated-dark"
+  ]
+}

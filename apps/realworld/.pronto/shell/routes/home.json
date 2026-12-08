@@ -1,0 +1,28 @@
+{
+  "path": "/",
+  "screen": "home",
+  "nav": {
+    "key": "nav_home",
+    "label": "Community"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/home.html",
+    "css": "shell/screens/home.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "empty",
+    "populated",
+    "favorited",
+    "validation-error",
+    "network-error",
+    "populated-dark"
+  ]
+}

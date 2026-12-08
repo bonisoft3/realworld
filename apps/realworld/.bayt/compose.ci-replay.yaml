@@ -38,6 +38,7 @@ services:
       additional_contexts:
         realworld-setup_srcs: service:realworld-setup_srcs
         realworld-database_srcs: service:realworld-database_srcs
+        realworld-migrate_srcs: service:realworld-migrate_srcs
       context: ".."
       dockerfile: .bayt/Dockerfile.ci-replay
       target: ci-replay_srcs

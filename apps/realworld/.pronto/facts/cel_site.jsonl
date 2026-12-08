@@ -1,0 +1,22 @@
+{"entity":"AppUser","col":"handle","cel":"this.size() > 0"}
+{"entity":"AppUser","col":"display_name","cel":"this.size() <= 60"}
+{"entity":"AppUser","col":"bio","cel":"this.size() <= 300"}
+{"entity":"AppUser","col":"image_url","cel":"this.size() <= 2048"}
+{"entity":"Me","col":"handle","cel":"this.size() > 0"}
+{"entity":"Article","col":"title","cel":"this.trim().size() > 0 && this.size() <= 200"}
+{"entity":"Article","col":"description","cel":"this.size() <= 300"}
+{"entity":"Article","col":"body","cel":"this.trim().size() > 0"}
+{"entity":"Article","col":"tags","cel":"this.size() <= 200"}
+{"entity":"Article","col":"cover_url","cel":"this.size() <= 2048"}
+{"entity":"Article","col":"cover_credit","cel":"this.size() <= 120"}
+{"entity":"Article","col":"slug","cel":"this.size() > 0"}
+{"entity":"ArticleTag","col":"tag","cel":"this.size() > 0 && this.size() <= 40"}
+{"entity":"Comment","col":"body","cel":"this.trim().size() > 0 && this.size() <= 2000"}
+{"entity":"Follow","col":null,"cel":"this.follower_id != this.followed_id"}
+{"entity":"FavoriteCount","col":"mine_counted","cel":"this >= 0 && this <= 1"}
+{"entity":"FavoriteCount","col":"total_at_read","cel":"this >= 0"}
+{"entity":"ArticleStats","col":"favorite_count","cel":"this >= 0"}
+{"entity":"ArticleStats","col":"counted_txid","cel":"this >= 0"}
+{"entity":"TagCount","col":"id","cel":"this.size() > 0"}
+{"entity":"TagCount","col":"article_count","cel":"this >= 0"}
+{"entity":"FavoriteIndex","col":"id","cel":"this.size() > 0"}

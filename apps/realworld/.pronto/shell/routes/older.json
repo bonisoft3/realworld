@@ -1,0 +1,25 @@
+{
+  "keep": 3,
+  "path": "/older/:when",
+  "screen": "older",
+  "nav": {
+    "label": "Older writing"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/older.html",
+    "css": "shell/screens/older.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "empty",
+    "populated-dark"
+  ]
+}

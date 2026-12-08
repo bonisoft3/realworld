@@ -1,0 +1,26 @@
+{
+  "access": "private",
+  "path": "/reading-list",
+  "screen": "reading-list",
+  "nav": {
+    "key": "nav_reading_list",
+    "label": "Saved"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/reading-list.html",
+    "css": "shell/screens/reading-list.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "empty",
+    "populated",
+    "populated-dark"
+  ]
+}

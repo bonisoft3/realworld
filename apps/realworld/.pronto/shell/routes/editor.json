@@ -1,0 +1,28 @@
+{
+  "access": "private",
+  "keep": 0,
+  "path": "/editor",
+  "screen": "editor",
+  "nav": {
+    "key": "nav_editor",
+    "label": "New Article"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/editor.html",
+    "css": "shell/screens/editor.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "validation-error",
+    "success",
+    "populated-dark"
+  ]
+}

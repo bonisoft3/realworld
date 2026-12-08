@@ -1,0 +1,25 @@
+{
+  "keep": 3,
+  "path": "/tag/:name",
+  "screen": "tag",
+  "nav": {
+    "label": "Tag"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/tag.html",
+    "css": "shell/screens/tag.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "empty",
+    "populated-dark"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "path": "/article/:slug",
+  "screen": "article",
+  "nav": {
+    "label": "Article"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "renderers": [
+      "shell/renderers/markdown.js"
+    ],
+    "html": "shell/screens/article.html",
+    "css": "shell/screens/article.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "validation-error",
+    "owner",
+    "delete-armed",
+    "no-comments",
+    "gone",
+    "populated-dark"
+  ]
+}

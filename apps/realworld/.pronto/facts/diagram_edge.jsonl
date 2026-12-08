@@ -1,0 +1,131 @@
+{"diagram":1,"source":"login","target":"auth","stroke":"normal","label":"passkey or guest"}
+{"diagram":1,"source":"auth","target":"AppUser","stroke":"normal","label":"mints (id, handle)"}
+{"diagram":1,"source":"auth","target":"home","stroke":"normal","label":"user JWT, role app_user"}
+{"diagram":1,"source":"AppUser","target":"Me","stroke":"normal","label":"meprov trigger, same transaction"}
+{"diagram":1,"source":"meprov","target":"Me","stroke":"dotted","label":"provisions"}
+{"diagram":1,"source":"home","target":"Article","stroke":"dotted","label":"the community, newest first"}
+{"diagram":1,"source":"home","target":"TagCount","stroke":"dotted","label":"popular tags"}
+{"diagram":1,"source":"home","target":"Favorite","stroke":"normal","label":"favorite pill (form)"}
+{"diagram":1,"source":"home","target":"search","stroke":"normal","label":"search box (navigate)"}
+{"diagram":1,"source":"home","target":"older","stroke":"normal","label":"Older writing (link)"}
+{"diagram":1,"source":"feed","target":"Follow","stroke":"dotted","label":"authors I follow, via RLS-scoped inner embed"}
+{"diagram":1,"source":"feed","target":"Article","stroke":"dotted","label":"their pieces"}
+{"diagram":1,"source":"older","target":"Article","stroke":"dotted","label":"created_at < the cursor the twentieth card carried"}
+{"diagram":1,"source":"feed","target":"feed-older","stroke":"normal","label":"Older writing (link)"}
+{"diagram":1,"source":"feed-older","target":"Article","stroke":"dotted","label":"the same inner embed, before the cursor"}
+{"diagram":1,"source":"tag","target":"ArticleTag","stroke":"dotted","label":"inner embed on one word"}
+{"diagram":1,"source":"search","target":"Article","stroke":"dotted","label":"plfts(simple) over the generated tsvector"}
+{"diagram":1,"source":"article","target":"Article","stroke":"dotted","label":"one piece by slug"}
+{"diagram":1,"source":"article","target":"Comment","stroke":"dotted","label":"comments, oldest first"}
+{"diagram":1,"source":"article","target":"Me","stroke":"dotted","label":"ownership probe"}
+{"diagram":1,"source":"article","target":"Comment","stroke":"normal","label":"leave a comment (form)"}
+{"diagram":1,"source":"article","target":"Article","stroke":"normal","label":"delete my piece (form)"}
+{"diagram":1,"source":"article","target":"Follow","stroke":"normal","label":"follow / unfollow (form)"}
+{"diagram":1,"source":"editor","target":"Article","stroke":"normal","label":"publish (form)"}
+{"diagram":1,"source":"edit-article","target":"Article","stroke":"normal","label":"save changes (form)"}
+{"diagram":1,"source":"profile","target":"AppUser","stroke":"dotted","label":"their header and their writing"}
+{"diagram":1,"source":"profile","target":"Follow","stroke":"normal","label":"follow / unfollow (form)"}
+{"diagram":1,"source":"profile-favorites","target":"FavoriteIndex","stroke":"dotted","label":"what they favorited"}
+{"diagram":1,"source":"settings","target":"AppUser","stroke":"normal","label":"display name, about, picture (form)"}
+{"diagram":1,"source":"settings","target":"Me","stroke":"dotted","label":"who is asking"}
+{"diagram":1,"source":"Article","target":"ArticleTag","stroke":"normal","label":"tagsync trigger"}
+{"diagram":1,"source":"tagsync","target":"ArticleTag","stroke":"dotted","label":"delete and reinsert"}
+{"diagram":1,"source":"Favorite","target":"favorite-recount","stroke":"normal","label":"CDC events"}
+{"diagram":1,"source":"Favorite","target":"favorite-index","stroke":"normal","label":"CDC events"}
+{"diagram":1,"source":"ArticleTag","target":"tag-recount","stroke":"normal","label":"CDC events"}
+{"diagram":1,"source":"favorite-recount","target":"ArticleStats","stroke":"normal","label":"absolute recount, upsert on article_id"}
+{"diagram":1,"source":"favorite-index","target":"FavoriteIndex","stroke":"normal","label":"absolute re-read, upsert on id"}
+{"diagram":1,"source":"tag-recount","target":"TagCount","stroke":"normal","label":"absolute recount, upsert on id"}
+{"diagram":1,"source":"ArticleStats","target":"home","stroke":"dotted","label":"the number inside every pill"}
+{"diagram":1,"source":"auth","target":"favorite-recount","stroke":"dotted","label":"SERVICE_JWT, role service"}
+{"diagram":1,"source":"auth","target":"favorite-index","stroke":"dotted","label":"SERVICE_JWT, role service"}
+{"diagram":1,"source":"auth","target":"tag-recount","stroke":"dotted","label":"SERVICE_JWT, role service"}
+{"diagram":2,"source":"a1","target":"a2","stroke":"normal","label":""}
+{"diagram":2,"source":"a2","target":"auth","stroke":"normal","label":"passkey tap"}
+{"diagram":2,"source":"a2","target":"auth","stroke":"normal","label":"guest click"}
+{"diagram":2,"source":"auth","target":"AppUser","stroke":"normal","label":"insert (id, handle)"}
+{"diagram":2,"source":"AppUser","target":"Me","stroke":"normal","label":"014 trigger, same transaction"}
+{"diagram":2,"source":"auth","target":"home","stroke":"normal","label":"JWT role app_user"}
+{"diagram":2,"source":"Me","target":"home","stroke":"dotted","label":"the ownership probe, on first paint"}
+{"diagram":3,"source":"b1","target":"b2","stroke":"normal","label":""}
+{"diagram":3,"source":"b2","target":"b3","stroke":"normal","label":"invalid"}
+{"diagram":3,"source":"b2","target":"b4","stroke":"normal","label":"valid"}
+{"diagram":3,"source":"b4","target":"Article","stroke":"normal","label":""}
+{"diagram":3,"source":"Article","target":"ArticleTag","stroke":"normal","label":"013 trigger splits tags"}
+{"diagram":3,"source":"Article","target":"home","stroke":"dotted","label":"live query"}
+{"diagram":3,"source":"Article","target":"editor","stroke":"dotted","label":"the writer's newest piece"}
+{"diagram":4,"source":"c1","target":"c2","stroke":"normal","label":""}
+{"diagram":4,"source":"c2","target":"c3","stroke":"normal","label":"no policy matches"}
+{"diagram":4,"source":"c2","target":"Article","stroke":"normal","label":"mine"}
+{"diagram":4,"source":"Article","target":"ArticleTag","stroke":"normal","label":"slug regenerated, 013 re-splits tags"}
+{"diagram":4,"source":"Article","target":"home","stroke":"dotted","label":"the same row everywhere it appears"}
+{"diagram":4,"source":"Article","target":"edit-article","stroke":"dotted","label":"the new address on the Read it link"}
+{"diagram":5,"source":"d1","target":"d2","stroke":"normal","label":""}
+{"diagram":5,"source":"d2","target":"d3","stroke":"normal","label":"no policy matches"}
+{"diagram":5,"source":"d2","target":"Article","stroke":"normal","label":"mine"}
+{"diagram":5,"source":"Article","target":"Comment","stroke":"normal","label":"ON DELETE CASCADE"}
+{"diagram":5,"source":"Article","target":"Favorite","stroke":"normal","label":"ON DELETE CASCADE"}
+{"diagram":5,"source":"Article","target":"ArticleTag","stroke":"normal","label":"ON DELETE CASCADE"}
+{"diagram":5,"source":"Favorite","target":"favorite-recount","stroke":"normal","label":"cascade events"}
+{"diagram":5,"source":"ArticleTag","target":"tag-recount","stroke":"normal","label":"cascade events"}
+{"diagram":5,"source":"Article","target":"article","stroke":"dotted","label":"region loses its row: 'That piece is gone.'"}
+{"diagram":6,"source":"e1","target":"e2","stroke":"normal","label":""}
+{"diagram":6,"source":"e2","target":"Favorite","stroke":"normal","label":""}
+{"diagram":6,"source":"Favorite","target":"home","stroke":"dotted","label":"my own rows, RLS-scoped: the pill fills at once"}
+{"diagram":6,"source":"Favorite","target":"favorite-recount","stroke":"normal","label":"CDC event"}
+{"diagram":6,"source":"favorite-recount","target":"ArticleStats","stroke":"normal","label":"absolute recount"}
+{"diagram":6,"source":"ArticleStats","target":"home","stroke":"dotted","label":"the number, a beat later, the same for everyone"}
+{"diagram":6,"source":"Favorite","target":"favorite-index","stroke":"normal","label":"CDC event"}
+{"diagram":6,"source":"favorite-index","target":"FavoriteIndex","stroke":"normal","label":""}
+{"diagram":7,"source":"f1","target":"f2","stroke":"normal","label":""}
+{"diagram":7,"source":"f2","target":"Favorite","stroke":"normal","label":""}
+{"diagram":7,"source":"Favorite","target":"home","stroke":"dotted","label":"probe empties: the pill returns to its outline"}
+{"diagram":7,"source":"Favorite","target":"favorite-recount","stroke":"normal","label":"delete event, key back-filled from the before-image"}
+{"diagram":7,"source":"favorite-recount","target":"ArticleStats","stroke":"normal","label":"union of the event key drives the last one to zero"}
+{"diagram":7,"source":"favorite-index","target":"FavoriteIndex","stroke":"normal","label":"the pair re-emitted as active false"}
+{"diagram":8,"source":"g1","target":"g2","stroke":"normal","label":""}
+{"diagram":8,"source":"g2","target":"Bookmark","stroke":"normal","label":""}
+{"diagram":8,"source":"Bookmark","target":"any","stroke":"dotted","label":"my own rows, RLS-scoped: the star fills at once"}
+{"diagram":8,"source":"Bookmark","target":"reading-list","stroke":"dotted","label":"one shape per table, so the row is already there"}
+{"diagram":9,"source":"h1","target":"h2","stroke":"normal","label":""}
+{"diagram":9,"source":"h2","target":"Bookmark","stroke":"normal","label":""}
+{"diagram":9,"source":"Bookmark","target":"any","stroke":"dotted","label":"probe empties: the control returns to Save"}
+{"diagram":9,"source":"Bookmark","target":"reading-list","stroke":"dotted","label":"on reading-list the row itself leaves the list"}
+{"diagram":10,"source":"g1","target":"g2","stroke":"normal","label":""}
+{"diagram":10,"source":"g2","target":"g3","stroke":"normal","label":"self"}
+{"diagram":10,"source":"g2","target":"Follow","stroke":"normal","label":"someone else"}
+{"diagram":10,"source":"Follow","target":"profile","stroke":"dotted","label":"my own rows, RLS-scoped: the button reads Following"}
+{"diagram":10,"source":"Follow","target":"feed","stroke":"dotted","label":"the inner embed now matches their pieces"}
+{"diagram":11,"source":"h1","target":"h2","stroke":"normal","label":""}
+{"diagram":11,"source":"h2","target":"Follow","stroke":"normal","label":""}
+{"diagram":11,"source":"Follow","target":"profile","stroke":"dotted","label":"probe empties: the accent Follow returns"}
+{"diagram":11,"source":"Follow","target":"feed","stroke":"dotted","label":"their pieces leave the inner embed"}
+{"diagram":12,"source":"i1","target":"i2","stroke":"normal","label":""}
+{"diagram":12,"source":"i2","target":"i3","stroke":"normal","label":"empty"}
+{"diagram":12,"source":"i2","target":"i4","stroke":"normal","label":"valid"}
+{"diagram":12,"source":"i4","target":"Comment","stroke":"normal","label":""}
+{"diagram":12,"source":"Comment","target":"article","stroke":"dotted","label":"under the piece at once, badged until its txid confirms"}
+{"diagram":12,"source":"i4","target":"i5","stroke":"normal","label":""}
+{"diagram":13,"source":"j1","target":"j2","stroke":"normal","label":""}
+{"diagram":13,"source":"j2","target":"j3","stroke":"normal","label":"not mine"}
+{"diagram":13,"source":"j2","target":"Comment","stroke":"normal","label":"mine"}
+{"diagram":13,"source":"Me","target":"article","stroke":"dotted","label":"the probe beside the form is what showed the × at all"}
+{"diagram":13,"source":"Comment","target":"article","stroke":"dotted","label":"the row leaves the list on the spot"}
+{"diagram":14,"source":"k1","target":"k2","stroke":"normal","label":""}
+{"diagram":14,"source":"k2","target":"k3","stroke":"normal","label":"not mine"}
+{"diagram":14,"source":"k2","target":"AppUser","stroke":"normal","label":"mine"}
+{"diagram":14,"source":"AppUser","target":"home","stroke":"dotted","label":"every byline, comment and preview reads this row"}
+{"diagram":14,"source":"AppUser","target":"profile","stroke":"dotted","label":"the header"}
+{"diagram":15,"source":"l1","target":"l2","stroke":"normal","label":""}
+{"diagram":15,"source":"l2","target":"l3","stroke":"normal","label":"blank"}
+{"diagram":15,"source":"l2","target":"l4","stroke":"normal","label":"valid"}
+{"diagram":15,"source":"l4","target":"search","stroke":"normal","label":""}
+{"diagram":15,"source":"search","target":"Article","stroke":"dotted","label":"plfts(simple) over the generated tsvector"}
+{"diagram":16,"source":"m1","target":"tag","stroke":"normal","label":""}
+{"diagram":16,"source":"TagCount","target":"home","stroke":"dotted","label":"the rail's counts, live articles only"}
+{"diagram":16,"source":"tag","target":"ArticleTag","stroke":"dotted","label":"inner embed on one word"}
+{"diagram":16,"source":"tag","target":"Article","stroke":"dotted","label":"the pieces wearing it, newest first"}
+{"diagram":17,"source":"n1","target":"older","stroke":"normal","label":""}
+{"diagram":17,"source":"older","target":"Article","stroke":"dotted","label":"created_at < the cursor"}
+{"diagram":17,"source":"older","target":"n2","stroke":"normal","label":""}
+{"diagram":17,"source":"n2","target":"older","stroke":"normal","label":""}

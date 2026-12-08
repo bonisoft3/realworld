@@ -1,0 +1,13 @@
+{"cel":"this >= 0"}
+{"cel":"this >= 0 && this <= 1"}
+{"cel":"this.follower_id != this.followed_id"}
+{"cel":"this.size() <= 120"}
+{"cel":"this.size() <= 200"}
+{"cel":"this.size() <= 2048"}
+{"cel":"this.size() <= 300"}
+{"cel":"this.size() <= 60"}
+{"cel":"this.size() > 0"}
+{"cel":"this.size() > 0 && this.size() <= 40"}
+{"cel":"this.trim().size() > 0"}
+{"cel":"this.trim().size() > 0 && this.size() <= 200"}
+{"cel":"this.trim().size() > 0 && this.size() <= 2000"}

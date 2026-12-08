@@ -1,0 +1,100 @@
+{
+  "durability": "server",
+  "fields": [
+    {
+      "defaulted": true,
+      "name": "id",
+      "pk": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "author_id",
+      "ref": "app_user",
+      "subject": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 200
+      },
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 300
+      },
+      "name": "description",
+      "type": "string",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMin": 1
+      },
+      "name": "body",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 200
+      },
+      "name": "tags",
+      "type": "string",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMax": 2048
+      },
+      "name": "cover_url",
+      "type": "string",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMax": 120
+      },
+      "name": "cover_credit",
+      "type": "string",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMin": 1
+      },
+      "name": "slug",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "defaulted": true,
+      "name": "created_at",
+      "type": "timestamp",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "updated_at",
+      "type": "timestamp",
+      "required": true
+    },
+    {
+      "name": "search",
+      "type": "tsvector",
+      "required": true
+    },
+    {
+      "name": "reading_minutes",
+      "type": "int32",
+      "required": true
+    }
+  ]
+}

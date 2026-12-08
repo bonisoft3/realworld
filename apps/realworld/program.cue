@@ -21,6 +21,10 @@ import (
 // (ir decision-design-identity).
 _designMd: _ @embed(file="DESIGN.md", type=text)
 _catalogues: _ @embed(glob="messages/*.json")
+_anonPublicSelectSql: """
+	REVOKE INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public FROM anon;
+	NOTIFY pgrst, 'reload schema';
+	"""
 
 code: pronto.#App & {
 	meta: name:        "realworld"
@@ -89,9 +93,10 @@ code: pronto.#App & {
 	// decision-public-read-owner-writes, decision-me-row,
 	// decision-article-tag-trigger).
 	state: rawMigrations: [
-		{name: "003_rls.sql", src: "services/database/sql/003_rls.txt"},
+		{name: "003_rls.sql", src: "services/database/sql/003_rls.sql"},
 		// As deployed before atomic RLS DDL (#2444); live directories check its digest.
 		{name: "005_create_tables.sql", src: "services/database/baseline/005_create_tables.sql"},
+		{name: "008_publication.sql", src: "services/database/baseline/008_publication.sql"},
 		{name: "011_owner_writes.sql", src: "services/database/sql/011_owner_writes.sql"},
 		{name: "012_me_readonly.sql", src: "services/database/sql/012_me_readonly.sql"},
 		{name: "013_article_tag_sync.sql", src: "services/database/sql/013_article_tag_sync.sql"},
@@ -101,6 +106,7 @@ code: pronto.#App & {
 		{name: "017_demo_content.sql", src: "services/database/sql/017_demo_content.sql"},
 		{name: "018_favorite_guard.sql", src: "services/database/sql/018_favorite_guard.sql"},
 	]
+	state: migrations: "20261202_anon_public_select": {operations: [{sql: {up: _anonPublicSelectSql, onComplete: true}}]}
 
 	surface: design: (pronto.#DesignMd & {text: _designMd}).design
 

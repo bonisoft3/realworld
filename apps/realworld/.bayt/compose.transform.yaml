@@ -25,16 +25,16 @@ services:
     develop:
       watch:
       - action: sync+restart
-        path: ../docker/realworld-favorite-recount.yaml
+        path: ../.pronto/docker/realworld-favorite-recount.yaml
         target: /pipelines/realworld-favorite-recount.yaml
       - action: sync+restart
-        path: ../docker/realworld-favorite-count.yaml
+        path: ../.pronto/docker/realworld-favorite-count.yaml
         target: /pipelines/realworld-favorite-count.yaml
       - action: sync+restart
-        path: ../docker/realworld-favorite-index.yaml
+        path: ../.pronto/docker/realworld-favorite-index.yaml
         target: /pipelines/realworld-favorite-index.yaml
       - action: sync+restart
-        path: ../docker/realworld-tag-recount.yaml
+        path: ../.pronto/docker/realworld-tag-recount.yaml
         target: /pipelines/realworld-tag-recount.yaml
     environment:
       CRUD_URL: http://crud:3000

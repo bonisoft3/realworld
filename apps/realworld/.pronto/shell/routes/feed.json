@@ -1,0 +1,25 @@
+{
+  "path": "/feed",
+  "screen": "feed",
+  "nav": {
+    "key": "nav_feed",
+    "label": "Your Feed"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/feed.html",
+    "css": "shell/screens/feed.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "empty",
+    "populated",
+    "populated-dark"
+  ]
+}

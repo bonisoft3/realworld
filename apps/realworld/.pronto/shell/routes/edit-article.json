@@ -1,0 +1,27 @@
+{
+  "keep": 0,
+  "path": "/editor/:id",
+  "screen": "edit-article",
+  "nav": {
+    "label": "Edit Article"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/system.css"
+    ],
+    "html": "shell/screens/edit-article.html",
+    "css": "shell/screens/edit-article.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "validation-error",
+    "success",
+    "empty",
+    "populated-dark"
+  ]
+}
