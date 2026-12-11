@@ -621,6 +621,11 @@
         },
         {
           "action": "rebuild",
+          "path": "../journal/2026-12-09-rego-access.png",
+          "target": "/srv/docs/journal/2026-12-09-rego-access.png"
+        },
+        {
+          "action": "rebuild",
           "path": "../robots.txt",
           "target": "/srv/robots.txt"
         },

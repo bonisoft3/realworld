@@ -1,6 +1,7 @@
 {
   "path": "/article/:slug",
   "screen": "article",
+  "offlineReads": "online",
   "nav": {
     "label": "Article"
   },

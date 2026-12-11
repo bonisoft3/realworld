@@ -2,6 +2,7 @@
   "keep": 2,
   "path": "/profile/:handle",
   "screen": "profile",
+  "offlineReads": "online",
   "nav": {
     "label": "Profile"
   },

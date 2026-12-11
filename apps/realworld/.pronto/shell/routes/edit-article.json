@@ -2,6 +2,7 @@
   "keep": 0,
   "path": "/editor/:id",
   "screen": "edit-article",
+  "offlineReads": "online",
   "nav": {
     "label": "Edit Article"
   },

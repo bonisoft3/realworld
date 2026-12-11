@@ -1,6 +1,7 @@
 {
   "path": "/profile/:handle/favorites",
   "screen": "profile-favorites",
+  "offlineReads": "online",
   "nav": {
     "label": "Favorited"
   },

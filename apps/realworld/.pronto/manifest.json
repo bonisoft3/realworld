@@ -46,6 +46,8 @@
     ".pronto/database/migrations/799_field_behavior.sql",
     ".pronto/database/migrations/805_type_aggregates.sql",
     ".pronto/database/pgroll/20261202_anon_public_select.json",
+    ".pronto/database/pgroll/20261209_access.json",
+    ".pronto/database/pgroll/20261209_rego_authority.json",
     ".pronto/development/.gitignore",
     ".pronto/development/index.html",
     ".pronto/development/shell.json",

@@ -2,6 +2,7 @@
   "access": "private",
   "path": "/settings",
   "screen": "settings",
+  "offlineReads": "online",
   "nav": {
     "label": "Settings",
     "strip": false

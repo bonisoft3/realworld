@@ -1,6 +1,7 @@
 {
   "path": "/",
   "screen": "home",
+  "offlineReads": "online",
   "nav": {
     "key": "nav_home",
     "label": "Community"

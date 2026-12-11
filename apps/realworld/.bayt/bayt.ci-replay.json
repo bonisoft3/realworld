@@ -92,12 +92,11 @@
       ".pronto/database/migrations/000_extensions.sql",
       ".pronto/database/migrations/001_roles.sql",
       ".pronto/database/migrations/002_grants.sql",
+      "services/database/sql/003_rls.sql",
       ".pronto/database/migrations/004_types.sql",
+      "services/database/baseline/005_create_tables.sql",
       ".pronto/database/migrations/006_policies.sql",
       ".pronto/database/migrations/007_txid.sql",
-      ".pronto/database/migrations/805_type_aggregates.sql",
-      "services/database/sql/003_rls.sql",
-      "services/database/baseline/005_create_tables.sql",
       "services/database/baseline/008_publication.sql",
       "services/database/sql/011_owner_writes.sql",
       "services/database/sql/012_me_readonly.sql",
@@ -107,7 +106,8 @@
       "services/database/sql/016_edge_projections.sql",
       "services/database/sql/017_demo_content.sql",
       "services/database/sql/018_favorite_guard.sql",
-      ".pronto/database/migrations/799_field_behavior.sql"
+      ".pronto/database/migrations/799_field_behavior.sql",
+      ".pronto/database/migrations/805_type_aggregates.sql"
     ],
     "exclude": []
   },
@@ -208,12 +208,11 @@
           ".pronto/database/migrations/000_extensions.sql",
           ".pronto/database/migrations/001_roles.sql",
           ".pronto/database/migrations/002_grants.sql",
+          "services/database/sql/003_rls.sql",
           ".pronto/database/migrations/004_types.sql",
+          "services/database/baseline/005_create_tables.sql",
           ".pronto/database/migrations/006_policies.sql",
           ".pronto/database/migrations/007_txid.sql",
-          ".pronto/database/migrations/805_type_aggregates.sql",
-          "services/database/sql/003_rls.sql",
-          "services/database/baseline/005_create_tables.sql",
           "services/database/baseline/008_publication.sql",
           "services/database/sql/011_owner_writes.sql",
           "services/database/sql/012_me_readonly.sql",
@@ -224,11 +223,14 @@
           "services/database/sql/017_demo_content.sql",
           "services/database/sql/018_favorite_guard.sql",
           ".pronto/database/migrations/799_field_behavior.sql",
+          ".pronto/database/migrations/805_type_aggregates.sql",
           "[m]ise.toml",
           "[.]mise.toml",
           "[m]ise.lock",
           "[.]tool-versions",
           "[m]ise.local.toml",
+          ".pronto/database/pgroll/20261209_access.json",
+          ".pronto/database/pgroll/20261209_rego_authority.json",
           ".pronto/database/pgroll/20261202_anon_public_select.json"
         ],
         "exclude": []
@@ -251,12 +253,11 @@
               ".pronto/database/migrations/000_extensions.sql",
               ".pronto/database/migrations/001_roles.sql",
               ".pronto/database/migrations/002_grants.sql",
+              "services/database/sql/003_rls.sql",
               ".pronto/database/migrations/004_types.sql",
+              "services/database/baseline/005_create_tables.sql",
               ".pronto/database/migrations/006_policies.sql",
               ".pronto/database/migrations/007_txid.sql",
-              ".pronto/database/migrations/805_type_aggregates.sql",
-              "services/database/sql/003_rls.sql",
-              "services/database/baseline/005_create_tables.sql",
               "services/database/baseline/008_publication.sql",
               "services/database/sql/011_owner_writes.sql",
               "services/database/sql/012_me_readonly.sql",
@@ -266,7 +267,8 @@
               "services/database/sql/016_edge_projections.sql",
               "services/database/sql/017_demo_content.sql",
               "services/database/sql/018_favorite_guard.sql",
-              ".pronto/database/migrations/799_field_behavior.sql"
+              ".pronto/database/migrations/799_field_behavior.sql",
+              ".pronto/database/migrations/805_type_aggregates.sql"
             ],
             "exclude": []
           }
@@ -292,6 +294,8 @@
           "dir": ".",
           "outs": {
             "globs": [
+              ".pronto/database/pgroll/20261209_access.json",
+              ".pronto/database/pgroll/20261209_rego_authority.json",
               ".pronto/database/pgroll/20261202_anon_public_select.json"
             ],
             "exclude": []
@@ -391,12 +395,11 @@
           ".pronto/database/migrations/000_extensions.sql",
           ".pronto/database/migrations/001_roles.sql",
           ".pronto/database/migrations/002_grants.sql",
+          "services/database/sql/003_rls.sql",
           ".pronto/database/migrations/004_types.sql",
+          "services/database/baseline/005_create_tables.sql",
           ".pronto/database/migrations/006_policies.sql",
           ".pronto/database/migrations/007_txid.sql",
-          ".pronto/database/migrations/805_type_aggregates.sql",
-          "services/database/sql/003_rls.sql",
-          "services/database/baseline/005_create_tables.sql",
           "services/database/baseline/008_publication.sql",
           "services/database/sql/011_owner_writes.sql",
           "services/database/sql/012_me_readonly.sql",
@@ -406,7 +409,8 @@
           "services/database/sql/016_edge_projections.sql",
           "services/database/sql/017_demo_content.sql",
           "services/database/sql/018_favorite_guard.sql",
-          ".pronto/database/migrations/799_field_behavior.sql"
+          ".pronto/database/migrations/799_field_behavior.sql",
+          ".pronto/database/migrations/805_type_aggregates.sql"
         ],
         "exclude": [],
         "defaultGlobs": null,

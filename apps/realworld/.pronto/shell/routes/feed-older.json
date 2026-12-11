@@ -2,6 +2,7 @@
   "keep": 3,
   "path": "/feed/older/:when",
   "screen": "feed-older",
+  "offlineReads": "online",
   "nav": {
     "label": "Older in your feed"
   },

@@ -2,6 +2,7 @@
   "keep": 3,
   "path": "/tag/:name",
   "screen": "tag",
+  "offlineReads": "online",
   "nav": {
     "label": "Tag"
   },

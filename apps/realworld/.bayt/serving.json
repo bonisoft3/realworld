@@ -843,6 +843,11 @@
       "watch": true
     },
     {
+      "file": "journal/2026-12-09-rego-access.png",
+      "target": "/srv/docs/journal/2026-12-09-rego-access.png",
+      "watch": true
+    },
+    {
       "file": "robots.txt",
       "target": "/srv/robots.txt",
       "watch": true

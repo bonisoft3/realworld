@@ -58,7 +58,7 @@
     "preambleCopyContexts": [
       {
         "name": "bayt",
-        "image": "bonitao/bayt-runtime:1.5.5@sha256:62216c5abe99583fccaf1976446ba6cb59619fea047b6109a72dc7195a8e62fe"
+        "image": "bonitao/bayt-runtime:1.7.0@sha256:1b79d641cfd960fd5a078a621e7d9c163c1dc0c44ebab3b9a37d75afcd76b9f8"
       },
       {
         "name": "alpine/socat:1.8.0.0@sha256:a6be4c0262b339c53ddad723cdd178a1a13271e1137c65e27f90a08c16de02b8"
@@ -797,6 +797,7 @@
           "journal/2026-10-28-cloudflare-article.png",
           "journal/2026-10-28-cloudflare-feed.png",
           "journal/2026-10-28-cloudflare-mobile.png",
+          "journal/2026-12-09-rego-access.png",
           "robots.txt",
           "sitemap.xml"
         ],
@@ -812,12 +813,11 @@
           ".pronto/database/migrations/000_extensions.sql",
           ".pronto/database/migrations/001_roles.sql",
           ".pronto/database/migrations/002_grants.sql",
+          "services/database/sql/003_rls.sql",
           ".pronto/database/migrations/004_types.sql",
+          "services/database/baseline/005_create_tables.sql",
           ".pronto/database/migrations/006_policies.sql",
           ".pronto/database/migrations/007_txid.sql",
-          ".pronto/database/migrations/805_type_aggregates.sql",
-          "services/database/sql/003_rls.sql",
-          "services/database/baseline/005_create_tables.sql",
           "services/database/baseline/008_publication.sql",
           "services/database/sql/011_owner_writes.sql",
           "services/database/sql/012_me_readonly.sql",
@@ -827,7 +827,8 @@
           "services/database/sql/016_edge_projections.sql",
           "services/database/sql/017_demo_content.sql",
           "services/database/sql/018_favorite_guard.sql",
-          ".pronto/database/migrations/799_field_behavior.sql"
+          ".pronto/database/migrations/799_field_behavior.sql",
+          ".pronto/database/migrations/805_type_aggregates.sql"
         ],
         "exclude": []
       }
@@ -838,6 +839,8 @@
       "dir": ".",
       "outs": {
         "globs": [
+          ".pronto/database/pgroll/20261209_access.json",
+          ".pronto/database/pgroll/20261209_rego_authority.json",
           ".pronto/database/pgroll/20261202_anon_public_select.json"
         ],
         "exclude": []

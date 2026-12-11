@@ -2,6 +2,7 @@
   "keep": 3,
   "path": "/older/:when",
   "screen": "older",
+  "offlineReads": "online",
   "nav": {
     "label": "Older writing"
   },

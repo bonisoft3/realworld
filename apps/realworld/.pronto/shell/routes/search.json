@@ -1,6 +1,7 @@
 {
   "path": "/search/:q",
   "screen": "search",
+  "offlineReads": "online",
   "nav": {
     "label": "Search"
   },

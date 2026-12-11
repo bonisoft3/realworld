@@ -3,6 +3,7 @@
   "keep": 0,
   "path": "/editor",
   "screen": "editor",
+  "offlineReads": "online",
   "nav": {
     "key": "nav_editor",
     "label": "New Article"

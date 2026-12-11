@@ -215,7 +215,7 @@
               "priority": 1,
               "cmds": [
                 {
-                  "do": "if ('program.cue' | path exists) { use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); run-mise exec -- deno run --config ($pronto | path join deno.json) --allow-read --allow-write=. --allow-run --allow-env ($pronto | path join write.ts) . }"
+                  "do": "if ('program.cue' | path exists) { use tools.nu [run-mise]; let pronto = (run-mise where github:bonisoft3/pronto | str trim); run-mise exec -- deno run --config ($pronto | path join deno.json) --allow-read --allow-write=. --allow-run --allow-env --allow-net=127.0.0.1 ($pronto | path join write.ts) . }"
                 }
               ]
             },
@@ -259,6 +259,13 @@
                 {
                   "do": "test",
                   "use": "./test.nu"
+                }
+              ]
+            },
+            "authorization": {
+              "cmds": [
+                {
+                  "do": "deno test --config tests/deno.json --lock tests/deno.lock --frozen --allow-read tests/authorization.test.ts"
                 }
               ]
             },
@@ -1433,6 +1440,11 @@
         {
           "file": "journal/2026-10-28-cloudflare-mobile.png",
           "target": "/srv/docs/journal/2026-10-28-cloudflare-mobile.png",
+          "watch": true
+        },
+        {
+          "file": "journal/2026-12-09-rego-access.png",
+          "target": "/srv/docs/journal/2026-12-09-rego-access.png",
           "watch": true
         },
         {

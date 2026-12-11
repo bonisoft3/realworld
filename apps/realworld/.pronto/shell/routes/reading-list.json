@@ -2,6 +2,7 @@
   "access": "private",
   "path": "/reading-list",
   "screen": "reading-list",
+  "offlineReads": "online",
   "nav": {
     "key": "nav_reading_list",
     "label": "Saved"

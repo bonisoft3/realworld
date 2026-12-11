@@ -353,6 +353,9 @@ services:
         path: ../journal/2026-10-28-cloudflare-mobile.png
         target: /srv/docs/journal/2026-10-28-cloudflare-mobile.png
       - action: rebuild
+        path: ../journal/2026-12-09-rego-access.png
+        target: /srv/docs/journal/2026-12-09-rego-access.png
+      - action: rebuild
         path: ../robots.txt
         target: /srv/robots.txt
       - action: rebuild
@@ -407,6 +410,17 @@ services:
       default:
         aliases:
         - caddy
+  realworld-caddy_srcs:
+    build:
+      context: ".."
+      dockerfile: .bayt/Dockerfile.caddy
+      target: caddy_srcs
+      args:
+        BAYT_DIR: ${MONOREPO_COMPOSE_MODE:+apps/realworld}
+        BUILDKIT_SYNTAX: >-
+          docker/dockerfile:1.27@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+    image: bayt-realworld-caddy_srcs:latest
+    scale: 0
   realworld-caddy_bayt:
     build:
       additional_contexts:
@@ -420,15 +434,4 @@ services:
         BUILDKIT_SYNTAX: >-
           docker/dockerfile:1.27@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
     image: bayt-realworld-caddy_bayt:latest
-    scale: 0
-  realworld-caddy_srcs:
-    build:
-      context: ".."
-      dockerfile: .bayt/Dockerfile.caddy
-      target: caddy_srcs
-      args:
-        BAYT_DIR: ${MONOREPO_COMPOSE_MODE:+apps/realworld}
-        BUILDKIT_SYNTAX: >-
-          docker/dockerfile:1.27@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
-    image: bayt-realworld-caddy_srcs:latest
     scale: 0

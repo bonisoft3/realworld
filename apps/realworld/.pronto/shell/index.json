@@ -627,12 +627,11 @@
     ".pronto/database/migrations/000_extensions.sql",
     ".pronto/database/migrations/001_roles.sql",
     ".pronto/database/migrations/002_grants.sql",
+    "services/database/sql/003_rls.sql",
     ".pronto/database/migrations/004_types.sql",
+    "services/database/baseline/005_create_tables.sql",
     ".pronto/database/migrations/006_policies.sql",
     ".pronto/database/migrations/007_txid.sql",
-    ".pronto/database/migrations/805_type_aggregates.sql",
-    "services/database/sql/003_rls.sql",
-    "services/database/baseline/005_create_tables.sql",
     "services/database/baseline/008_publication.sql",
     "services/database/sql/011_owner_writes.sql",
     "services/database/sql/012_me_readonly.sql",
@@ -642,7 +641,8 @@
     "services/database/sql/016_edge_projections.sql",
     "services/database/sql/017_demo_content.sql",
     "services/database/sql/018_favorite_guard.sql",
-    ".pronto/database/migrations/799_field_behavior.sql"
+    ".pronto/database/migrations/799_field_behavior.sql",
+    ".pronto/database/migrations/805_type_aggregates.sql"
   ],
   "pipelines": [
     {

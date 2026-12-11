@@ -1,6 +1,7 @@
 {
   "path": "/feed",
   "screen": "feed",
+  "offlineReads": "online",
   "nav": {
     "key": "nav_feed",
     "label": "Your Feed"
