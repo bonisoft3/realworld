@@ -326,7 +326,7 @@ table (<a href="#decision-public-read-owner-writes">decision&nbsp;2</a>).</p>
       <tr data-ordinal="2"><td>handle</td><td>string</td><td><code class="cel">this.size() > 0</code></td><td>required; DDL UNIQUE; server-generated, never typed, and not writable — <code>011</code>'s column grant lists <code>display_name, bio, image_url</code> and nothing else</td></tr>
       <tr data-ordinal="3"><td>display_name</td><td>string</td><td><code class="cel">this.size() &lt;= 60</code></td><td>optional (nullable) — NULL until the person sets one; every byline renders name and handle unconditionally and CSS hides the empty one</td></tr>
       <tr data-ordinal="4"><td>bio</td><td>string</td><td><code class="cel">this.size() &lt;= 300</code></td><td>optional; the “about” line on <a href="#profile">profile</a></td></tr>
-      <tr data-ordinal="5"><td>image_url</td><td>string</td><td><code class="cel">this.size() &lt;= 2048</code></td><td>optional; a link the person supplies — there are no uploads, so <code>capabilities.blobs</code> stays off (<a href="#decision-terminal-chrome">decision&nbsp;24</a>)</td></tr>
+      <tr data-ordinal="5"><td>image_url</td><td>string</td><td><code class="cel">this.size() &lt;= 2048</code></td><td>optional; a link the person supplies (<a href="#decision-terminal-chrome">decision&nbsp;24</a>)</td></tr>
       <tr data-ordinal="6"><td>created_at</td><td>timestamp</td><td></td><td>default <code>now()</code>; never in a form</td></tr>
     </tbody>
   </table>
@@ -2032,9 +2032,7 @@ screen, as the masthead, and never twice for two purposes.</p>
   out is in the bar above, beside your handle.”) and leaves the affordance to
   the terminal that already built it — drawing one would be a second, unreviewed
   copy of a platform control (<a href="#decision-terminal-chrome">decision&nbsp;24</a>).
-  It also offers no picture upload: <code>capabilities.blobs</code> stays off
-  and the brief scopes uploads out, so the picture is a link the person
-  supplies. A “View your public page →” link into <a href="#profile">profile</a>
+  The person supplies their profile picture as a link. A “View your public page →” link into <a href="#profile">profile</a>
   closes the loop, and it is the loop's other half that gets a person here at
   all: this route is off the strip (<code>strip: false</code>), reached from
   <em>Edit your profile</em> on one's own page — which the strip leads to, by
@@ -5818,10 +5816,8 @@ result rather than an error.
 
   <li id="decision-cover-link" data-kind="decision">
     <strong>A cover is a link the writer supplies, not an upload.</strong>
-    <code>capabilities.blobs</code> is off, so there is no object store to put a
-    file in and no resizer to put in front of it; a URL column costs a
-    <code>text</code> field and reuses the treatment
-    <a href="#AppUser">AppUser</a>.image_url already has. Both the hero and the
+    The six demo articles link to content-addressed seed blobs so the image service can
+    size each cover for a thumbnail or hero. Writers can still link to external images. Both the hero and the
     preview thumbnail are <em>regions filtered on the column</em> rather than
     bare <code>&lt;img&gt;</code> tags, because an unset URL binds to the
     terminal's transparent pixel — right for an avatar, whose box is drawn
@@ -6220,12 +6216,7 @@ result rather than an error.
     reasoning covers the refusal vocabulary: there is no modal, dialog, toast or
     confirm, so a refusal is the form's <code>.invalid</code> and
     <code>.store-error</code> paragraphs, one treatment everywhere, storyboarded
-    twice and reused verbatim. And <code>capabilities.blobs</code> stays off: the
-    brief scopes a profile picture as "a link the person supplies", so there is
-    no <code>file</code> control, and the cluster drops rclone-s3 and imgproxy
-    with it. Declining a capability the app plausibly wants is a Decisions entry
-    by the prelude's own rule — that is what this entry is, for blobs, and it is
-    also what it is for <strong>motion</strong>. <code>#Design.motion</code>
+    twice and reused verbatim. The profile editor accepts a picture link. For <strong>motion</strong>, <code>#Design.motion</code>
     exists so an app can retune the terminal's row-arrival, screen-change and
     refusal-arrival timings, and this app declares it empty: the terminal's
     published defaults are accepted as they are, because a reading app's motion

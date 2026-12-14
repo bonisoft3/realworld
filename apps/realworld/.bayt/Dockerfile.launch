@@ -17,6 +17,8 @@ RUN if [ "${BAYT_CLAMP:-1}" != 0 ]; then { w=$(pwd); mkdir -p /.bayt-clamp && fi
 FROM scratch AS launch_bayt
 COPY --from=launch_bayt_ctxs /monorepo /monorepo
 COPY --from=realworld-build_bayt /monorepo /monorepo
+COPY --from=realworld-seed-blobs_bayt /monorepo /monorepo
+COPY --from=realworld-render_bayt /monorepo /monorepo
 COPY --from=realworld-caddy_bayt /monorepo /monorepo
 COPY --from=realworld-database_bayt /monorepo /monorepo
 COPY --from=realworld-crud_bayt /monorepo /monorepo
@@ -26,3 +28,5 @@ COPY --from=realworld-mesh-events_bayt /monorepo /monorepo
 COPY --from=realworld-conduit_bayt /monorepo /monorepo
 COPY --from=realworld-transform_bayt /monorepo /monorepo
 COPY --from=realworld-auth_bayt /monorepo /monorepo
+COPY --from=realworld-rclone-s3_bayt /monorepo /monorepo
+COPY --from=realworld-imgproxy_bayt /monorepo /monorepo

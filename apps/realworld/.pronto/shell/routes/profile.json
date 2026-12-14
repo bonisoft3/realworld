@@ -16,7 +16,7 @@
     "html": "shell/screens/profile.html",
     "css": "shell/screens/profile.css"
   },
-  "ssr": "spa",
+  "ssr": "ssr",
   "states": [
     "loading",
     "populated",

@@ -16,7 +16,7 @@
     "html": "shell/screens/home.html",
     "css": "shell/screens/home.css"
   },
-  "ssr": "spa",
+  "ssr": "ssr",
   "states": [
     "loading",
     "empty",

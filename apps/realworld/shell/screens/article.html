@@ -108,7 +108,7 @@
         <div class="cover" data-live="article" data-filter="id=eq.{id}&cover_url=not.is.null&cover_url=neq.">
           <template data-item>
             <figure class="cover-item">
-              <img class="cover-img" src="{cover_url}" alt="" width="1600" height="800">
+              <img class="cover-img" data-image-src="{cover_url}" sizes="(max-width: 760px) 100vw, 760px" alt="" width="1600" height="800">
               <!-- Inside the cover region, so it exists only where a cover does;
                    :empty collapses it for a picture with no credit, the same way
                    an unset display name collapses in a byline. Sans: the app is

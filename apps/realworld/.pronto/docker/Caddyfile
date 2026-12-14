@@ -2,6 +2,7 @@
 {
   admin off
   auto_https disable_redirects
+  skip_install_trust
   servers {
     trusted_proxies static {$PRONTO_TRUSTED_PROXIES:127.0.0.1/32 ::1/128}
     trusted_proxies_strict
@@ -1565,6 +1566,19 @@
           vars_regexp {re.lang.1} (?i)^(zh)$
         }
         rewrite @search_zh /zh/search/{re.search.1}
+      }
+    }
+    @rendered {
+      expression `{http.request.uri}.matches("^(?:/ar/?|/bn/?|/de/?|/|/es/?|/fr/?|/hi/?|/id/?|/ja/?|/pt/?|/ru/?|/sw/?|/tr/?|/ur/?|/zh/?|/ar/older/[^/?]+/?|/bn/older/[^/?]+/?|/de/older/[^/?]+/?|/older/[^/?]+/?|/es/older/[^/?]+/?|/fr/older/[^/?]+/?|/hi/older/[^/?]+/?|/id/older/[^/?]+/?|/ja/older/[^/?]+/?|/pt/older/[^/?]+/?|/ru/older/[^/?]+/?|/sw/older/[^/?]+/?|/tr/older/[^/?]+/?|/ur/older/[^/?]+/?|/zh/older/[^/?]+/?|/ar/article/[^/?]+/?|/bn/article/[^/?]+/?|/de/article/[^/?]+/?|/article/[^/?]+/?|/es/article/[^/?]+/?|/fr/article/[^/?]+/?|/hi/article/[^/?]+/?|/id/article/[^/?]+/?|/ja/article/[^/?]+/?|/pt/article/[^/?]+/?|/ru/article/[^/?]+/?|/sw/article/[^/?]+/?|/tr/article/[^/?]+/?|/ur/article/[^/?]+/?|/zh/article/[^/?]+/?|/ar/profile/[^/?]+/?|/bn/profile/[^/?]+/?|/de/profile/[^/?]+/?|/profile/[^/?]+/?|/es/profile/[^/?]+/?|/fr/profile/[^/?]+/?|/hi/profile/[^/?]+/?|/id/profile/[^/?]+/?|/ja/profile/[^/?]+/?|/pt/profile/[^/?]+/?|/ru/profile/[^/?]+/?|/sw/profile/[^/?]+/?|/tr/profile/[^/?]+/?|/ur/profile/[^/?]+/?|/zh/profile/[^/?]+/?|/ar/profile/[^/?]+/favorites/?|/bn/profile/[^/?]+/favorites/?|/de/profile/[^/?]+/favorites/?|/profile/[^/?]+/favorites/?|/es/profile/[^/?]+/favorites/?|/fr/profile/[^/?]+/favorites/?|/hi/profile/[^/?]+/favorites/?|/id/profile/[^/?]+/favorites/?|/ja/profile/[^/?]+/favorites/?|/pt/profile/[^/?]+/favorites/?|/ru/profile/[^/?]+/favorites/?|/sw/profile/[^/?]+/favorites/?|/tr/profile/[^/?]+/favorites/?|/ur/profile/[^/?]+/favorites/?|/zh/profile/[^/?]+/favorites/?|/ar/tag/[^/?]+/?|/bn/tag/[^/?]+/?|/de/tag/[^/?]+/?|/tag/[^/?]+/?|/es/tag/[^/?]+/?|/fr/tag/[^/?]+/?|/hi/tag/[^/?]+/?|/id/tag/[^/?]+/?|/ja/tag/[^/?]+/?|/pt/tag/[^/?]+/?|/ru/tag/[^/?]+/?|/sw/tag/[^/?]+/?|/tr/tag/[^/?]+/?|/ur/tag/[^/?]+/?|/zh/tag/[^/?]+/?|/ar/search/[^/?]+/?|/bn/search/[^/?]+/?|/de/search/[^/?]+/?|/search/[^/?]+/?|/es/search/[^/?]+/?|/fr/search/[^/?]+/?|/hi/search/[^/?]+/?|/id/search/[^/?]+/?|/ja/search/[^/?]+/?|/pt/search/[^/?]+/?|/ru/search/[^/?]+/?|/sw/search/[^/?]+/?|/tr/search/[^/?]+/?|/ur/search/[^/?]+/?|/zh/search/[^/?]+/?)(?:\\?.*)?$")`
+      not file {
+        root {$PRONTO_SRV_ROOT:/srv}
+        try_files {path} {path}/index.html
+      }
+    }
+    handle @rendered {
+      reverse_proxy {$PRONTO_UPSTREAM_RENDER:render:8090} {
+        header_up dapr-app-id render
+        import bounded-render
       }
     }
     handle {

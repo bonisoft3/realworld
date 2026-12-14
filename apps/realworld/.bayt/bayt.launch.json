@@ -7,6 +7,12 @@
     "ports": [],
     "volumes": [],
     "depends_on": {
+      "realworld-seed-blobs": {
+        "condition": "service_completed_successfully"
+      },
+      "realworld-render": {
+        "condition": "service_healthy"
+      },
       "realworld-caddy": {
         "condition": "service_healthy"
       },
@@ -33,6 +39,12 @@
       },
       "realworld-auth": {
         "condition": "service_started"
+      },
+      "realworld-rclone-s3": {
+        "condition": "service_healthy"
+      },
+      "realworld-imgproxy": {
+        "condition": "service_healthy"
       }
     },
     "networks": {
@@ -80,6 +92,8 @@
     "shell": "nu",
     "env": {},
     "after": {
+      "seed-blobs": "completed",
+      "render": "healthy",
       "caddy": "healthy",
       "database": "healthy",
       "crud": "healthy",
@@ -88,7 +102,9 @@
       "mesh-events": "healthy",
       "conduit": "healthy",
       "transform": "started",
-      "auth": "started"
+      "auth": "started",
+      "rclone-s3": "healthy",
+      "imgproxy": "healthy"
     },
     "host": true
   },
@@ -200,6 +216,8 @@
       "upClosure": [
         "./.bayt/compose.launch.yaml",
         "./.bayt/compose.build.yaml",
+        "./.bayt/compose.seed-blobs.yaml",
+        "./.bayt/compose.render.yaml",
         "./.bayt/compose.caddy.yaml",
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.crud.yaml",
@@ -209,6 +227,8 @@
         "./.bayt/compose.conduit.yaml",
         "./.bayt/compose.transform.yaml",
         "./.bayt/compose.auth.yaml",
+        "./.bayt/compose.rclone-s3.yaml",
+        "./.bayt/compose.imgproxy.yaml",
         "./.bayt/compose.generate.yaml",
         "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.served.yaml",
@@ -243,6 +263,8 @@
       "upClosure": [
         "./.bayt/compose.launch.yaml",
         "./.bayt/compose.build.yaml",
+        "./.bayt/compose.seed-blobs.yaml",
+        "./.bayt/compose.render.yaml",
         "./.bayt/compose.caddy.yaml",
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.crud.yaml",
@@ -252,6 +274,8 @@
         "./.bayt/compose.conduit.yaml",
         "./.bayt/compose.transform.yaml",
         "./.bayt/compose.auth.yaml",
+        "./.bayt/compose.rclone-s3.yaml",
+        "./.bayt/compose.imgproxy.yaml",
         "./.bayt/compose.generate.yaml",
         "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.served.yaml",
@@ -269,6 +293,8 @@
   "emitsSrcs": false,
   "deps": [
     "build_outs",
+    "seed-blobs_outs",
+    "render_outs",
     "caddy_outs",
     "database_outs",
     "crud_outs",
@@ -277,10 +303,14 @@
     "mesh-events_outs",
     "conduit_outs",
     "transform_outs",
-    "auth_outs"
+    "auth_outs",
+    "rclone-s3_outs",
+    "imgproxy_outs"
   ],
   "sameProjectDeps": [
     "build_outs",
+    "seed-blobs_outs",
+    "render_outs",
     "caddy_outs",
     "database_outs",
     "crud_outs",
@@ -289,10 +319,14 @@
     "mesh-events_outs",
     "conduit_outs",
     "transform_outs",
-    "auth_outs"
+    "auth_outs",
+    "rclone-s3_outs",
+    "imgproxy_outs"
   ],
   "transitiveDeps": [
     "build_outs",
+    "seed-blobs_outs",
+    "render_outs",
     "caddy_outs",
     "database_outs",
     "crud_outs",
@@ -301,12 +335,16 @@
     "mesh-events_outs",
     "conduit_outs",
     "transform_outs",
-    "auth_outs"
+    "auth_outs",
+    "rclone-s3_outs",
+    "imgproxy_outs"
   ],
   "transitiveCrossDeps": [],
   "upClosure": [
     "./.bayt/compose.launch.yaml",
     "./.bayt/compose.build.yaml",
+    "./.bayt/compose.seed-blobs.yaml",
+    "./.bayt/compose.render.yaml",
     "./.bayt/compose.caddy.yaml",
     "./.bayt/compose.database.yaml",
     "./.bayt/compose.crud.yaml",
@@ -316,6 +354,8 @@
     "./.bayt/compose.conduit.yaml",
     "./.bayt/compose.transform.yaml",
     "./.bayt/compose.auth.yaml",
+    "./.bayt/compose.rclone-s3.yaml",
+    "./.bayt/compose.imgproxy.yaml",
     "./.bayt/compose.generate.yaml",
     "./.bayt/compose.migrate.yaml",
     "./.bayt/compose.served.yaml",
@@ -325,6 +365,24 @@
   "chainedDeps": [
     {
       "name": "build_outs",
+      "project": "realworld",
+      "dir": ".",
+      "outs": {
+        "globs": [],
+        "exclude": []
+      }
+    },
+    {
+      "name": "seed-blobs_outs",
+      "project": "realworld",
+      "dir": ".",
+      "outs": {
+        "globs": [],
+        "exclude": []
+      }
+    },
+    {
+      "name": "render_outs",
       "project": "realworld",
       "dir": ".",
       "outs": {
@@ -406,6 +464,24 @@
     },
     {
       "name": "auth_outs",
+      "project": "realworld",
+      "dir": ".",
+      "outs": {
+        "globs": [],
+        "exclude": []
+      }
+    },
+    {
+      "name": "rclone-s3_outs",
+      "project": "realworld",
+      "dir": ".",
+      "outs": {
+        "globs": [],
+        "exclude": []
+      }
+    },
+    {
+      "name": "imgproxy_outs",
       "project": "realworld",
       "dir": ".",
       "outs": {

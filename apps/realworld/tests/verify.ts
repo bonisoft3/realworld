@@ -108,6 +108,9 @@ const comment = airlock<{ body: string; base: string; token: () => Promise<strin
     if (!seed) throw new Error("home did not resolve the seed");
     await navigate(page, base, `/article/${enc(seed.slug)}`, "article");
     await page.getByText(seed.title, { exact: true }).first().waitFor({ state: "visible", timeout: 45_000 });
+    const cover = page.locator(".screen[data-screen=article] .cover-img");
+    await cover.waitFor({ state: "visible", timeout: 45_000 });
+    await cover.evaluate((image: HTMLImageElement) => image.decode());
     const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("pronto-token") ?? "null"));
     if (await stored() !== null) throw new Error("reading an article made a session");
     const state = { body: `Verification comment ${crypto.randomUUID()}`, base, token: async () => (await stored())?.token ?? null };

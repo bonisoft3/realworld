@@ -41,6 +41,12 @@
     "ports": [],
     "volumes": [],
     "depends_on": {
+      "realworld-seed-blobs": {
+        "condition": "service_completed_successfully"
+      },
+      "realworld-render": {
+        "condition": "service_healthy"
+      },
       "realworld-caddy": {
         "condition": "service_healthy"
       },
@@ -67,6 +73,12 @@
       },
       "realworld-auth": {
         "condition": "service_started"
+      },
+      "realworld-rclone-s3": {
+        "condition": "service_healthy"
+      },
+      "realworld-imgproxy": {
+        "condition": "service_healthy"
       }
     },
     "networks": {
@@ -89,6 +101,8 @@
   },
   "deps": [
     ":build:outs",
+    ":seed-blobs:outs",
+    ":render:outs",
     ":caddy:outs",
     ":database:outs",
     ":crud:outs",
@@ -97,7 +111,9 @@
     ":mesh-events:outs",
     ":conduit:outs",
     ":transform:outs",
-    ":auth:outs"
+    ":auth:outs",
+    ":rclone-s3:outs",
+    ":imgproxy:outs"
   ],
   "dockerfile": {
     "from": {
@@ -192,6 +208,8 @@
     },
     "env": {},
     "after": {
+      "seed-blobs": "completed",
+      "render": "healthy",
       "caddy": "healthy",
       "database": "healthy",
       "crud": "healthy",
@@ -200,7 +218,9 @@
       "mesh-events": "healthy",
       "conduit": "healthy",
       "transform": "started",
-      "auth": "started"
+      "auth": "started",
+      "rclone-s3": "healthy",
+      "imgproxy": "healthy"
     },
     "host": true
   },

@@ -28,9 +28,17 @@ include:
   required: false
 - path: .././.bayt/compose.electric.yaml
   required: false
+- path: .././.bayt/compose.imgproxy.yaml
+  required: false
 - path: .././.bayt/compose.mesh-events.yaml
   required: false
+- path: .././.bayt/compose.rclone-s3.yaml
+  required: false
 - path: .././.bayt/compose.redis.yaml
+  required: false
+- path: .././.bayt/compose.render.yaml
+  required: false
+- path: .././.bayt/compose.seed-blobs.yaml
   required: false
 - path: .././.bayt/compose.transform.yaml
   required: false

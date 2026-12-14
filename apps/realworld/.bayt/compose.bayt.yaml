@@ -28,6 +28,8 @@ include:
   required: false
 - path: ./compose.generate.yaml
   required: false
+- path: ./compose.imgproxy.yaml
+  required: false
 - path: ./compose.integrate.yaml
   required: false
 - path: ./compose.launch.yaml
@@ -38,7 +40,13 @@ include:
   required: false
 - path: ./compose.migrate.yaml
   required: false
+- path: ./compose.rclone-s3.yaml
+  required: false
 - path: ./compose.redis.yaml
+  required: false
+- path: ./compose.render.yaml
+  required: false
+- path: ./compose.seed-blobs.yaml
   required: false
 - path: ./compose.served-source.yaml
   required: false

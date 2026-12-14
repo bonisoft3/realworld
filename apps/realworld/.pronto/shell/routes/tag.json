@@ -16,7 +16,7 @@
     "html": "shell/screens/tag.html",
     "css": "shell/screens/tag.css"
   },
-  "ssr": "spa",
+  "ssr": "ssr",
   "states": [
     "loading",
     "populated",

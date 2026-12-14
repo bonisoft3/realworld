@@ -1626,6 +1626,10 @@
     {
       "name": "018_favorite_guard.sql",
       "src": "services/database/sql/018_favorite_guard.sql"
+    },
+    {
+      "name": "019_seed_cover_blobs.sql",
+      "src": "services/database/sql/019_seed_cover_blobs.sql"
     }
   ],
   "duckstreams": {},

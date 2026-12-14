@@ -69,6 +69,9 @@ processes:
     - PRONTO_UPSTREAM_AUTH=127.0.0.1:${AUTH_HTTP_PORT:-28423}
     - PRONTO_UPSTREAM_CRUD=127.0.0.1:${CRUD_HTTP_PORT:-22010}
     - PRONTO_UPSTREAM_ELECTRIC=127.0.0.1:${ELECTRIC_HTTP_PORT:-24234}
+    - PRONTO_UPSTREAM_IMGPROXY=127.0.0.1:${IMGPROXY_HTTP_PORT:-32406}
+    - PRONTO_UPSTREAM_RCLONE_S3=127.0.0.1:${RCLONE_S3_HTTP_PORT:-11164}
+    - PRONTO_UPSTREAM_RENDER=127.0.0.1:${RENDER_HTTP_PORT:-25744}
     readiness_probe:
       http_get:
         scheme: http
@@ -259,8 +262,49 @@ processes:
       failure_threshold: 60
     shutdown:
       timeout_seconds: 10
+  imgproxy:
+    depends_on:
+      rclone-s3:
+        condition: process_started
+      "bayt:httpcheck":
+        condition: process_completed_successfully
+    entrypoint:
+    - mise
+    - x
+    - --
+    - nu
+    - -c
+    - "if (which imgproxy | is-not-empty) { with-env { IMGPROXY_BIND: $$\"127.0.0.1:($$env.IMGPROXY_PORT? | default '8081')\" } { exec imgproxy } } else { exec deno eval \"Deno.serve({hostname:'127.0.0.1',port:Number(Deno.env.get('IMGPROXY_PORT')||8081)},async(req)=>{const u=new URL(req.url);if(u.pathname==='/health')return new Response('ok');const k=(u.pathname.split('s3://')[1]||u.pathname.split('s3:/')[1]||'').split('@')[0];if(k){const r=await fetch(Deno.env.get('IMGPROXY_S3_ENDPOINT')+'/'+k);return new Response(r.body,{status:r.status,headers:r.headers});}return new Response('not found',{status:404});})\" }"
+    availability:
+      exit_on_skipped: true
+      restart: on_failure
+      backoff_seconds: 1
+      max_restarts: 15
+    environment:
+    - AWS_ACCESS_KEY_ID=${RCLONE_ACCESS_KEY:-GK000000000000000000000000}
+    - AWS_REGION=rclone
+    - >-
+      AWS_SECRET_ACCESS_KEY=${RCLONE_SECRET_KEY:-0000000000000000000000000000000000000000000000000000000000000000}
+    - IMGPROXY_CACHE_CONTROL_PASSTHROUGH=true
+    - IMGPROXY_MAX_SRC_RESOLUTION=50
+    - IMGPROXY_PORT=${IMGPROXY_HTTP_PORT:-32406}
+    - IMGPROXY_S3_ENDPOINT=http://127.0.0.1:${RCLONE_S3_HTTP_PORT:-11164}
+    - IMGPROXY_SET_CANONICAL_HEADER=false
+    - IMGPROXY_USE_S3=true
+    readiness_probe:
+      exec:
+        command: bayt microcheck httpcheck http://127.0.0.1:${IMGPROXY_HTTP_PORT:-32406}/health
+      period_seconds: 1
+      timeout_seconds: 5
+      failure_threshold: 10
+    shutdown:
+      timeout_seconds: 10
   launch:
     depends_on:
+      seed-blobs:
+        condition: process_completed_successfully
+      render:
+        condition: process_healthy
       caddy:
         condition: process_healthy
       database:
@@ -279,6 +323,10 @@ processes:
         condition: process_started
       auth:
         condition: process_started
+      rclone-s3:
+        condition: process_healthy
+      imgproxy:
+        condition: process_healthy
       "launch:build":
         condition: process_completed_successfully
     entrypoint:
@@ -362,15 +410,16 @@ processes:
       != '') { $$env.PRONTO_REPLAY_PGROLL_DIR } else if ('/pgroll' | path exists) {
       '/pgroll' } else { let d = (($$env.BAYT_LOCAL_WORK_DIR? | default $$nu.temp-dir) |
       path join 'pgroll'); rm -rf $$d; mkdir $$d; let m = (open .bayt/bayt.migrate.json |
-      get dockerfile); ($$m | get -o copy | default []) | each {|c| cp ($$c.srcs.0)
-      ($$d | path join ($$c.dst | path basename)) } | ignore; ($$m | get -o epilogue |
+      get dockerfile); ($$m | get -o copy | default []) | each {|c| $$c.srcs | each
+      {|s| cp $$s ($$d | path join (if ($$c.dst | str ends-with '/') { $$s | path
+      basename } else { $$c.dst | path basename })) } } | ignore; ($$m | get -o epilogue |
       default []) | each {|e| let lines = ($$e | lines); if ($$lines.0 | str starts-with
       "COPY <<'PGROLL' /tmp/") { let name = ($$lines.0 | parse "COPY <<'PGROLL'
-      /tmp/{name}.parts" | get 0.name); ($$lines | skip 1 | take while {|l| $$l != "PGROLL" }
-      | str join "" | decode base64) | save --raw -f ($$d | path join $$name) } else if
+      /tmp/{name}.parts" | get 0.name); ($$lines | skip 1 | take while {|l| $$l != "PGROLL" } |
+      str join "" | decode base64) | save --raw -f ($$d | path join $$name) } else if
       ($$lines.0 | str starts-with "COPY <<'PGROLL' /pgroll/") { let name = ($$lines.0
-      | parse "COPY <<'PGROLL' /pgroll/{name}" | get 0.name); $$lines.1 | save --raw
-      -f ($$d | path join $$name) } else if ($$lines.0 | str starts-with "COPY
+      | parse "COPY <<'PGROLL' /pgroll/{name}" | get 0.name); $$lines.1 | save --raw -f
+      ($$d | path join $$name) } else if ($$lines.0 | str starts-with "COPY
       <<'RECONCILE' /pgroll/") { let name = ($$lines.0 | parse "COPY <<'RECONCILE'
       /pgroll/{name}" | get 0.name); ($$lines | skip 1 | drop 1 | str join "\\n") | save --raw -f
       ($$d | path join $$name) } } | ignore; $$d }); let script = (if
@@ -385,6 +434,34 @@ processes:
     environment:
     - >-
       DATABASE_URL=postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@127.0.0.1:${DATABASE_PG_PORT:-19241}/${POSTGRES_DB:-realworld}?sslmode=disable
+  rclone-s3:
+    depends_on:
+      "bayt:portcheck":
+        condition: process_completed_successfully
+    entrypoint:
+    - mise
+    - x
+    - --
+    - nu
+    - -c
+    - >-
+      let base = ($$env.BAYT_LOCAL_WORK_DIR? | default $$nu.temp-dir); let dir =
+      ($$base | path join $$'rclone-s3-($$nu.pid)-(random int 1000..9999)'); mkdir ($$dir |
+      path join $$env.RCLONE_LOCAL_BUCKET); exec rclone serve s3
+      $$"--addr=127.0.0.1:($$env.RCLONE_PORT? | default '3900')" --vfs-cache-mode=off $$dir
+    availability:
+      exit_on_skipped: true
+    environment:
+    - RCLONE_LOCAL_BUCKET=mecha-objects
+    - RCLONE_PORT=${RCLONE_S3_HTTP_PORT:-11164}
+    readiness_probe:
+      exec:
+        command: bayt microcheck portcheck --port ${RCLONE_S3_HTTP_PORT:-11164}
+      period_seconds: 1
+      timeout_seconds: 5
+      failure_threshold: 10
+    shutdown:
+      timeout_seconds: 10
   redis:
     depends_on:
       "bayt:portcheck":
@@ -411,6 +488,46 @@ processes:
       failure_threshold: 36
     shutdown:
       timeout_seconds: 10
+  render:
+    depends_on:
+      caddy:
+        condition: process_healthy
+      crud:
+        condition: process_healthy
+      electric:
+        condition: process_healthy
+      auth:
+        condition: process_started
+    entrypoint:
+    - mise
+    - x
+    - --
+    - nu
+    - -c
+    - "let omni = (if (($$env.OMNISHELL_DIR? | default '') != '') { $$env.OMNISHELL_DIR } else { (^mise where github:bonisoft3/omnishell | str trim) }); let served = ($$env.BAYT_LOCAL_SERVED_DIR? | default ''); let cfg = ($$env.BAYT_LOCAL_RENDER_ENTRY? | default (if $$served != '' { ($$served | path join 'srv/shell/index.html') } else { 'shell/index.html' })); let entry = (if ($$cfg | path exists) { $$cfg } else { 'shell/index.html' }); with-env { ENTRY: $$entry } { ^deno run --frozen --config ($$omni | path join 'server/deno.json') --allow-net --allow-env --allow-read ($$omni | path join 'server/render.ts') }"
+    availability:
+      exit_on_skipped: true
+      restart: on_failure
+      backoff_seconds: 1
+      max_restarts: 15
+    environment:
+    - DOOR=http://127.0.0.1:${CADDY_HTTP_PORT:-27909}
+    - DOOR_START_MS=90000
+    - DOOR_TIMEOUT_MS=41000
+    - ORIGIN=${ORIGIN:-https://localhost:${CADDY_TLS_HOST_PORT:-17995}}
+    - PORT=${RENDER_HTTP_PORT:-25744}
+    readiness_probe:
+      http_get:
+        scheme: http
+        host: "127.0.0.1"
+        port: ${RENDER_HTTP_PORT:-25744}
+        path: /health
+        status_code: 200
+      period_seconds: 1
+      timeout_seconds: 5
+      failure_threshold: 150
+    shutdown:
+      timeout_seconds: 10
   replay:
     depends_on:
       database:
@@ -421,7 +538,7 @@ processes:
     - --
     - nu
     - -c
-    - "let pronto = (if (($$env.PRONTO_DIR? | default '') != '') { $$env.PRONTO_DIR } else { (^mise where github:bonisoft3/pronto | str trim) }); if (($$env.BAYT_LOCAL_WORK_DIR? | default '') != '') { let work = $$env.BAYT_LOCAL_WORK_DIR; let pgroll = ($$work | path join 'pgroll'); if ('.bayt/bayt.migrate.json' | path exists) and (not ($$pgroll | path exists)) { mkdir $$pgroll; let m = (open .bayt/bayt.migrate.json | get dockerfile); ($$m | get -o copy | default []) | each {|c| cp ($$c.srcs.0) ($$pgroll | path join ($$c.dst | path basename)) } | ignore; ($$m | get -o epilogue | default []) | each {|e| let lines = ($$e | lines); if ($$lines.0 | str starts-with \"COPY <<'PGROLL' /tmp/\") { let name = ($$lines.0 | parse \"COPY <<'PGROLL' /tmp/{name}.parts\" | get 0.name); ($$lines | skip 1 | take while {|l| $$l != \"PGROLL\" } | str join \"\" | decode base64) | save --raw -f ($$pgroll | path join $$name) } else if ($$lines.0 | str starts-with \"COPY <<'PGROLL' /pgroll/\") { let name = ($$lines.0 | parse \"COPY <<'PGROLL' /pgroll/{name}\" | get 0.name); $$lines.1 | save --raw -f ($$pgroll | path join $$name) } else if ($$lines.0 | str starts-with \"COPY <<'RECONCILE' /pgroll/\") { let name = ($$lines.0 | parse \"COPY <<'RECONCILE' /pgroll/{name}\" | get 0.name); ($$lines | skip 1 | drop 1 | str join \"\\\\n\") | save --raw -f ($$pgroll | path join $$name) } } | ignore }; let os = (match $$nu.os-info.name { 'macos' => 'macos', 'windows' => 'windows', _ => 'linux' }); let sh = (if ('services/migrate/migrate.nu' | path exists) { 'services/migrate/migrate.nu' } else if ('services/migrate/migrate.sh' | path exists) and ($$os != 'windows') { 'services/migrate/migrate.sh' } else { ((^mise where github:bonisoft3/mecha | str trim) | path join 'services/migrate/migrate.nu') }); with-env { PRONTO_REPLAY_INITDB: ($$work | path join 'initdb.d'), PRONTO_REPLAY_PGROLL_DIR: $$pgroll, PRONTO_MIGRATE_SH: $$sh } { ^deno run --config ($$pronto | path join 'deno.json') --allow-read --allow-write --allow-run --allow-env ($$pronto | path join 'check-replay.ts') . } } else { ^deno run --config ($$pronto | path join 'deno.json') --allow-read --allow-write --allow-run --allow-env ($$pronto | path join 'check-replay.ts') . }"
+    - "let pronto = (if (($$env.PRONTO_DIR? | default '') != '') { $$env.PRONTO_DIR } else { (^mise where github:bonisoft3/pronto | str trim) }); if (($$env.BAYT_LOCAL_WORK_DIR? | default '') != '') { let work = $$env.BAYT_LOCAL_WORK_DIR; let pgroll = ($$work | path join 'pgroll'); if ('.bayt/bayt.migrate.json' | path exists) and (not ($$pgroll | path exists)) { mkdir $$pgroll; let m = (open .bayt/bayt.migrate.json | get dockerfile); ($$m | get -o copy | default []) | each {|c| $$c.srcs | each {|s| cp $$s ($$pgroll | path join (if ($$c.dst | str ends-with '/') { $$s | path basename } else { $$c.dst | path basename })) } } | ignore; ($$m | get -o epilogue | default []) | each {|e| let lines = ($$e | lines); if ($$lines.0 | str starts-with \"COPY <<'PGROLL' /tmp/\") { let name = ($$lines.0 | parse \"COPY <<'PGROLL' /tmp/{name}.parts\" | get 0.name); ($$lines | skip 1 | take while {|l| $$l != \"PGROLL\" } | str join \"\" | decode base64) | save --raw -f ($$pgroll | path join $$name) } else if ($$lines.0 | str starts-with \"COPY <<'PGROLL' /pgroll/\") { let name = ($$lines.0 | parse \"COPY <<'PGROLL' /pgroll/{name}\" | get 0.name); $$lines.1 | save --raw -f ($$pgroll | path join $$name) } else if ($$lines.0 | str starts-with \"COPY <<'RECONCILE' /pgroll/\") { let name = ($$lines.0 | parse \"COPY <<'RECONCILE' /pgroll/{name}\" | get 0.name); ($$lines | skip 1 | drop 1 | str join \"\\\\n\") | save --raw -f ($$pgroll | path join $$name) } } | ignore }; let os = (match $$nu.os-info.name { 'macos' => 'macos', 'windows' => 'windows', _ => 'linux' }); let sh = (if ('services/migrate/migrate.nu' | path exists) { 'services/migrate/migrate.nu' } else if ('services/migrate/migrate.sh' | path exists) and ($$os != 'windows') { 'services/migrate/migrate.sh' } else { ((^mise where github:bonisoft3/mecha | str trim) | path join 'services/migrate/migrate.nu') }); with-env { PRONTO_REPLAY_INITDB: ($$work | path join 'initdb.d'), PRONTO_REPLAY_PGROLL_DIR: $$pgroll, PRONTO_MIGRATE_SH: $$sh } { ^deno run --config ($$pronto | path join 'deno.json') --allow-read --allow-write --allow-run --allow-env ($$pronto | path join 'check-replay.ts') . } } else { ^deno run --config ($$pronto | path join 'deno.json') --allow-read --allow-write --allow-run --allow-env ($$pronto | path join 'check-replay.ts') . }"
     availability:
       exit_on_skipped: true
     environment:
@@ -436,6 +553,26 @@ processes:
       --locale-provider=icu --icu-locale=und --locale=C
     - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
     - POSTGRES_USER=${POSTGRES_USER:-postgres}
+  seed-blobs:
+    depends_on:
+      rclone-s3:
+        condition: process_healthy
+    entrypoint:
+    - mise
+    - x
+    - --
+    - nu
+    - -c
+    - >-
+      for f in (do { cd "assets/seed"; glob '*' }) { let ext = ($$f | path parse |
+      get extension); let t = (match $$ext { 'webp' => 'image/webp', 'png' =>
+      'image/png', 'jpg' => 'image/jpeg', _ => { print -e $$'no type for ($$f)'; exit 1 } }); let
+      name = ($$f | path basename); http put --content-type $$t
+      $$'($$env.SEED_BLOBS_URL)/mecha-objects/seed/($$name)' (open --raw $$f | into binary) | ignore }
+    availability:
+      exit_on_skipped: true
+    environment:
+    - SEED_BLOBS_URL=http://127.0.0.1:${RCLONE_S3_HTTP_PORT:-11164}
   transform:
     depends_on:
       redis:

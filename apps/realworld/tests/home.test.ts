@@ -96,9 +96,10 @@ Deno.test({
   sanitizeOps: false,
   sanitizeResources: false,
   async fn() {
+    const object = "s3://mecha-objects/seed/three.jpg";
     const m = await stream(world({
       article: [
-        piece(3, { title: "With Cover", cover_url: "/covers/three.jpg" }),
+        piece(3, { title: "With Cover", cover_url: `/img/insecure/plain/${object}` }),
         piece(2, { title: "No Cover" }),
         // A cover column that exists but is empty: the region's filter spends
         // two operators on this case (not.is.null AND neq.), because an empty
@@ -125,7 +126,10 @@ Deno.test({
     // reads as a plausible screen and is wrong on nineteen of twenty items.
     const sub = (i: number, sel: string) => [...previews[i].querySelectorAll(sel)];
     assert(sub(0, ".thumb-img").length === 1, "the piece with a cover drew no thumbnail");
-    assert(sub(0, ".thumb-img")[0].getAttribute("src") === "/covers/three.jpg", `the thumbnail asks for ${sub(0, ".thumb-img")[0].getAttribute("src")}`);
+    const thumbnail = sub(0, ".thumb-img")[0];
+    const fitted = (width: number) => `/img/insecure/rs:fit:${width}:${width}/plain/${object}`;
+    assert(thumbnail.getAttribute("src") === fitted(640), "the thumbnail lost its default size");
+    assert(thumbnail.getAttribute("srcset") === [320, 640, 960].map(w => `${fitted(w)} ${w}w`).join(", "), "the thumbnail lost its responsive sizes");
     assert(sub(1, ".thumb-img").length === 0, "a piece with no cover drew a thumbnail");
     assert(sub(2, ".thumb-img").length === 0, "a piece with an empty cover column drew a thumbnail");
 

@@ -5,7 +5,7 @@
     "manual": true,
     "build": {
       "additional_contexts": {
-        "plugins_omnishell-runtime-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/omnishell:0.55.0@sha256:b0ae3eca6b2b4165e62543afbdcf617107c3bfe0e84616b74c812dd1d8bde87c}${MONOREPO_COMPOSE_MODE:+:plugins_omnishell-runtime-image}"
+        "plugins_omnishell-runtime-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/omnishell:0.61.0@sha256:04176050cdaf7bf452a181f5d4f918f66477b7a305568acb9620a4d23ccbbfd6}${MONOREPO_COMPOSE_MODE:+:plugins_omnishell-runtime-image}"
       },
       "secrets": [],
       "args": {}
@@ -172,9 +172,13 @@
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.electric.yaml",
         "./.bayt/compose.generate.yaml",
+        "./.bayt/compose.imgproxy.yaml",
         "./.bayt/compose.mesh-events.yaml",
         "./.bayt/compose.migrate.yaml",
+        "./.bayt/compose.rclone-s3.yaml",
         "./.bayt/compose.redis.yaml",
+        "./.bayt/compose.render.yaml",
+        "./.bayt/compose.seed-blobs.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.served-source.yaml",
         "./.bayt/compose.transform.yaml"
@@ -216,9 +220,13 @@
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.electric.yaml",
         "./.bayt/compose.generate.yaml",
+        "./.bayt/compose.imgproxy.yaml",
         "./.bayt/compose.mesh-events.yaml",
         "./.bayt/compose.migrate.yaml",
+        "./.bayt/compose.rclone-s3.yaml",
         "./.bayt/compose.redis.yaml",
+        "./.bayt/compose.render.yaml",
+        "./.bayt/compose.seed-blobs.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.served-source.yaml",
         "./.bayt/compose.transform.yaml"
@@ -286,9 +294,13 @@
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.electric.yaml",
         "./.bayt/compose.generate.yaml",
+        "./.bayt/compose.imgproxy.yaml",
         "./.bayt/compose.mesh-events.yaml",
         "./.bayt/compose.migrate.yaml",
+        "./.bayt/compose.rclone-s3.yaml",
         "./.bayt/compose.redis.yaml",
+        "./.bayt/compose.render.yaml",
+        "./.bayt/compose.seed-blobs.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.served-source.yaml",
         "./.bayt/compose.transform.yaml"
@@ -322,9 +334,13 @@
     "./.bayt/compose.database.yaml",
     "./.bayt/compose.electric.yaml",
     "./.bayt/compose.generate.yaml",
+    "./.bayt/compose.imgproxy.yaml",
     "./.bayt/compose.mesh-events.yaml",
     "./.bayt/compose.migrate.yaml",
+    "./.bayt/compose.rclone-s3.yaml",
     "./.bayt/compose.redis.yaml",
+    "./.bayt/compose.render.yaml",
+    "./.bayt/compose.seed-blobs.yaml",
     "./.bayt/compose.served.yaml",
     "./.bayt/compose.served-source.yaml",
     "./.bayt/compose.transform.yaml"

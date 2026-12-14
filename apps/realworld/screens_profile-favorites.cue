@@ -128,7 +128,7 @@ code: surface: screens: "profile-favorites": markup: #"""
               <div class="preview-open">
                 <span class="thumb" data-live="article" data-filter="id=eq.{id}&cover_url=not.is.null&cover_url=neq.">
                   <template data-item>
-                    <img class="thumb-img" src="{cover_url}" alt="" width="320" height="200">
+                    <img class="thumb-img" data-image-src="{cover_url}" sizes="(max-width: 640px) calc(100vw - 5rem), 104px" alt="" width="320" height="200">
                   </template>
                 </span>
                 <a class="card-open" data-route="article" data-param-slug="{slug}" aria-label="{msg.open_piece_aria}"></a>

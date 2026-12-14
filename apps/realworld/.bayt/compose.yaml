@@ -100,6 +100,13 @@ services:
       service: realworld-generate
     profiles:
     - generate
+  imgproxy:
+    extends:
+      file: ./compose.imgproxy.yaml
+      service: realworld-imgproxy
+    profiles:
+    - imgproxy
+    scale: 1
   integrate:
     extends:
       file: ./compose.integrate.yaml
@@ -134,12 +141,33 @@ services:
     profiles:
     - migrate
     scale: 1
+  rclone-s3:
+    extends:
+      file: ./compose.rclone-s3.yaml
+      service: realworld-rclone-s3
+    profiles:
+    - rclone-s3
+    scale: 1
   redis:
     extends:
       file: ./compose.redis.yaml
       service: realworld-redis
     profiles:
     - redis
+    scale: 1
+  render:
+    extends:
+      file: ./compose.render.yaml
+      service: realworld-render
+    profiles:
+    - render
+    scale: 1
+  seed-blobs:
+    extends:
+      file: ./compose.seed-blobs.yaml
+      service: realworld-seed-blobs
+    profiles:
+    - seed-blobs
     scale: 1
   served-source:
     extends:

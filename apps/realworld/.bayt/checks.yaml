@@ -121,9 +121,10 @@ say:
             '[{"urls":"stun:stun.cloudflare.com:3478"}]' ...(if ('SAY_RELEASE_ARGS_DOMAIN' in $env) { ['--domain'
             $env.SAY_RELEASE_ARGS_DOMAIN] } else { ["--domain" "realworld.bonisoft3.com"] }) ...(if
             ('SAY_RELEASE_ARGS_SSR_ORIGIN' in $env) { ['--ssr-origin' $env.SAY_RELEASE_ARGS_SSR_ORIGIN] }
-            else { [] }) ...(if ('SAY_RELEASE_ARGS_NAME' in $env) { ['--name'
-            $env.SAY_RELEASE_ARGS_NAME] } else { ["--name" "realworld"] }) ...(if ('PRONTO_DEPLOYMENT' in
-            $env) { ['--deployment' $env.PRONTO_DEPLOYMENT] } else { [] })
+            else { ["--ssr-origin" "https://realworld.bonisoft3.com"] }) ...(if
+            ('SAY_RELEASE_ARGS_NAME' in $env) { ['--name' $env.SAY_RELEASE_ARGS_NAME] } else { ["--name"
+            "realworld"] }) ...(if ('PRONTO_DEPLOYMENT' in $env) { ['--deployment'
+            $env.PRONTO_DEPLOYMENT] } else { [] })
         - do: >-
             if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | default "") in ["" "false" "0"] { release
             --skip=validate --clean } else { release --snapshot --skip=validate --clean }
@@ -162,9 +163,10 @@ say:
             '[{"urls":"stun:stun.cloudflare.com:3478"}]' ...(if ('SAY_RELEASE_ARGS_DOMAIN' in $env) { ['--domain'
             $env.SAY_RELEASE_ARGS_DOMAIN] } else { ["--domain" "realworld.bonisoft3.com"] }) ...(if
             ('SAY_RELEASE_ARGS_SSR_ORIGIN' in $env) { ['--ssr-origin' $env.SAY_RELEASE_ARGS_SSR_ORIGIN] }
-            else { [] }) ...(if ('SAY_RELEASE_ARGS_NAME' in $env) { ['--name'
-            $env.SAY_RELEASE_ARGS_NAME] } else { ["--name" "realworld"] }) ...(if ('PRONTO_DEPLOYMENT' in
-            $env) { ['--deployment' $env.PRONTO_DEPLOYMENT] } else { [] })
+            else { ["--ssr-origin" "https://realworld.bonisoft3.com"] }) ...(if
+            ('SAY_RELEASE_ARGS_NAME' in $env) { ['--name' $env.SAY_RELEASE_ARGS_NAME] } else { ["--name"
+            "realworld"] }) ...(if ('PRONTO_DEPLOYMENT' in $env) { ['--deployment'
+            $env.PRONTO_DEPLOYMENT] } else { [] })
         - do: >-
             load-env
             {"PRONTO_DEPLOYMENT":"cloudflare","SAY_RELEASE_ARGS_NAME":"realworld"}; if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | default "") in ["" "false" "0"] { release
@@ -185,7 +187,7 @@ say:
         priority: -1
         stop: true
   self:
-    version: v0.51.1
+    version: v0.52.1
   doctor:
     do: >-
       use tools.nu [run-mise]; run-mise exec -- cue version; run-mise exec -- deno

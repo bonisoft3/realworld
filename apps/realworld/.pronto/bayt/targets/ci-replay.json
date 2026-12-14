@@ -131,7 +131,9 @@
       "services/database/sql/016_edge_projections.sql",
       "services/database/sql/017_demo_content.sql",
       "services/database/sql/018_favorite_guard.sql",
+      "services/database/sql/019_seed_cover_blobs.sql",
       ".pronto/database/migrations/799_field_behavior.sql",
+      ".pronto/database/migrations/803_blob_claims.sql",
       ".pronto/database/migrations/805_type_aggregates.sql"
     ],
     "defaultGlobs": null,

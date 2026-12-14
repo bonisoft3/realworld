@@ -3,9 +3,7 @@ FROM libraries_mecha-database-image AS migrate
 ARG BAYT_DIR
 WORKDIR /monorepo
 WORKDIR ./${BAYT_DIR}
-COPY .pronto/database/pgroll/20261209_access.json /pgroll/20261209_access.json
-COPY .pronto/database/pgroll/20261209_rego_authority.json /pgroll/20261209_rego_authority.json
-COPY .pronto/database/pgroll/20261202_anon_public_select.json /pgroll/20261202_anon_public_select.json
+COPY .pronto/database/pgroll/20261209_access.json .pronto/database/pgroll/20261209_rego_authority.json .pronto/database/pgroll/20261202_anon_public_select.json /pgroll/
 COPY --parents .pronto/database/pgroll/20261209_access.json .pronto/database/pgroll/20261209_rego_authority.json .pronto/database/pgroll/20261202_anon_public_select.json ./
 COPY .bayt/Taskfile.yml .bayt/Taskfile.bayt.yml .bayt/bayt.migrate.json ./.bayt/
 ENTRYPOINT ["/migrate.sh"]

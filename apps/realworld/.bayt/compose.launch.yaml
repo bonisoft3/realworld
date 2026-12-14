@@ -3,6 +3,8 @@ services:
   realworld-launch:
     build:
       additional_contexts:
+        realworld-seed-blobs: service:realworld-seed-blobs
+        realworld-render: service:realworld-render
         realworld-caddy: service:realworld-caddy
         realworld-database: service:realworld-database
         realworld-crud: service:realworld-crud
@@ -12,6 +14,8 @@ services:
         realworld-conduit: service:realworld-conduit
         realworld-transform: service:realworld-transform
         realworld-auth: service:realworld-auth
+        realworld-rclone-s3: service:realworld-rclone-s3
+        realworld-imgproxy: service:realworld-imgproxy
       context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch
@@ -23,6 +27,11 @@ services:
         BUILDKIT_SYNTAX: >-
           docker/dockerfile:1.27@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
     depends_on:
+      realworld-seed-blobs:
+        condition: service_completed_successfully
+      realworld-render:
+        condition: service_healthy
+        restart: true
       realworld-caddy:
         condition: service_healthy
         restart: true
@@ -48,6 +57,12 @@ services:
         condition: service_started
       realworld-auth:
         condition: service_started
+      realworld-rclone-s3:
+        condition: service_healthy
+        restart: true
+      realworld-imgproxy:
+        condition: service_healthy
+        restart: true
     healthcheck:
       test:
       - CMD
@@ -65,6 +80,8 @@ services:
     build:
       additional_contexts:
         realworld-build_bayt: service:realworld-build_bayt
+        realworld-seed-blobs_bayt: service:realworld-seed-blobs_bayt
+        realworld-render_bayt: service:realworld-render_bayt
         realworld-caddy_bayt: service:realworld-caddy_bayt
         realworld-database_bayt: service:realworld-database_bayt
         realworld-crud_bayt: service:realworld-crud_bayt
@@ -74,6 +91,8 @@ services:
         realworld-conduit_bayt: service:realworld-conduit_bayt
         realworld-transform_bayt: service:realworld-transform_bayt
         realworld-auth_bayt: service:realworld-auth_bayt
+        realworld-rclone-s3_bayt: service:realworld-rclone-s3_bayt
+        realworld-imgproxy_bayt: service:realworld-imgproxy_bayt
       context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch_bayt

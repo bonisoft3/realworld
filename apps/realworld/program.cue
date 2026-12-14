@@ -11,9 +11,9 @@
 package realworld
 
 import (
-	bayt "bonisoft.org/plugins/bayt/core:bayt"
-	Gradle "bonisoft.org/plugins/bayt/stacks/gradle"
-	"bonisoft.org/plugins/pronto"
+	bayt "github.com/bonisoft3/bayt/core:bayt"
+	Gradle "github.com/bonisoft3/bayt/stacks/gradle"
+	"github.com/bonisoft3/pronto"
 )
 
 // Both appearances carry the same token names — appearance is a token resolution, never a state
@@ -30,7 +30,8 @@ code: pronto.#App & {
 	meta: name:        "realworld"
 	meta: domain:      "realworld.bonisoft3.com"
 	meta: description: "A community writing space — read pieces, follow their authors, and keep the ones that matter."
-	meta: ir: sha256: "a1d0f3d05c317304ea3d2e120ba49e33b106c33c4c160e39779992d9f8e29d1f"
+	meta: ir: sha256: "58b5c5bf2377a401ce32e0c501842fd9d998afec3e59ca0a09a81930969000b7"
+	meta: ssrOrigin:   "https://\(code.meta.domain)"
 	meta: targets: ["cloudflare"]
 	// Fifteen most-spoken languages, en unprefixed as the default. Every tag
 	// is checked canonical against Intl.getCanonicalLocales before being
@@ -78,9 +79,8 @@ code: pronto.#App & {
 			name: {table: "app_user", column: "display_name"}
 		}
 	}
-	// The picture is a link, so the cluster drops rclone-s3 and imgproxy
-	// (ir decision-terminal-chrome).
-	capabilities: blobs: false
+	capabilities: seedBlobs: dir: "assets/seed"
+	capabilities: edgeImages: plan: "paid"
 
 	// The app is served to a native host as well as a browser, so every route
 	// projects deterministically to DivKit (phone) and winio (desktop) via project-native.
@@ -105,6 +105,7 @@ code: pronto.#App & {
 		{name: "016_edge_projections.sql", src: "services/database/sql/016_edge_projections.sql"},
 		{name: "017_demo_content.sql", src: "services/database/sql/017_demo_content.sql"},
 		{name: "018_favorite_guard.sql", src: "services/database/sql/018_favorite_guard.sql"},
+		{name: "019_seed_cover_blobs.sql", src: "services/database/sql/019_seed_cover_blobs.sql"},
 	]
 	state: migrations: "20261202_anon_public_select": {operations: [{sql: {up: _anonPublicSelectSql, onComplete: true}}]}
 
@@ -128,7 +129,6 @@ code: pronto.#App & {
 				// conditional (ir decision-preview-one-component).
 				{ordinal: 3, name: "display_name", type: "string", required: false, cel: "this.size() <= 60"},
 				{ordinal: 4, name: "bio", type: "string", required: false, cel: "this.size() <= 300"},
-				// A link the person supplies; no uploads (capabilities.blobs is off).
 				{ordinal: 5, name: "image_url", type: "string", required: false, cel: "this.size() <= 2048"},
 				{ordinal: 6, name: "created_at", type: "timestamp", default: "now()"},
 			]
@@ -167,9 +167,6 @@ code: pronto.#App & {
 				{ordinal: 5, name: "body", type: "string", cel: "this.trim().size() > 0"},
 				// The words as typed; projected into ArticleTag by the 013 trigger.
 				{ordinal: 6, name: "tags", type: "string", required: false, cel: "this.size() <= 200"},
-				// A link the writer supplies, exactly as app_user.image_url is; no
-				// uploads (capabilities.blobs is off), so there is nothing to store
-				// and nothing to resize (ir decision-cover-link).
 				{ordinal: 7, name: "cover_url", type: "string", required: false, cel: "this.size() <= 2048"},
 				// Who the picture belongs to. Nullable and short: a credit line is
 				// a courtesy the writer may not have, and a cover with no credit
@@ -451,7 +448,7 @@ code: pronto.#App & {
 			title: "Community"
 			label: "nav_home"
 			route: "/"
-			ssr:   "spa"
+			ssr:   "ssr"
 			forms: [
 				{
 					id:     "favorite"
@@ -670,7 +667,7 @@ code: pronto.#App & {
 		"older": {
 			title: "Older writing"
 			route: "/older/:when"
-			ssr:   "spa"
+			ssr:   "ssr"
 			forms: [
 				{
 					id:     "favorite"
@@ -762,7 +759,7 @@ code: pronto.#App & {
 		"article": {
 			title: "Article"
 			route: "/article/:slug"
-			ssr:   "spa"
+			ssr:   "ssr"
 			forms: [
 				{
 					id:     "leave-comment"
@@ -903,7 +900,7 @@ code: pronto.#App & {
 		"profile": {
 			title: "Profile"
 			route: "/profile/:handle"
-			ssr:   "spa"
+			ssr:   "ssr"
 			forms: [
 				{
 					// Inherits Follow's row invariant, so one's own page refuses
@@ -968,7 +965,7 @@ code: pronto.#App & {
 		"profile-favorites": {
 			title: "Favorited"
 			route: "/profile/:handle/favorites"
-			ssr:   "spa"
+			ssr:   "ssr"
 			forms: [
 				{
 					id:     "follow"
@@ -1027,7 +1024,7 @@ code: pronto.#App & {
 		"tag": {
 			title: "Tag"
 			route: "/tag/:name"
-			ssr:   "spa"
+			ssr:   "ssr"
 			forms: [
 				{
 					id:     "favorite"
@@ -1072,7 +1069,7 @@ code: pronto.#App & {
 		"search": {
 			title: "Search"
 			route: "/search/:q"
-			ssr:   "spa"
+			ssr:   "ssr"
 			forms: [
 				{
 					id:     "favorite"

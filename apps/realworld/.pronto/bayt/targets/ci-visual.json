@@ -218,6 +218,8 @@
     ":integrate:bayt",
     ":caddy:srcs",
     ":served-source:srcs",
+    ":seed-blobs:srcs",
+    ":render:srcs",
     ":database:srcs",
     ":migrate:srcs",
     ":auth:srcs",

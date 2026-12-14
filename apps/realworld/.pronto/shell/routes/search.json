@@ -15,7 +15,7 @@
     "html": "shell/screens/search.html",
     "css": "shell/screens/search.css"
   },
-  "ssr": "spa",
+  "ssr": "ssr",
   "states": [
     "loading",
     "populated",

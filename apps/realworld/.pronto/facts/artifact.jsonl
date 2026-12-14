@@ -1,10 +1,10 @@
-{"path":"program.cue","sha256":"52e8bbda54891247f60217452ce1b75e63de1907662a59c0c70f1595ad37d3a4","derived":false}
+{"path":"program.cue","sha256":"6a4ec21d4538f9bcd572a1c84749cdccf29c8489b87007ce169a3d8910296a7d","derived":false}
 {"path":"DESIGN.md","sha256":"b0cee66e1f584c56714c84ba05dddaf9836271c9410638ff4ce08cff4ec36f72","derived":false}
-{"path":"ir.html","sha256":"5980089076fd0d4f1f87c4612e985fb333fc14ccd15ad1bb8569781da1141d7b","derived":false}
+{"path":"ir.html","sha256":"58b5c5bf2377a401ce32e0c501842fd9d998afec3e59ca0a09a81930969000b7","derived":false}
 {"path":"acceptance.md","sha256":"c3e7ea9fe973a0fa72e171389aeb75d8e7c4754b3b7a2bb0bf98a1c89618f363","derived":false}
 {"path":".pronto/cel.json","sha256":"1d3f57dc2c651bbead02c4f7d205b9fea272b4083f7aa95042d6c2041b687276","derived":true}
 {"path":"program_cel.cue","sha256":"0cec6dcc29c495af912650c8dca16aa03535a6f8e4e220e4c2014ed310252d12","derived":true}
-{"path":"program_derived.cue","sha256":"d8ef564a4bf72bf37adc35d2ee2e7cf69b5ddbad6eabf7b78cf6a9fcc75df6d5","derived":true}
+{"path":"program_derived.cue","sha256":"1f316a46c84fcb6295027fcdea0bc185e0191d410ba88012156ec034b952e31f","derived":true}
 {"path":"shell/screens/article.css","sha256":"6417905f83c15395f230bcaee2407130adedd8231426e7a27dfa53232b26fa15","derived":false}
 {"path":"shell/screens/edit-article.css","sha256":"fe57fc711d7df9a2938d88af26162fd591f675e27add2c180212a3d08ee13343","derived":false}
 {"path":"shell/screens/editor.css","sha256":"4dd5aa975a9488cd2866f8634e040c2a69bae3d3f1cbb97a356ceb2829c46caa","derived":false}

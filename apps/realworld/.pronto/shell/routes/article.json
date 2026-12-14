@@ -18,7 +18,7 @@
     "html": "shell/screens/article.html",
     "css": "shell/screens/article.css"
   },
-  "ssr": "spa",
+  "ssr": "ssr",
   "states": [
     "loading",
     "populated",

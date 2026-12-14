@@ -15,7 +15,7 @@
     "html": "shell/screens/profile-favorites.html",
     "css": "shell/screens/profile-favorites.css"
   },
-  "ssr": "spa",
+  "ssr": "ssr",
   "states": [
     "loading",
     "populated",
